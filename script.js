@@ -1,4 +1,21 @@
 (() => {
+  // ===== 0. Cinematic Preloader Curtain (Lando Norris style) =====
+  const preloader = document.getElementById('lnPreloader');
+  const preCount = document.getElementById('lnPreCount');
+  const preFill = document.getElementById('lnPreFill');
+  if (preloader) {
+    let val = 0;
+    const preStep = setInterval(() => {
+      val = Math.min(100, val + Math.floor(Math.random() * 18) + 14);
+      if (preCount) preCount.textContent = String(val).padStart(2, '0');
+      if (preFill) preFill.style.width = `${val}%`;
+      if (val >= 100) {
+        clearInterval(preStep);
+        setTimeout(() => preloader.classList.add('done'), 160);
+      }
+    }, 65);
+  }
+
   // ===== 1. 3-Theme Dropdown Switcher (Latte / Espresso / Velvet Maroon) =====
   const root = document.documentElement;
   const themeDropdown = document.getElementById('themeDropdown');
@@ -85,6 +102,8 @@
   const heroStageWrap = document.querySelector('.phone-stage-wrap');
   const badgeTop = document.querySelector('.floating-badge.top-left');
   const badgeBot = document.querySelector('.floating-badge.bottom-right');
+  const lnWordTop = document.getElementById('lnWordTop');
+  const lnWordBot = document.getElementById('lnWordBot');
 
   secDots.forEach(dot => {
     dot.addEventListener('click', () => {
@@ -102,11 +121,13 @@
     navbar?.classList.toggle('scrolled', scrollTop > 20);
     backTop?.classList.toggle('visible', scrollTop > 420);
 
-    // Lightweight GPU-only parallax while Hero is in view
-    if (scrollTop < 780) {
-      if (heroStageWrap) heroStageWrap.style.transform = `translate3d(0, ${-scrollTop * 0.06}px, 0)`;
-      if (badgeTop) badgeTop.style.transform = `translate3d(0, ${-scrollTop * 0.11}px, 0)`;
+    // Lightweight GPU-only parallax while Hero is in view (Lando-style kinetic split text)
+    if (scrollTop < 880) {
+      if (heroStageWrap) heroStageWrap.style.transform = `translate3d(0, ${-scrollTop * 0.05}px, 0)`;
+      if (badgeTop) badgeTop.style.transform = `translate3d(0, ${-scrollTop * 0.10}px, 0)`;
       if (badgeBot) badgeBot.style.transform = `translate3d(0, ${scrollTop * 0.05}px, 0)`;
+      if (lnWordTop) lnWordTop.style.transform = `translate3d(${-scrollTop * 0.14}px, 0, 0)`;
+      if (lnWordBot) lnWordBot.style.transform = `translate3d(${scrollTop * 0.14}px, 0, 0)`;
     }
 
     let activeId = 'hero';

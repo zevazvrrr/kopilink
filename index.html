@@ -8,10 +8,23 @@
   <link rel="icon" type="image/svg+xml" href="assets/brand/kopilink_icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- CINEMATIC CURTAIN PRELOADER (Lando Norris inspired) -->
+  <div class="ln-preloader" id="lnPreloader" aria-hidden="true">
+    <div class="ln-pre-inner">
+      <div class="ln-pre-brand">
+        <img src="assets/brand/kopilink_icon.svg" alt="" />
+        <span>KOPILINK</span>
+      </div>
+      <div class="ln-pre-count" id="lnPreCount">00</div>
+      <div class="ln-pre-bar"><div class="ln-pre-fill" id="lnPreFill"></div></div>
+      <div class="ln-pre-meta">STUDI KASUS UI/UX · KOTA MADIUN · 39 LAYAR</div>
+    </div>
+  </div>
+
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="bg-ambient" aria-hidden="true">
     <div class="bg-blob blob-1"></div>
@@ -73,41 +86,92 @@
     </div>
   </div>
 
-  <!-- HERO -->
-  <section id="hero" class="hero">
-    <div class="container hero-grid">
-      <div class="reveal">
-        <span class="eyebrow"><span class="pulse-dot"></span> UAS Perancangan UI/UX · TRPL 3B</span>
-        <h1>Menemukan <span class="serif-em">Kopi Keliling</span> &amp; Kedai Lokal Lebih Mudah.</h1>
-        <p class="lead">
-          <strong>KOPILINK</strong> adalah aplikasi mobile dua peran (Pembeli &amp; Penjual) untuk menemukan lokasi lapak kopi keliling secara real-time, memantau pindah lokasi &amp; catatan penjual, melihat katalog menu, serta Check-In terverifikasi radius GPS 50 m.
-        </p>
-        <div class="hero-cta">
-          <a href="#prototipe" class="btn btn-primary">Mainkan Prototipe Interaktif →</a>
-          <a href="#test" class="btn btn-outline">Geser Before vs After</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-card"><strong data-count="5">5</strong><span>Fase Design Thinking</span></div>
-          <div class="stat-card"><strong data-count="39">39</strong><span>Layar di Figma</span></div>
-          <div class="stat-card"><strong data-count="191" data-suffix="+">191+</strong><span>Kabel Interaksi</span></div>
-          <div class="stat-card"><strong data-count="2">2</strong><span>Peran Terpisah</span></div>
-        </div>
+  <!-- HERO — LANDO NORRIS INSPIRED EDITORIAL LANDING PAGE -->
+  <section id="hero" class="ln-hero">
+    <!-- Flowing topographic contour lines background -->
+    <svg class="ln-topo-bg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-80 210 C 180 90, 420 340, 740 210 C 1020 95, 1240 260, 1520 140" stroke="currentColor" stroke-width="1.2" />
+      <path d="M-100 320 C 210 190, 450 460, 790 310 C 1080 185, 1260 390, 1540 250" stroke="currentColor" stroke-width="1.2" />
+      <path d="M-90 450 C 240 310, 490 590, 840 430 C 1130 295, 1290 510, 1540 370" stroke="currentColor" stroke-width="1.2" />
+      <path d="M-80 590 C 270 460, 520 710, 880 560 C 1180 435, 1320 640, 1540 500" stroke="currentColor" stroke-width="1.2" />
+      <path d="M-60 730 C 310 610, 580 830, 930 690 C 1220 575, 1350 760, 1540 650" stroke="currentColor" stroke-width="1.2" />
+      <ellipse cx="720" cy="445" rx="340" ry="180" stroke="currentColor" stroke-width="1" stroke-dasharray="6 10" />
+    </svg>
+
+    <div class="ln-shell">
+      <!-- Top Telemetry HUD -->
+      <div class="ln-hud-top">
+        <div class="ln-hud-chip"><span class="pulse-dot"></span> KOTA MADIUN · 7°37'S 111°31'E</div>
+        <div class="ln-hud-chip ln-hud-right">UAS UI/UX · TRPL 3B · 39 LAYAR INTERAKTIF</div>
       </div>
 
-      <div class="hero-stage reveal">
-        <div class="phone-stage-wrap">
+      <!-- Centerpiece Stage: Giant Kinetic Typography + Floating 3D Phone -->
+      <div class="ln-center-stage">
+        <div class="ln-mega-type" aria-hidden="true">
+          <div class="ln-mega-row ln-mega-solid" id="lnWordTop">KOPI</div>
+          <div class="ln-mega-row ln-mega-outline" id="lnWordBot">LINK</div>
+        </div>
+
+        <div class="ln-phone-wrap phone-stage-wrap">
+          <div class="ln-phone-aura" aria-hidden="true"></div>
           <div class="floating-badge top-left">📍 <span>Radius GPS ≤ 50 m</span></div>
-          <div class="hero-phone-card" id="heroPhoneCard" data-zoom data-caption="Beranda Pembeli — Sapaan Halo Aziel, pencarian ala Gojek, peta 3 kedai buka & daftar kedai sekitar">
-            <img id="heroPhoneImg" src="assets/screens/06-beranda-pembeli.png" alt="Preview layar KOPILINK" />
+          <div class="hero-phone-card ln-phone-card" id="heroPhoneCard" data-zoom data-caption="Landing · KOPILINK — Splash screen pembuka dengan logo resmi KOPILINK & transisi otomatis">
+            <img id="heroPhoneImg" src="assets/screens/00-landing.png" alt="Preview layar KOPILINK" />
           </div>
           <div class="floating-badge bottom-right">☕ <span>3 Kedai Buka · Live</span></div>
         </div>
-        <div class="hero-switcher" role="tablist" aria-label="Pilih tampilan layar">
-          <button class="switch-pill active" type="button" data-src="assets/screens/06-beranda-pembeli.png" data-cap="Beranda Pembeli — Sapaan Halo Aziel, pencarian ramping, peta 3 kedai buka & daftar kedai sekitar">Beranda</button>
-          <button class="switch-pill" type="button" data-src="assets/screens/07-pencarian.png" data-cap="Pencarian Kedai — Header ringkas dengan kotak ketik aktif, pencarian terakhir & hasil menu">Pencarian</button>
+
+        <div class="hero-switcher ln-switcher" role="tablist" aria-label="Pilih tampilan layar">
+          <button class="switch-pill active" type="button" data-src="assets/screens/00-landing.png" data-cap="Landing · KOPILINK — Layar pembuka modern dengan logo KOPILINK & transisi otomatis">Landing</button>
+          <button class="switch-pill" type="button" data-src="assets/screens/06-beranda-pembeli.png" data-cap="Beranda Pembeli — Sapaan Halo Aziel, pencarian ramping, peta 3 kedai buka & daftar kedai sekitar">Beranda</button>
+          <button class="switch-pill" type="button" data-src="assets/screens/11-peta-kedai.png" data-cap="Peta Kedai — 3 pin kedai aktif Kota Madiun & titik GPS pengguna real-time">Peta</button>
           <button class="switch-pill" type="button" data-src="assets/screens/16-verifikasi-checkin.png" data-cap="Verifikasi Check-In — Cek radius GPS maksimal 50 m, anti Fake GPS & kuota harian">Check-In</button>
-          <button class="switch-pill" type="button" data-src="assets/screens/20-beranda-penjual.png" data-cap="Beranda Penjual — Status cepat Buka/Tutup, lokasi mangkal aktif + tombol Pindah & kelola lapak">Penjual</button>
+          <button class="switch-pill" type="button" data-src="assets/screens/20-beranda-penjual.png" data-cap="Beranda Penjual — Status Buka/Tutup interaktif, KPI Ringkasan hari ini & Catatan pelanggan aktif">Penjual</button>
         </div>
+      </div>
+
+      <!-- Bottom Editorial HUD -->
+      <div class="ln-hud-bottom">
+        <div class="ln-bottom-left">
+          <p class="ln-tagline">
+            Menemukan <span class="serif-em">Kopi Keliling</span> &amp; Kedai Lokal Secara Real-Time — oleh <strong>Gevarrel Zeva Aziel D</strong> (254311055).
+          </p>
+          <div class="ln-cta-row">
+            <a href="#prototipe" class="btn btn-primary">Mainkan Prototipe →</a>
+            <a href="#test" class="btn btn-outline">Before vs After</a>
+          </div>
+        </div>
+
+        <div class="ln-bottom-right">
+          <div class="ln-mini-stats">
+            <div class="ln-stat"><strong data-count="39">39</strong><span>Layar</span></div>
+            <div class="ln-stat"><strong data-count="191" data-suffix="+">191+</strong><span>Kabel</span></div>
+            <div class="ln-stat"><strong data-count="5">5</strong><span>Fase DT</span></div>
+            <div class="ln-stat"><strong data-count="2">2</strong><span>Peran</span></div>
+          </div>
+          <a href="#profil" class="ln-scroll-cue" aria-label="Gulir ke studi kasus">
+            <span>SCROLL</span>
+            <span class="ln-scroll-arrow">↓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signature Infinite Editorial Marquee Ticker -->
+    <div class="ln-marquee" aria-hidden="true">
+      <div class="ln-marquee-track">
+        <span>KOPILINK</span><i>✦</i>
+        <span>39 LAYAR HIGH-FIDELITY</span><i>✦</i>
+        <span>RADIUS GPS 50M</span><i>✦</i>
+        <span>KOPI KELILING KOTA MADIUN</span><i>✦</i>
+        <span>DESIGN THINKING</span><i>✦</i>
+        <span>191+ INTERAKSI PROTOTIPE</span><i>✦</i>
+        <span>KOPILINK</span><i>✦</i>
+        <span>39 LAYAR HIGH-FIDELITY</span><i>✦</i>
+        <span>RADIUS GPS 50M</span><i>✦</i>
+        <span>KOPI KELILING KOTA MADIUN</span><i>✦</i>
+        <span>DESIGN THINKING</span><i>✦</i>
+        <span>191+ INTERAKSI PROTOTIPE</span><i>✦</i>
       </div>
     </div>
   </section>
