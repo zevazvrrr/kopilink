@@ -1748,3 +1748,192 @@ body {
   .ln-mini-stats { width: 100%; justify-content: space-between; padding: 10px 12px; gap: 8px; }
   .ln-switcher { flex-wrap: wrap; justify-content: center; border-radius: 18px; }
 }
+
+
+/* =====================================================================
+   UAS RUBRIC BLOCKS: CONTRIBUTION, SCENARIO FLOW & USABILITY TEST
+   ===================================================================== */
+.privacy-note {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin: -10px 0 22px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px dashed var(--border-strong);
+}
+
+.rubric-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 8px;
+}
+.rubric-two-col strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.rubric-two-col p {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* 5-Step Primary Scenario Showcase */
+.scenario-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-md);
+}
+.scenario-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.scenario-head h3 {
+  font-size: 1.12rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.scenario-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.scenario-step {
+  position: relative;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 10px;
+  text-align: center;
+  cursor: zoom-in;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.scenario-step:hover {
+  transform: translateY(-4px);
+  border-color: var(--caramel);
+  box-shadow: var(--shadow-sm);
+}
+.scenario-step .step-num {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--mocha);
+  color: #FFFDFB;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+[data-theme="dark"] .scenario-step .step-num,
+[data-theme="maroon"] .scenario-step .step-num {
+  color: #1A100C;
+}
+.scenario-step img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  display: block;
+}
+.scenario-step strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.scenario-step p {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+.scenario-rationale {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  background: var(--surface-soft);
+  border-left: 3.5px solid var(--caramel);
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+
+/* Usability Testing Rows */
+.test-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+.test-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+.test-row strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.test-row p {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.45;
+}
+.test-badge {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.test-badge.ok {
+  background: rgba(46, 139, 87, 0.14);
+  color: #237A4B;
+}
+[data-theme="dark"] .test-badge.ok,
+[data-theme="maroon"] .test-badge.ok {
+  background: rgba(82, 196, 136, 0.18);
+  color: #6CE0A2;
+}
+.test-badge.warn {
+  background: rgba(217, 130, 24, 0.15);
+  color: #B46308;
+}
+[data-theme="dark"] .test-badge.warn,
+[data-theme="maroon"] .test-badge.warn {
+  background: rgba(240, 188, 116, 0.18);
+  color: #F5C37C;
+}
+.test-badge.future {
+  background: rgba(47, 111, 214, 0.14);
+  color: #265EBA;
+}
+[data-theme="dark"] .test-badge.future,
+[data-theme="maroon"] .test-badge.future {
+  background: rgba(130, 177, 255, 0.18);
+  color: #93BDFF;
+}
+
+@media (max-width: 960px) {
+  .scenario-steps { grid-template-columns: repeat(2, 1fr); }
+  .rubric-two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .scenario-steps { grid-template-columns: 1fr; }
+}
