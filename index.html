@@ -50,22 +50,43 @@
   <!-- NAVBAR -->
   <div class="nav-wrap">
     <nav class="navbar" id="navbar" aria-label="Navigasi utama">
-      <a href="#hero" class="brand">
-        <img src="assets/brand/kopilink_icon.svg" alt="Logo KOPILINK" />
+      <a href="#hero" class="brand" id="navBrand">
+        <span class="brand-emblem">
+          <img src="assets/brand/kopilink_icon.svg" alt="Logo KOPILINK" />
+          <i class="brand-live-dot" aria-hidden="true"></i>
+        </span>
         <span class="brand-word">KOPI<span>LINK</span></span>
       </a>
-      <div class="nav-links">
-        <a href="#profil">Profil</a>
-        <a href="#empathize">Empathize</a>
-        <a href="#define">Define</a>
-        <a href="#ideate">Ideate</a>
-        <a href="#brand">Logo &amp; UI</a>
-        <a href="#prototype">Prototype</a>
-        <a href="#test">Before/After</a>
+
+      <div class="nav-links" id="navLinks">
+        <span class="nav-hover-pill" id="navHoverPill" aria-hidden="true"></span>
+        <a href="#profil" data-step="01" data-preview="Identitas Proyek &amp; 2 Peran">Profil</a>
+        <a href="#empathize" data-step="02" data-preview="Riset Lapangan 4 Penjual Kopi">Empathize</a>
+        <a href="#define" data-step="03" data-preview="Affinity Diagram &amp; 5 HMW">Define</a>
+        <a href="#ideate" data-step="04" data-preview="Matriks Prioritas 12 Fitur MVP">Ideate</a>
+        <a href="#brand" data-step="05" data-preview="Logo KOPILINK &amp; UI Kit Modern">Logo &amp; UI</a>
+        <a href="#prototype" data-step="06" data-preview="Galeri 39 Layar High-Fidelity">Prototype</a>
+        <a href="#test" data-step="08" data-preview="Usability Testing &amp; Iterasi">Before/After</a>
       </div>
+
       <div class="nav-actions">
-        <a href="#prototipe" class="btn btn-primary btn-sm">Coba Prototipe</a>
+        <button type="button" class="nav-progress-btn" id="navProgressBtn" aria-label="Progres baca halaman" data-tip="Mulai jelajahi ↓">
+          <svg class="nav-progress-svg" viewBox="0 0 36 36" aria-hidden="true">
+            <circle class="nav-progress-track" cx="18" cy="18" r="15.5"></circle>
+            <circle class="nav-progress-ring" id="navProgressRing" cx="18" cy="18" r="15.5"></circle>
+          </svg>
+          <span class="nav-progress-txt" id="navProgressTxt">0%</span>
+        </button>
+        <a href="#prototipe" class="btn btn-primary btn-sm nav-cta" id="navProtoCta">
+          <span class="nav-cta-play" aria-hidden="true">▶</span>
+          <span>Coba Prototipe</span>
+        </a>
         <button class="nav-mobile-btn" id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+      </div>
+
+      <div class="nav-preview-tip" id="navPreviewTip" aria-hidden="true">
+        <span class="nav-preview-step" id="navPreviewStep">01</span>
+        <span class="nav-preview-text" id="navPreviewText">Identitas Proyek &amp; 2 Peran</span>
       </div>
     </nav>
     <div class="mobile-drawer" id="mobileDrawer" aria-label="Menu navigasi mobile">

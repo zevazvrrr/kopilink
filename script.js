@@ -196,11 +196,22 @@
     });
   });
 
-  // ===== 2. Zero-Reflow Cached Scroll Progress, Navbar Elevation, Scroll-Spy & Back-to-Top =====
+  // ===== 2. Zero-Reflow Cached Scroll Progress, Interactive Navbar, Scroll-Spy & Back-to-Top =====
   const progressBar = document.getElementById('scrollProgress');
   const navbar = document.getElementById('navbar');
+  const navBrand = document.getElementById('navBrand');
+  const navLinksWrap = document.getElementById('navLinks');
+  const navHoverPill = document.getElementById('navHoverPill');
+  const navPreviewTip = document.getElementById('navPreviewTip');
+  const navPreviewStep = document.getElementById('navPreviewStep');
+  const navPreviewText = document.getElementById('navPreviewText');
+  const navProgressBtn = document.getElementById('navProgressBtn');
+  const navProgressRing = document.getElementById('navProgressRing');
+  const navProgressTxt = document.getElementById('navProgressTxt');
+  const navProtoCta = document.getElementById('navProtoCta');
   const backTop = document.getElementById('backTop');
   const navLinks = [...document.querySelectorAll('.nav-links a')];
+  const mobileLinks = [...document.querySelectorAll('.mobile-drawer a')];
   const secDots = [...document.querySelectorAll('.sec-dot')];
   const allSectionIds = ['hero', 'profil', 'empathize', 'define', 'ideate', 'brand', 'prototype', 'prototipe', 'test', 'refleksi'];
   const allSections = allSectionIds.map(id => document.getElementById(id)).filter(Boolean);
@@ -209,6 +220,97 @@
   const badgeBot = document.querySelector('.floating-badge.bottom-right');
   const lnWordTop = document.getElementById('lnWordTop');
   const lnWordBot = document.getElementById('lnWordBot');
+
+  const syncNavPill = setupSlidingPill(navLinksWrap, 'a');
+  const NAV_RING_CIRC = 97.39;
+  let navClickLockUntil = 0;
+  let lastPctInt = 0;
+  let isProgressHover = false;
+
+  // Hover ghost pill + floating chapter preview tooltip in top navbar
+  if (navLinksWrap && navHoverPill) {
+    navLinks.forEach(link => {
+      link.addEventListener('pointerenter', () => {
+        navHoverPill.style.opacity = '1';
+        navHoverPill.style.width = `${link.offsetWidth}px`;
+        navHoverPill.style.height = `${link.offsetHeight}px`;
+        navHoverPill.style.transform = `translate3d(${link.offsetLeft}px, ${link.offsetTop}px, 0)`;
+
+        if (navPreviewTip && navPreviewStep && navPreviewText && navbar) {
+          navPreviewStep.textContent = link.dataset.step || '';
+          navPreviewText.textContent = link.dataset.preview || link.textContent.trim();
+          const centerX = navLinksWrap.offsetLeft + link.offsetLeft + link.offsetWidth / 2;
+          const tipW = navPreviewTip.offsetWidth || 200;
+          const maxX = Math.max(12, navbar.clientWidth - tipW - 12);
+          const tipX = Math.max(12, Math.min(maxX, centerX - tipW / 2));
+          navPreviewTip.style.setProperty('--tip-x', `${tipX.toFixed(1)}px`);
+          navPreviewTip.classList.add('visible');
+        }
+      });
+
+      link.addEventListener('click', () => {
+        navLinks.forEach(a => a.classList.toggle('active', a === link));
+        syncNavPill();
+        navProtoCta?.classList.remove('is-active-sec');
+        navClickLockUntil = performance.now() + 760;
+        setTimeout(() => {
+          navClickLockUntil = 0;
+          updateScrollUI();
+        }, 780);
+      });
+    });
+
+    navLinksWrap.addEventListener('pointerleave', () => {
+      navHoverPill.style.opacity = '0';
+      navPreviewTip?.classList.remove('visible');
+    });
+  }
+
+  navProtoCta?.addEventListener('click', () => {
+    navLinks.forEach(a => a.classList.remove('active'));
+    syncNavPill();
+    navProtoCta.classList.add('is-active-sec');
+    navClickLockUntil = performance.now() + 760;
+    setTimeout(() => {
+      navClickLockUntil = 0;
+      updateScrollUI();
+    }, 780);
+  });
+
+  // Circular scroll progress button hover & click action
+  if (navProgressBtn) {
+    navProgressBtn.addEventListener('pointerenter', () => {
+      isProgressHover = true;
+      if (navProgressTxt) navProgressTxt.textContent = (window.scrollY || 0) < 40 ? '↓' : '↑';
+    });
+    navProgressBtn.addEventListener('pointerleave', () => {
+      isProgressHover = false;
+      if (navProgressTxt) navProgressTxt.textContent = `${lastPctInt}%`;
+    });
+    navProgressBtn.addEventListener('click', () => {
+      if ((window.scrollY || 0) < 40) {
+        document.getElementById('profil')?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  }
+
+  // Subtle magnetic pull on Brand & CTA
+  function bindMagnetic(el, strength = 4) {
+    if (!el || window.matchMedia?.('(pointer: coarse)').matches) return;
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const dx = ((e.clientX - r.left) / r.width - 0.5) * strength * 2;
+      const dy = ((e.clientY - r.top) / r.height - 0.5) * strength * 2;
+      el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.transform = '';
+    });
+  }
+  bindMagnetic(navBrand, 3.2);
+  bindMagnetic(navProtoCta, 4);
 
   let cachedMaxScroll = 1;
   let sectionPositions = [];
@@ -244,10 +346,24 @@
     const pct = Math.max(0, Math.min(1, scrollTop / cachedMaxScroll));
     if (progressBar) progressBar.style.transform = `scaleX(${pct})`;
 
+    if (navProgressRing) {
+      navProgressRing.style.strokeDashoffset = (NAV_RING_CIRC * (1 - pct)).toFixed(2);
+    }
+    const pctInt = Math.round(pct * 100);
+    if (pctInt !== lastPctInt) {
+      lastPctInt = pctInt;
+      if (navProgressTxt && !isProgressHover) navProgressTxt.textContent = `${pctInt}%`;
+      if (navProgressBtn) {
+        navProgressBtn.dataset.tip = pctInt < 4 ? 'Mulai jelajahi ↓' : `${pctInt}% dibaca · Ke atas ↑`;
+      }
+    }
+
     const isScrolled = scrollTop > 20;
     if (isScrolled !== wasScrolled) {
       wasScrolled = isScrolled;
       navbar?.classList.toggle('scrolled', isScrolled);
+      syncNavPill();
+      setTimeout(syncNavPill, 340);
     }
     const showBackTop = scrollTop > 420;
     if (showBackTop !== wasBackTop) {
@@ -273,9 +389,13 @@
     for (let i = 0; i < sectionPositions.length; i++) {
       if (sectionPositions[i].top <= probe) activeId = sectionPositions[i].id;
     }
-    if (activeId !== lastActiveId) {
+    if (activeId !== lastActiveId && performance.now() >= navClickLockUntil) {
       lastActiveId = activeId;
-      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`));
+      const navTargetId = activeId === 'refleksi' ? 'test' : activeId;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${navTargetId}`));
+      syncNavPill();
+      navProtoCta?.classList.toggle('is-active-sec', activeId === 'prototipe');
+      mobileLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`));
       secDots.forEach(d => d.classList.toggle('active', d.dataset.target === activeId));
     }
   }
@@ -1132,7 +1252,7 @@
   let spotlightRaf = 0;
   let lastSpotEvent = null;
   document.addEventListener('pointermove', (e) => {
-    const card = e.target.closest?.('.card, .hmw-card, .test-row');
+    const card = e.target.closest?.('.card, .hmw-card, .test-row, .navbar');
     if (!card) return;
     lastSpotEvent = { card, x: e.clientX, y: e.clientY };
     if (!spotlightRaf) {
