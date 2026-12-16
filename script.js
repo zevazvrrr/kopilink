@@ -16,14 +16,43 @@
     }, 65);
   }
 
-  // ===== 1. Left-Side Always-Visible 3-Mode Theme Rail + Circular Wipe Transition =====
+  // ===== Dashboard V14 Sliding Pill Indicator Engine =====
+  const pillSyncCallbacks = [];
+  function setupSlidingPill(container, btnSelector) {
+    if (!container) return () => {};
+    const indicator = document.createElement('span');
+    indicator.className = 'sliding-pill-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    container.classList.add('sliding-pill-track');
+    container.prepend(indicator);
+    container.dataset.pillReady = '1';
+
+    function sync() {
+      const active = container.querySelector(`${btnSelector}.active`);
+      if (!active) {
+        indicator.style.opacity = '0';
+        return;
+      }
+      indicator.style.opacity = '1';
+      indicator.style.width = `${active.offsetWidth}px`;
+      indicator.style.height = `${active.offsetHeight}px`;
+      indicator.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+    }
+    sync();
+    pillSyncCallbacks.push(sync);
+    return sync;
+  }
+
+  // ===== 1. Left-Side Always-Visible 3-Mode Theme Rail + Instant Circular Wipe =====
   const root = document.documentElement;
+  const themeRail = document.getElementById('themeRail');
   const themeBtns = [...document.querySelectorAll('[data-set-theme]')];
   const themeMeta = {
     light:  { label: 'Light',  toast: 'Mode Light (Latte)' },
     dark:   { label: 'Dark',   toast: 'Mode Dark (Espresso)' },
     maroon: { label: 'Maroon', toast: 'Mode Velvet Maroon' }
   };
+  let syncThemeRailPill = () => {};
 
   function commitTheme(valid, notify) {
     if (valid === 'light') {
@@ -32,8 +61,11 @@
       root.setAttribute('data-theme', valid);
     }
     themeBtns.forEach(b => b.classList.toggle('active', b.dataset.setTheme === valid));
+    syncThemeRailPill();
     try { localStorage.setItem('kopilink-theme', valid); } catch {}
-    if (typeof window.__syncVantaTheme === 'function') window.__syncVantaTheme(valid);
+    if (typeof window.__syncVantaTheme === 'function') {
+      requestAnimationFrame(() => window.__syncVantaTheme(valid));
+    }
     if (notify) {
       const t = document.getElementById('toast');
       if (t) {
@@ -58,6 +90,7 @@
         Math.max(x, window.innerWidth - x),
         Math.max(y, window.innerHeight - y)
       );
+      root.classList.add('vt-running');
       const transition = document.startViewTransition(() => commitTheme(valid, true));
       transition.ready.then(() => {
         document.documentElement.animate(
@@ -74,6 +107,9 @@
           }
         );
       }).catch(() => {});
+      transition.finished.finally(() => {
+        root.classList.remove('vt-running');
+      });
       return;
     }
 
@@ -82,6 +118,8 @@
 
   const saved = (() => { try { return localStorage.getItem('kopilink-theme'); } catch { return null; } })();
   applyTheme(saved || 'light', false);
+  syncThemeRailPill = setupSlidingPill(themeRail, '.rail-btn');
+  syncThemeRailPill();
 
   themeBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
@@ -104,7 +142,7 @@
     });
   });
 
-  // ===== 2. Scroll Progress, Navbar Elevation, Scroll-Spy & Back-to-Top =====
+  // ===== 2. Zero-Reflow Cached Scroll Progress, Navbar Elevation, Scroll-Spy & Back-to-Top =====
   const progressBar = document.getElementById('scrollProgress');
   const navbar = document.getElementById('navbar');
   const backTop = document.getElementById('backTop');
@@ -118,6 +156,23 @@
   const lnWordTop = document.getElementById('lnWordTop');
   const lnWordBot = document.getElementById('lnWordBot');
 
+  let cachedMaxScroll = 1;
+  let sectionPositions = [];
+  function measureLayout() {
+    cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const sy = window.scrollY || 0;
+    sectionPositions = allSections.map(sec => ({
+      id: sec.id,
+      top: sec.getBoundingClientRect().top + sy
+    }));
+  }
+
+  let measureTimer = null;
+  function scheduleMeasure() {
+    clearTimeout(measureTimer);
+    measureTimer = setTimeout(measureLayout, 100);
+  }
+
   secDots.forEach(dot => {
     dot.addEventListener('click', () => {
       document.getElementById(dot.dataset.target)?.scrollIntoView({ behavior: 'smooth' });
@@ -125,17 +180,29 @@
   });
 
   let scrollTicking = false;
+  let lastActiveId = null;
+  let wasScrolled = null;
+  let wasBackTop = null;
+
   function updateScrollUI() {
     scrollTicking = false;
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0;
-    if (progressBar) progressBar.style.width = `${pct}%`;
-    navbar?.classList.toggle('scrolled', scrollTop > 20);
-    backTop?.classList.toggle('visible', scrollTop > 420);
+    const scrollTop = window.scrollY || 0;
+    const pct = Math.max(0, Math.min(1, scrollTop / cachedMaxScroll));
+    if (progressBar) progressBar.style.transform = `scaleX(${pct})`;
 
-    // Lightweight GPU-only parallax while Hero is in view (Lando-style kinetic split text)
-    if (scrollTop < 880) {
+    const isScrolled = scrollTop > 20;
+    if (isScrolled !== wasScrolled) {
+      wasScrolled = isScrolled;
+      navbar?.classList.toggle('scrolled', isScrolled);
+    }
+    const showBackTop = scrollTop > 420;
+    if (showBackTop !== wasBackTop) {
+      wasBackTop = showBackTop;
+      backTop?.classList.toggle('visible', showBackTop);
+    }
+
+    // Lightweight GPU-only parallax while Hero is in view
+    if (scrollTop < 900) {
       if (heroStageWrap) heroStageWrap.style.transform = `translate3d(0, ${-scrollTop * 0.05}px, 0)`;
       if (badgeTop) badgeTop.style.transform = `translate3d(0, ${-scrollTop * 0.10}px, 0)`;
       if (badgeBot) badgeBot.style.transform = `translate3d(0, ${scrollTop * 0.05}px, 0)`;
@@ -144,16 +211,17 @@
     }
 
     let activeId = 'hero';
-    for (const sec of allSections) {
-      if (sec.getBoundingClientRect().top <= 200) activeId = sec.id;
+    const probe = scrollTop + 200;
+    for (let i = 0; i < sectionPositions.length; i++) {
+      if (sectionPositions[i].top <= probe) activeId = sectionPositions[i].id;
     }
-    navLinks.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`);
-    });
-    secDots.forEach(d => {
-      d.classList.toggle('active', d.dataset.target === activeId);
-    });
+    if (activeId !== lastActiveId) {
+      lastActiveId = activeId;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`));
+      secDots.forEach(d => d.classList.toggle('active', d.dataset.target === activeId));
+    }
   }
+
   function onScroll() {
     if (!scrollTicking) {
       scrollTicking = true;
@@ -161,11 +229,19 @@
     }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  measureLayout();
   updateScrollUI();
+  window.addEventListener('load', () => {
+    measureLayout();
+    pillSyncCallbacks.forEach(fn => fn());
+  });
+  document.querySelectorAll('img').forEach(img => {
+    if (!img.complete) img.addEventListener('load', scheduleMeasure, { once: true });
+  });
 
   backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-  // ===== 3. Dashboard V14 Style Rolling Number Counter + Staggered Spring Reveal =====
+  // ===== 3. Dashboard V14 Style Rolling Number Counter + Staggered Reveal =====
   function animateCounter(el) {
     const target = parseInt(el.dataset.count, 10);
     if (Number.isNaN(target)) return;
@@ -180,13 +256,12 @@
     }
     requestAnimationFrame(tick);
   }
-  // Immediately roll hero stats right after preloader lifts
   setTimeout(() => {
     document.querySelectorAll('.ln-hero [data-count]').forEach(animateCounter);
   }, 620);
 
   document.querySelectorAll('.reveal').forEach(group => {
-    const kids = group.querySelectorAll('.card, .hmw-card, .figure-card, .screen-card');
+    const kids = group.querySelectorAll('.card, .hmw-card, .figure-card');
     kids.forEach((el, idx) => {
       el.style.setProperty('--stagger', `${Math.min(idx * 55, 330)}ms`);
     });
@@ -197,7 +272,10 @@
       if (entry.isIntersecting) {
         entry.target.classList.add('in-view');
         entry.target.querySelectorAll('[data-count]').forEach(animateCounter);
-      } else {
+        if (entry.target.id === 'screenGrid') {
+          revealObs.unobserve(entry.target);
+        }
+      } else if (entry.target.id !== 'screenGrid') {
         entry.target.classList.remove('in-view');
       }
     });
@@ -205,36 +283,68 @@
 
   document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
-  // ===== 4. Interactive Hero Phone Switcher + Subtle 3D Tilt =====
+  // ===== 4. Preloaded Hero Phone Switcher + rAF-Throttled 3D Tilt =====
   const heroCard = document.getElementById('heroPhoneCard');
   const heroImg = document.getElementById('heroPhoneImg');
+  const heroSwitcher = document.querySelector('.ln-switcher');
   const switchBtns = document.querySelectorAll('.hero-switcher .switch-pill[data-src]');
+  const syncHeroPill = setupSlidingPill(heroSwitcher, '.switch-pill');
+
+  window.addEventListener('load', () => {
+    switchBtns.forEach(btn => {
+      if (btn.dataset.src) {
+        const preImg = new Image();
+        preImg.src = btn.dataset.src;
+      }
+    });
+  });
 
   switchBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       switchBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      syncHeroPill();
       if (!heroImg || !heroCard) return;
       heroImg.classList.add('switching');
       setTimeout(() => {
         heroImg.src = btn.dataset.src;
         heroCard.dataset.caption = btn.dataset.cap || '';
         heroImg.classList.remove('switching');
-      }, 150);
+      }, 130);
     });
   });
 
-  if (heroCard) {
-    heroCard.addEventListener('mousemove', (e) => {
-      const r = heroCard.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      heroCard.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
+  function bindSmoothTilt(el, maxRotX, maxRotY, scaleFactor, onMoveExtra, onLeaveExtra) {
+    if (!el) return;
+    let rafId = 0;
+    let lastE = null;
+    el.addEventListener('mousemove', (e) => {
+      lastE = e;
+      if (!rafId) {
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          if (!lastE) return;
+          const r = el.getBoundingClientRect();
+          const px = (lastE.clientX - r.left) / r.width;
+          const py = (lastE.clientY - r.top) / r.height;
+          const rx = (0.5 - py) * maxRotX;
+          const ry = (px - 0.5) * maxRotY;
+          el.classList.add('tilting');
+          el.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${scaleFactor})`;
+          if (onMoveExtra) onMoveExtra(px, py);
+        });
+      }
     });
-    heroCard.addEventListener('mouseleave', () => {
-      heroCard.style.transform = '';
+    el.addEventListener('mouseleave', () => {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      lastE = null;
+      el.classList.remove('tilting');
+      el.style.transform = '';
+      if (onLeaveExtra) onLeaveExtra();
     });
   }
+
+  bindSmoothTilt(heroCard, 10, 12, 1.02);
 
   // ===== 5. Interactive Brand Stage Toggle & Copy Hex Swatches =====
   const logoStage = document.getElementById('logoStage');
@@ -294,6 +404,8 @@
   const compareAfter = document.getElementById('compareAfter');
   const compareTitle = document.getElementById('compareTitle');
   const comparePoints = document.getElementById('comparePoints');
+  const compareSwitcher = document.querySelector('.compare-head .hero-switcher');
+  const syncComparePill = setupSlidingPill(compareSwitcher, '.switch-pill');
 
   function setComparePos(pct) {
     const clamped = Math.max(0, Math.min(100, pct));
@@ -307,7 +419,6 @@
       compareBefore.style.width = `${compareViewport.clientWidth}px`;
     }
   }
-  window.addEventListener('resize', syncCompareImgWidth);
   syncCompareImgWidth();
 
   compareRange?.addEventListener('input', (e) => setComparePos(Number(e.target.value)));
@@ -332,6 +443,7 @@
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-compare]').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      syncComparePill();
       const d = compareData[btn.dataset.compare];
       if (!d) return;
       if (compareTitle) compareTitle.textContent = d.title;
@@ -346,28 +458,56 @@
     });
   });
 
-  // ===== 7. Gallery Category Filter =====
+  // ===== 7. Gallery Category Filter with Sliding Pill, Staggered Pop & Rolling Count =====
+  const filterPillsWrap = document.querySelector('.filter-pills');
   const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+  const screenGrid = document.getElementById('screenGrid');
   const screenCards = [...document.querySelectorAll('.screen-card')];
   const galleryCount = document.getElementById('galleryCount');
+  const syncFilterPill = setupSlidingPill(filterPillsWrap, '.filter-btn');
+  let lastGalleryCount = screenCards.length;
+
+  function rollGalleryCount(targetCount) {
+    if (!galleryCount) return;
+    const fromCount = lastGalleryCount;
+    lastGalleryCount = targetCount;
+    const dur = 360;
+    const start = performance.now();
+    function step(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const cur = Math.round(fromCount + (targetCount - fromCount) * eased);
+      galleryCount.textContent = `Menampilkan ${cur} layar`;
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      syncFilterPill();
       const f = btn.dataset.filter;
       let visible = 0;
+      screenCards.forEach(card => card.classList.remove('filtering-in'));
+      if (screenGrid) void screenGrid.offsetWidth;
       screenCards.forEach(card => {
         const cats = (card.dataset.cat || '').split(/\s+/);
         const match = f === 'all' || cats.includes(f);
         card.classList.toggle('hidden', !match);
-        if (match) visible++;
+        if (match) {
+          card.style.setProperty('--stagger', `${Math.min(visible * 18, 180)}ms`);
+          card.classList.add('filtering-in');
+          visible++;
+        }
       });
-      if (galleryCount) galleryCount.textContent = `Menampilkan ${visible} layar`;
+      rollGalleryCount(visible);
+      scheduleMeasure();
     });
   });
 
-  // ===== 7b. Click-to-Load Figma Prototype (prevents lag on initial page scroll) =====
+  // ===== 7b. Click-to-Load Figma Prototype =====
   const loadProtoBtn = document.getElementById('loadProtoBtn');
   const protoFacade = document.getElementById('protoFacade');
   const protoMount = document.getElementById('protoEmbedMount');
@@ -381,6 +521,7 @@
     protoMount.innerHTML = '';
     protoMount.appendChild(iframe);
     if (protoFacade) protoFacade.style.display = 'none';
+    scheduleMeasure();
   });
 
   // ===== 8. Interactive Lightbox with Zoom, Drag-to-Pan, Prev/Next & Keyboard =====
@@ -508,7 +649,7 @@
     if (e.key === '0') setLbScale(1);
   });
 
-  // ===== 9. Vanta.js NET Interactive Hero Background (Theme-Synced) =====
+  // ===== 9. Vanta.js NET Interactive Hero Background (Zero-Destroy Update + Offscreen Pause) =====
   const vantaPalettes = {
     light:  { color: 0xA2603D, backgroundColor: 0xF3E9DC },
     dark:   { color: 0xE0A458, backgroundColor: 0x15100D },
@@ -519,9 +660,14 @@
     const el = document.getElementById('vantaBg');
     if (!el || !window.VANTA || !window.VANTA.NET) return;
     const pal = vantaPalettes[themeKey] || vantaPalettes.light;
-    if (vantaInstance) {
-      try { vantaInstance.destroy(); } catch {}
-      vantaInstance = null;
+    if (vantaInstance && typeof vantaInstance.setOptions === 'function') {
+      try {
+        vantaInstance.setOptions({
+          color: pal.color,
+          backgroundColor: pal.backgroundColor
+        });
+        return;
+      } catch {}
     }
     try {
       vantaInstance = window.VANTA.NET({
@@ -535,11 +681,36 @@
         scaleMobile: 1.0,
         color: pal.color,
         backgroundColor: pal.backgroundColor,
-        points: 8.0,
-        maxDistance: 21.0,
-        spacing: 19.0,
+        points: 7.0,
+        maxDistance: 20.0,
+        spacing: 20.0,
         showDots: true
       });
+      if (vantaInstance?.renderer && typeof vantaInstance.renderer.setPixelRatio === 'function') {
+        vantaInstance.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
+      }
+      const heroEl = document.getElementById('hero');
+      if (heroEl && 'IntersectionObserver' in window) {
+        const vantaObs = new IntersectionObserver((entries) => {
+          const entry = entries[0];
+          if (!entry || !vantaInstance) return;
+          try {
+            if (entry.isIntersecting) {
+              el.style.visibility = 'visible';
+              if (!vantaInstance.req && typeof vantaInstance.animationLoop === 'function') {
+                vantaInstance.animationLoop();
+              }
+            } else {
+              if (vantaInstance.req) {
+                cancelAnimationFrame(vantaInstance.req);
+                vantaInstance.req = null;
+              }
+              el.style.visibility = 'hidden';
+            }
+          } catch {}
+        }, { threshold: 0.01 });
+        vantaObs.observe(heroEl);
+      }
     } catch {}
   }
   window.__syncVantaTheme = (themeKey) => initVanta(themeKey);
@@ -551,7 +722,6 @@
     if (!window.RoughNotation) return;
     const { annotate } = window.RoughNotation;
     const targets = [...document.querySelectorAll('.sec-title .serif-em')];
-    const styles = ['underline', 'highlight', 'box', 'circle'];
     const obs = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -584,22 +754,21 @@
   const authorCard = document.getElementById('authorPhotoCard');
   if (authorCard) {
     const glare = authorCard.querySelector('.author-glare');
-    authorCard.addEventListener('mousemove', (e) => {
-      const r = authorCard.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      const rx = (0.5 - py) * 18;
-      const ry = (px - 0.5) * 18;
-      authorCard.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.05)`;
-      if (glare) {
-        glare.style.opacity = '1';
-        glare.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255, 240, 214, 0.42), transparent 62%)`;
+    bindSmoothTilt(
+      authorCard,
+      18,
+      18,
+      1.05,
+      (px, py) => {
+        if (glare) {
+          glare.style.opacity = '1';
+          glare.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255, 240, 214, 0.42), transparent 62%)`;
+        }
+      },
+      () => {
+        if (glare) glare.style.opacity = '0';
       }
-    });
-    authorCard.addEventListener('mouseleave', () => {
-      authorCard.style.transform = '';
-      if (glare) glare.style.opacity = '0';
-    });
+    );
   }
 
   document.querySelectorAll('[data-copy-nim]').forEach(btn => {
@@ -609,4 +778,41 @@
       showToast(`NIM ${nim} berhasil disalin!`);
     });
   });
+
+  // ===== 12. Delegated Cursor-Following Card Spotlight Sheen =====
+  let spotlightRaf = 0;
+  let lastSpotEvent = null;
+  document.addEventListener('pointermove', (e) => {
+    const card = e.target.closest?.('.card, .hmw-card, .test-row');
+    if (!card) return;
+    lastSpotEvent = { card, x: e.clientX, y: e.clientY };
+    if (!spotlightRaf) {
+      spotlightRaf = requestAnimationFrame(() => {
+        spotlightRaf = 0;
+        if (!lastSpotEvent) return;
+        const { card: c, x, y } = lastSpotEvent;
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', `${x - r.left}px`);
+        c.style.setProperty('--my', `${y - r.top}px`);
+      });
+    }
+  }, { passive: true });
+
+  // ===== 13. Debounced Resize Sync (Compare Width, Pills, Cached Scroll Layout) =====
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      syncCompareImgWidth();
+      measureLayout();
+      pillSyncCallbacks.forEach(fn => fn());
+    }, 90);
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      pillSyncCallbacks.forEach(fn => fn());
+      measureLayout();
+    });
+  }
 })();
