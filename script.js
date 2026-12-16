@@ -187,12 +187,15 @@
   mobileMenuBtn?.addEventListener('click', () => {
     const open = mobileDrawer?.classList.toggle('open');
     mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    mobileMenuBtn.textContent = open ? '✕' : '☰';
+    mobileMenuBtn.classList.toggle('is-open', Boolean(open));
   });
   mobileDrawer?.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => {
       mobileDrawer.classList.remove('open');
-      if (mobileMenuBtn) { mobileMenuBtn.setAttribute('aria-expanded', 'false'); mobileMenuBtn.textContent = '☰'; }
+      if (mobileMenuBtn) {
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuBtn.classList.remove('is-open');
+      }
     });
   });
 
@@ -1276,6 +1279,16 @@
       measureLayout();
       pillSyncCallbacks.forEach(fn => fn());
     }, 90);
+  });
+
+  // ===== 14. Interactive Tactile Bounce & Ripple on Custom Duotone Icons =====
+  document.addEventListener('click', (e) => {
+    const ico = e.target.closest?.('.kl-ico');
+    if (!ico) return;
+    ico.classList.remove('is-popping');
+    void ico.offsetWidth;
+    ico.classList.add('is-popping');
+    ico.addEventListener('animationend', () => ico.classList.remove('is-popping'), { once: true });
   });
 
   if (document.fonts && document.fonts.ready) {

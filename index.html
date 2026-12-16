@@ -18,6 +18,135 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- CUSTOM KOPILINK DUOTONE VECTOR ICON SPRITE -->
+  <svg class="kl-svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ico-pin" viewBox="0 0 24 24" fill="none">
+        <path d="M12 21.5s6.5-5.6 6.5-11.1a6.5 6.5 0 1 0-13 0c0 5.5 6.5 11.1 6.5 11.1Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="12" cy="10.4" r="2.4" stroke="currentColor" stroke-width="1.85" />
+      </symbol>
+      <symbol id="ico-coffee" viewBox="0 0 24 24" fill="none">
+        <path d="M5 9.5h10.5v5.2a4.8 4.8 0 0 1-4.8 4.8H9.8A4.8 4.8 0 0 1 5 14.7V9.5Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M15.5 10.5h1.9a2.4 2.4 0 0 1 0 4.8h-1.9M4 21h13" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M8.5 6.2c0-1.1.9-1.7.9-2.8M12 6.2c0-1.1.9-1.7.9-2.8" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-store" viewBox="0 0 24 24" fill="none">
+        <path d="M3.5 9.2 5.2 4.5h13.6l1.7 4.7a2.2 2.2 0 0 1-2.1 2.8c-1.1 0-2-.7-2.2-1.7-.3 1-1.2 1.7-2.2 1.7s-1.9-.7-2.2-1.7c-.3 1-1.2 1.7-2.2 1.7s-1.9-.7-2.2-1.7c-.2 1-1.1 1.7-2.2 1.7a2.2 2.2 0 0 1-2.1-2.8Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+        <path d="M5.5 12v7.5h13V12M9.8 19.5v-4.2h4.4v4.2" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ico-layers" viewBox="0 0 24 24" fill="none">
+        <path d="m12 3.5 8.5 4.4L12 12.3 3.5 7.9 12 3.5Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+        <path d="m3.5 12.2 8.5 4.4 8.5-4.4M3.5 16.5l8.5 4.4 8.5-4.4" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ico-shield-lock" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2.8 4.5 6v5.7c0 4.8 3.2 8.9 7.5 10.3 4.3-1.4 7.5-5.5 7.5-10.3V6L12 2.8Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+        <rect x="9.3" y="11" width="5.4" height="4.4" rx="1.1" stroke="currentColor" stroke-width="1.75" />
+        <path d="M10.4 11V9.6a1.6 1.6 0 0 1 3.2 0V11" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-menu-book" viewBox="0 0 24 24" fill="none">
+        <rect x="4.5" y="3.5" width="15" height="17" rx="2.6" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.85" />
+        <path d="M8.5 8.5h7M8.5 12.2h7M8.5 15.9h4.5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-megaphone" viewBox="0 0 24 24" fill="none">
+        <path d="M4.5 10.2h3.8l8.7-4.5v12.6L8.3 13.8H4.5a1.5 1.5 0 0 1-1.5-1.5v-.6a1.5 1.5 0 0 1 1.5-1.5Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+        <path d="m7.8 14 1.6 5.2h2.3L10.3 14.5M19.5 9.2a4.5 4.5 0 0 1 0 5.6" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ico-target" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.85" />
+        <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.75" />
+        <circle cx="12" cy="12" r="1.4" fill="currentColor" />
+      </symbol>
+      <symbol id="ico-users" viewBox="0 0 24 24" fill="none">
+        <circle cx="9.2" cy="8.2" r="3.2" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.85" />
+        <path d="M3.5 19.2c0-2.9 2.5-5 5.7-5s5.7 2.1 5.7 5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" />
+        <circle cx="16.2" cy="9.2" r="2.3" stroke="currentColor" stroke-width="1.75" />
+        <path d="M16.5 14.6c2.2.4 4 2 4 4.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-compass" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="8.8" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.85" />
+        <polygon points="15.3 8.7 13.5 13.5 8.7 15.3 10.5 10.5 15.3 8.7" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ico-sparkle" viewBox="0 0 24 24" fill="none">
+        <path d="M11.5 3.2 13.4 9l5.8 1.9-5.8 1.9-1.9 5.8-1.9-5.8L3.8 10.9 9.6 9l1.9-5.8Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="M18.6 15.2v4M16.6 17.2h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-bulb" viewBox="0 0 24 24" fill="none">
+        <path d="M12 3.2a6.4 6.4 0 0 0-4.1 11.3c.7.6 1.2 1.5 1.3 2.5h5.6c.1-1 .6-1.9 1.3-2.5A6.4 6.4 0 0 0 12 3.2Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+        <path d="M9.5 19.6h5M10.4 21.5h3.2" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-flask" viewBox="0 0 24 24" fill="none">
+        <path d="M9.5 3.5h5M10.5 3.5v4.8L5.3 17a2.2 2.2 0 0 0 1.9 3.3h9.6a2.2 2.2 0 0 0 1.9-3.3l-5.2-8.7V3.5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M7 14.8h10l1.7 2.2a2.2 2.2 0 0 1-1.9 3.3H7.2A2.2 2.2 0 0 1 5.3 17L7 14.8Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ico-sliders" viewBox="0 0 24 24" fill="none">
+        <path d="M4.5 7h15M4.5 12h15M4.5 17h15" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" />
+        <circle cx="9.2" cy="7" r="2.2" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.85" />
+        <circle cx="15.2" cy="12" r="2.2" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.85" />
+        <circle cx="8.2" cy="17" r="2.2" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.85" />
+      </symbol>
+      <symbol id="ico-route" viewBox="0 0 24 24" fill="none">
+        <circle cx="6.5" cy="17.5" r="2.6" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.85" />
+        <circle cx="17.5" cy="6.5" r="2.6" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.85" />
+        <path d="M9.1 17.5h4.2a2.7 2.7 0 0 0 0-5.4h-2.6a2.7 2.7 0 0 1 0-5.4h4.2" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-chart" viewBox="0 0 24 24" fill="none">
+        <rect x="4.5" y="12.5" width="3.8" height="7" rx="1" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.85" />
+        <rect x="10.1" y="7.5" width="3.8" height="12" rx="1" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.85" />
+        <rect x="15.7" y="4.5" width="3.8" height="15" rx="1" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.85" />
+      </symbol>
+      <symbol id="ico-insight" viewBox="0 0 24 24" fill="none">
+        <polygon points="12 3 19.5 7.4 19.5 16.6 12 21 4.5 16.6 4.5 7.4 12 3" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+        <path d="M12 7.6 13.1 10.9 16.4 12 13.1 13.1 12 16.4 10.9 13.1 7.6 12l3.3-1.1L12 7.6Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ico-check-shield" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2.8 4.5 6v5.7c0 4.8 3.2 8.9 7.5 10.3 4.3-1.4 7.5-5.5 7.5-10.3V6L12 2.8Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+        <path d="m8.8 12.2 2.2 2.2 4.5-4.6" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ico-rocket" viewBox="0 0 24 24" fill="none">
+        <path d="M14.8 4.2c3.2-.5 5 1.3 4.5 4.5-.6 3.5-3.4 6.7-7 8.4l-4.9-4.9c1.7-3.6 4.9-6.4 7.4-8Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+        <circle cx="14.2" cy="9.8" r="1.4" fill="currentColor" />
+        <path d="m8.2 13-3.5.7-.9 2.9 3.6.7M11.7 16.8l-.7 3.5-2.9.9-.7-3.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ico-refresh" viewBox="0 0 24 24" fill="none">
+        <path d="M4.5 11.5A7.5 7.5 0 0 1 17.8 6.8M19.5 12.5a7.5 7.5 0 0 1-13.3 4.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+        <path d="M18.4 3.8v3.6h-3.6M5.6 20.2v-3.6h3.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ico-copy" viewBox="0 0 24 24" fill="none">
+        <rect x="8.5" y="8.5" width="11" height="11" rx="2.2" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.85" />
+        <path d="M15.5 8.5V6.7A2.2 2.2 0 0 0 13.3 4.5H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-palette" viewBox="0 0 24 24" fill="none">
+        <path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2.2-.9 2.2-2.1 0-.6-.2-1.1-.5-1.5-.3-.4-.2-1 .4-1h2.4a4 4 0 0 0 4-4c0-4.6-3.8-8.4-8.5-8.4Z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+        <circle cx="8.3" cy="10.2" r="1.1" fill="currentColor" />
+        <circle cx="11.5" cy="7.6" r="1.1" fill="currentColor" />
+        <circle cx="15.3" cy="9.2" r="1.1" fill="currentColor" />
+      </symbol>
+      <symbol id="ico-board" viewBox="0 0 24 24" fill="none">
+        <rect x="3.8" y="4.5" width="16.4" height="15" rx="2.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.85" />
+        <path d="M9.2 4.5v15M14.8 4.5v15" stroke="currentColor" stroke-width="1.75" />
+        <path d="M5.8 9h1.6M11.2 12.2h1.6M16.8 8.5h1.6" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-play" viewBox="0 0 24 24" fill="none">
+        <path d="M7.5 5.4c0-.8.9-1.3 1.6-.9l10.2 6.6c.7.4.7 1.4 0 1.8L9.1 19.5c-.7.4-1.6-.1-1.6-.9V5.4Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ico-compare" viewBox="0 0 24 24" fill="none">
+        <path d="m9 7.5-4.5 4.5L9 16.5M15 7.5l4.5 4.5L15 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ico-sun" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.85" />
+        <path d="M12 2.8v2.1M12 19.1v2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2.8 12h2.1M19.1 12h2.1M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-moon" viewBox="0 0 24 24" fill="none">
+        <path d="M19.5 14.4A7.6 7.6 0 0 1 9.6 4.5a7.8 7.8 0 1 0 9.9 9.9Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+        <path d="M16.8 5.2v2.4M15.6 6.4H18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-gem" viewBox="0 0 24 24" fill="none">
+        <polygon points="7 4.5 17 4.5 21 9.8 12 20.2 3 9.8 7 4.5" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" />
+        <path d="M3 9.8h18M9.3 4.5 8 9.8l4 10.4 4-10.4-1.3-5.3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- CINEMATIC CURTAIN PRELOADER (Theme-Matched Editorial Intro) -->
   <div class="ln-preloader" id="lnPreloader">
     <div class="ln-pre-watermark" aria-hidden="true">KOPILINK</div>
@@ -78,10 +207,12 @@
           <span class="nav-progress-txt" id="navProgressTxt">0%</span>
         </button>
         <a href="#prototipe" class="btn btn-primary btn-sm nav-cta" id="navProtoCta">
-          <span class="nav-cta-play" aria-hidden="true">▶</span>
+          <span class="nav-cta-play" aria-hidden="true"><svg class="kl-svg-xs"><use href="#ico-play"></use></svg></span>
           <span>Coba Prototipe</span>
         </a>
-        <button class="nav-mobile-btn" id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+        <button class="nav-mobile-btn" id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          <span class="burger-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
       </div>
 
       <div class="nav-preview-tip" id="navPreviewTip" aria-hidden="true">
@@ -131,11 +262,17 @@
         <div class="ln-phone-wrap phone-stage-wrap">
           <div class="ln-phone-aura" aria-hidden="true"></div>
           <div class="ln-orbit-ring" aria-hidden="true"></div>
-          <div class="floating-badge top-left">📍 <span>Radius GPS ≤ 50 m</span></div>
+          <div class="floating-badge top-left">
+            <span class="kl-ico kl-ico-sm tone-emerald" data-anim="pulse"><svg><use href="#ico-pin"></use></svg></span>
+            <span>Radius GPS ≤ 50 m</span>
+          </div>
           <div class="hero-phone-card ln-phone-card" id="heroPhoneCard" data-zoom data-caption="Landing · KOPILINK — Splash screen pembuka dengan logo resmi KOPILINK & transisi otomatis">
             <img id="heroPhoneImg" src="assets/screens/00-landing.png" alt="Preview layar KOPILINK" />
           </div>
-          <div class="floating-badge bottom-right">☕ <span>3 Kedai Kopi Buka · Live</span></div>
+          <div class="floating-badge bottom-right">
+            <span class="kl-ico kl-ico-sm tone-caramel" data-anim="tilt"><svg><use href="#ico-coffee"></use></svg></span>
+            <span>3 Kedai Kopi Buka · Live</span>
+          </div>
         </div>
 
         <div class="hero-switcher ln-switcher" role="tablist" aria-label="Pilih tampilan layar">
@@ -218,7 +355,7 @@
 
       <div class="grid-2 reveal" style="margin-bottom: 18px;">
         <div class="card">
-          <h3>☕ Peran Pembeli (18 Layar)</h3>
+          <h3 class="card-heading"><span class="kl-ico tone-caramel" data-anim="tilt"><svg><use href="#ico-coffee"></use></svg></span><span>Peran Pembeli (18 Layar)</span></h3>
           <p>Pilih peran sebelum daftar akun, cari kopi keliling, kedai kopi, atau menu kopi dengan pencarian ringkas, filter <strong>Rating 4,7+</strong> atau <strong>Buka</strong>, pantau info pindah lokasi &amp; catatan pembayaran, Check-In terverifikasi radius GPS 50 m (termasuk kondisi di luar radius), hingga tulis ulasan.</p>
           <div class="pill-list">
             <span class="pill">Pencarian Ringkas</span>
@@ -228,7 +365,7 @@
           </div>
         </div>
         <div class="card">
-          <h3>🏪 Peran Penjual (13 Layar)</h3>
+          <h3 class="card-heading"><span class="kl-ico tone-emerald" data-anim="tilt"><svg><use href="#ico-store"></use></svg></span><span>Peran Penjual (13 Layar)</span></h3>
           <p>Masuk lewat tab khusus Penjual (termasuk login cepat Google/Facebook/X), ubah status <strong>Buka / Tutup</strong> interaktif satu klik, pantau <strong>Ringkasan hari ini</strong> &amp; <strong>Notifikasi penjual</strong>, perbarui lokasi mangkal &amp; <strong>Catatan pelanggan</strong> lewat tombol <em>Pindah</em>, kelola menu, jadwal, serta ulasan terverifikasi.</p>
           <div class="pill-list">
             <span class="pill">Buka / Tutup Interaktif</span>
@@ -240,7 +377,7 @@
       </div>
 
       <div class="card card-soft reveal">
-        <h3>🧩 Pembagian Tahap &amp; Kontribusi Perancangan</h3>
+        <h3 class="card-heading"><span class="kl-ico tone-amber" data-anim="tilt"><svg><use href="#ico-layers"></use></svg></span><span>Pembagian Tahap &amp; Kontribusi Perancangan</span></h3>
         <p style="margin-bottom: 10px;">
           Proyek KOPILINK diawali dengan <strong>riset lapangan &amp; penyusunan wireflow awal bersama tim praktikum</strong>, lalu dilanjutkan ke tahap <strong>perancangan sistem desain, prototipe high-fidelity, serta evaluasi iterasi secara individu</strong>:
         </p>
@@ -275,12 +412,12 @@
         <div class="card"><h3>Narasumber 3 (Penjual C)</h3><p>Titik jualan berpindah mengikuti event dan cuaca, sehingga pelanggan sering kesulitan memastikan apakah lapak sedang buka atau pindah.</p></div>
         <div class="card"><h3>Narasumber 4 (Penjual D)</h3><p>Membutuhkan cara praktis mengabarkan jam buka, lokasi mangkal terbaru, dan info menu baru tanpa harus membalas chat satu per satu.</p></div>
       </div>
-      <p class="privacy-note reveal">🔒 Identitas pribadi seluruh peserta riset disamarkan (Narasumber 1–4) sesuai ketentuan etika privasi dokumentasi praktikum. Temuan utama di atas menjadi dasar pengelompokan masalah pada fase <strong>Define</strong>.</p>
+      <p class="privacy-note reveal"><span class="kl-ico kl-ico-sm tone-emerald" data-anim="lift"><svg><use href="#ico-shield-lock"></use></svg></span><span>Identitas pribadi seluruh peserta riset disamarkan (Narasumber 1–4) sesuai ketentuan etika privasi dokumentasi praktikum. Temuan utama di atas menjadi dasar pengelompokan masalah pada fase <strong>Define</strong>.</span></p>
 
       <div class="grid-3 reveal" style="margin-bottom: 26px;">
-        <div class="card card-soft"><h3>📍 Lokasi &amp; Jam Berubah</h3><p>Pelanggan sering sudah datang ke titik biasa, tapi lapak ternyata tutup atau pindah lokasi.</p></div>
-        <div class="card card-soft"><h3>📋 Menu Belum Digital</h3><p>Pembeli baru belum tahu variasi rasa, harga, maupun info pembayaran (QRIS / uang pas) sebelum berangkat.</p></div>
-        <div class="card card-soft"><h3>📣 Promosi Terbatas</h3><p>Penjual kesulitan bikin konten promosi sendiri dan belum punya wadah komunitas untuk berbagi info lokasi/event.</p></div>
+        <div class="card card-soft"><h3 class="card-heading"><span class="kl-ico tone-emerald" data-anim="pulse"><svg><use href="#ico-pin"></use></svg></span><span>Lokasi &amp; Jam Berubah</span></h3><p>Pelanggan sering sudah datang ke titik biasa, tapi lapak ternyata tutup atau pindah lokasi.</p></div>
+        <div class="card card-soft"><h3 class="card-heading"><span class="kl-ico tone-caramel" data-anim="lift"><svg><use href="#ico-menu-book"></use></svg></span><span>Menu Belum Digital</span></h3><p>Pembeli baru belum tahu variasi rasa, harga, maupun info pembayaran (QRIS / uang pas) sebelum berangkat.</p></div>
+        <div class="card card-soft"><h3 class="card-heading"><span class="kl-ico tone-rose" data-anim="lift"><svg><use href="#ico-megaphone"></use></svg></span><span>Promosi Terbatas</span></h3><p>Penjual kesulitan bikin konten promosi sendiri dan belum punya wadah komunitas untuk berbagi info lokasi/event.</p></div>
       </div>
 
       <div class="figure-card reveal">
@@ -353,22 +490,22 @@
       <div class="callout reveal">
         <div class="callout-quote-mark" aria-hidden="true">“</div>
         <div class="callout-top">
-          <span class="callout-badge">🎯 Problem Statement Utama</span>
+          <span class="callout-badge"><svg class="kl-svg-inline"><use href="#ico-target"></use></svg><span>Problem Statement Utama</span></span>
         </div>
         <p class="callout-statement">
           “Penjual kopi keliling membutuhkan wadah digital yang ringkas untuk mengabarkan <em>lokasi terbaru</em>, <em>status buka/tutup</em>, catatan pelanggan, dan <em>katalog menu bergambar</em> secara real-time, agar pembeli bisa menemukan kopi keliling &amp; kedai kopi aktif tanpa khawatir kecele.”
         </p>
         <div class="callout-pillars">
           <div class="callout-pillar">
-            <span>👤 Pengguna</span>
+            <span class="pillar-head"><i class="kl-ico kl-ico-xs tone-caramel" data-anim="lift"><svg><use href="#ico-users"></use></svg></i><span>Pengguna</span></span>
             <p>Penjual kopi keliling yang berpindah titik mangkal, kedai kopi, &amp; para pecinta kopi di Kota Madiun.</p>
           </div>
           <div class="callout-pillar">
-            <span>📌 Kebutuhan Inti</span>
+            <span class="pillar-head"><i class="kl-ico kl-ico-xs tone-emerald" data-anim="pulse"><svg><use href="#ico-compass"></use></svg></i><span>Kebutuhan Inti</span></span>
             <p>Info lokasi real-time, status buka/tutup 1-klik, katalog foto menu, dan wadah promosi bersama.</p>
           </div>
           <div class="callout-pillar">
-            <span>✨ Dampak yang Dituju</span>
+            <span class="pillar-head"><i class="kl-ico kl-ico-xs tone-amber" data-anim="pulse"><svg><use href="#ico-sparkle"></use></svg></i><span>Dampak yang Dituju</span></span>
             <p>Pembeli datang dengan yakin tanpa kecele, dan lapak penjual lebih mudah ditemukan pelanggan baru.</p>
           </div>
         </div>
@@ -383,7 +520,7 @@
       </div>
 
       <div class="card card-soft reveal">
-        <h3>🎯 Alasan Prioritas Masalah</h3>
+        <h3 class="card-heading"><span class="kl-ico tone-rose" data-anim="pulse"><svg><use href="#ico-target"></use></svg></span><span>Alasan Prioritas Masalah</span></h3>
         <p>Dari 5 kategori pada <em>Affinity Diagram</em>, masalah <strong>ketidakpastian lokasi &amp; status buka/tutup</strong>, <strong>katalog menu belum digital</strong>, dan <strong>promosi terbatas</strong> dipilih sebagai prioritas utama karena paling sering dikeluhkan oleh keempat narasumber dan berdampak langsung pada batalnya kunjungan pembeli. Sementara kendala logistik fisik (membawa bahan baku dengan motor) tidak diprioritaskan karena berada di luar cakupan solusi aplikasi mobile.</p>
       </div>
     </div>
@@ -419,7 +556,7 @@
       </div>
 
       <div class="card card-soft reveal">
-        <h3>💡 Alasan Pemilihan Ide &amp; Kaitan ke Rumusan Masalah</h3>
+        <h3 class="card-heading"><span class="kl-ico tone-amber" data-anim="lift"><svg><use href="#ico-bulb"></use></svg></span><span>Alasan Pemilihan Ide &amp; Kaitan ke Rumusan Masalah</span></h3>
         <p>Keempat kelompok fitur di atas dipilih berdasarkan hasil <em>brainstorming</em> dan pemetaan kuadran <strong>High Impact – Low/Medium Effort</strong>. Setiap fitur menjawab langsung pertanyaan HMW: peta &amp; status Buka/Tutup menjawab <em>HMW 1 &amp; 5</em>, catatan pembayaran menjawab <em>HMW 2</em>, Komunitas Penjual &amp; Peringkat menjawab <em>HMW 3</em> (usulan wadah promosi penjual), serta katalog foto menu menjawab <em>HMW 4</em>.</p>
       </div>
     </div>
@@ -727,7 +864,7 @@
             <img src="assets/screens/20-beranda-penjual.png" alt="Layar Beranda Penjual" loading="lazy" decoding="async" />
           </div>
           <p>Prototipe interaktif dimuat saat kamu klik tombol di bawah agar halaman portofolio tetap super ringan dan lancar saat di-scroll.</p>
-          <button type="button" class="btn btn-primary" id="loadProtoBtn">▶ Muat &amp; Mainkan Prototipe Figma</button>
+          <button type="button" class="btn btn-primary" id="loadProtoBtn"><svg class="kl-svg-sm"><use href="#ico-play"></use></svg><span>Muat &amp; Mainkan Prototipe Figma</span></button>
         </div>
         <div id="protoEmbedMount"></div>
         <div class="proto-actions">
@@ -753,7 +890,7 @@
       <!-- Usability Testing Summary (Rubrik Poin 6) -->
       <div class="grid-2 reveal" style="margin-bottom: 24px;">
         <div class="card">
-          <h3>🧪 Hasil Skenario Uji (5 Peserta · P1–P5)</h3>
+          <h3 class="card-heading"><span class="kl-ico tone-emerald" data-anim="lift"><svg><use href="#ico-flask"></use></svg></span><span>Hasil Skenario Uji (5 Peserta · P1–P5)</span></h3>
           <div class="test-list">
             <div class="test-row">
               <span class="test-badge ok">5/5 Lulus</span>
@@ -775,7 +912,7 @@
         </div>
 
         <div class="card">
-          <h3>🔧 Tindak Lanjut: Sudah Direvisi vs Usulan Lanjutan</h3>
+          <h3 class="card-heading"><span class="kl-ico tone-caramel" data-anim="spin"><svg><use href="#ico-sliders"></use></svg></span><span>Tindak Lanjut: Sudah Direvisi vs Usulan Lanjutan</span></h3>
           <div class="test-list">
             <div class="test-row">
               <span class="test-badge ok">Direvisi ✓</span>
@@ -816,7 +953,7 @@
               <div class="compare-before-wrap" id="compareBeforeWrap">
                 <img id="compareBefore" src="assets/wireflow/beranda-pembeli-wireflow.png" alt="Sebelum Wireflow Kelompok" />
               </div>
-              <div class="compare-handle" id="compareHandle">⇄</div>
+              <div class="compare-handle" id="compareHandle"><svg class="kl-svg-sm"><use href="#ico-compare"></use></svg></div>
               <span class="compare-tag left">Wireflow</span>
               <span class="compare-tag right">High-Fi</span>
             </div>
@@ -842,15 +979,15 @@
 
       <div class="grid-3 reveal">
         <div class="card card-soft">
-          <h3>🔒 Alur Akun Lebih Fokus</h3>
+          <h3 class="card-heading"><span class="kl-ico tone-caramel" data-anim="lift"><svg><use href="#ico-shield-lock"></use></svg></span><span>Alur Akun Lebih Fokus</span></h3>
           <p>Pengguna memilih peran (<strong>Pembeli</strong> atau <strong>Penjual</strong>) sebelum registrasi, sehingga form daftar sesuai kebutuhan dan fitur ganti peran yang membingungkan di Profil dihapus.</p>
         </div>
         <div class="card card-soft">
-          <h3>📍 Konsep Kopi Keliling Nyambung</h3>
+          <h3 class="card-heading"><span class="kl-ico tone-emerald" data-anim="pulse"><svg><use href="#ico-route"></use></svg></span><span>Konsep Kopi Keliling Nyambung</span></h3>
           <p>Penjual cukup tekan <strong>Pindah</strong> di Beranda untuk mengubah lokasi &amp; menulis catatan pelanggan, lalu pembeli langsung melihat info pindah di Notifikasi dan Detail kedai.</p>
         </div>
         <div class="card card-soft">
-          <h3>📊 Kolom Status Dinamis Rapi</h3>
+          <h3 class="card-heading"><span class="kl-ico tone-amber" data-anim="lift"><svg><use href="#ico-chart"></use></svg></span><span>Kolom Status Dinamis Rapi</span></h3>
           <p>Semua angka yang bisa berubah (jumlah kedai buka/tutup, menu aktif, jadwal, obrolan komunitas) dipisahkan ke kolom status berwarna agar cepat dipindai.</p>
         </div>
       </div>
@@ -870,22 +1007,22 @@
 
       <div class="grid-3 reveal" style="margin-bottom: 22px;">
         <div class="card">
-          <h3>🧠 Pelajaran Terbesar</h3>
+          <h3 class="card-heading"><span class="kl-ico tone-caramel" data-anim="lift"><svg><use href="#ico-insight"></use></svg></span><span>Pelajaran Terbesar</span></h3>
           <p>Riset langsung ke 4 penjual kopi keliling membuka masalah nyata yang sebelumnya tidak terpikirkan — mulai dari kebutuhan update titik <strong>Pindah lokasi</strong>, <strong>Catatan pembayaran (QRIS/uang pas)</strong>, hingga validasi <strong>Check-In radius 50 m</strong> tanpa repot QR.</p>
         </div>
         <div class="card">
-          <h3>🧪 Evaluasi &amp; Validasi Alur</h3>
+          <h3 class="card-heading"><span class="kl-ico tone-emerald" data-anim="lift"><svg><use href="#ico-check-shield"></use></svg></span><span>Evaluasi &amp; Validasi Alur</span></h3>
           <p>Pengujian langsung membuktikan bahwa detail kecil seperti arah tombol kembali, urutan tab navigasi, dan kejelasan tombol status Buka/Tutup sangat menentukan kenyamanan pengguna saat memakai aplikasi di lapangan.</p>
         </div>
         <div class="card">
-          <h3>🚀 Pengembangan Berikutnya</h3>
+          <h3 class="card-heading"><span class="kl-ico tone-rose" data-anim="lift"><svg><use href="#ico-rocket"></use></svg></span><span>Pengembangan Berikutnya</span></h3>
           <p>Integrasi peta GPS real-time (Google Maps/Mapbox), notifikasi push otomatis saat lapak favorit berpindah titik mangkal, serta ringkasan jam ramai untuk membantu penjual menentukan lokasi jualan.</p>
         </div>
       </div>
 
       <div class="callout reveal" style="margin-bottom: 24px;">
         <div class="callout-top">
-          <span class="callout-badge">🔄 Contoh Keputusan Desain yang Berubah dari Riset &amp; Pengujian</span>
+          <span class="callout-badge"><svg class="kl-svg-inline"><use href="#ico-refresh"></use></svg><span>Contoh Keputusan Desain yang Berubah dari Riset &amp; Pengujian</span></span>
         </div>
         <div class="rubric-two-col">
           <div>
@@ -911,9 +1048,9 @@
             <h3>Gevarrel Zeva Aziel D</h3>
             <p>Mahasiswa <strong>TRPL 3B</strong> · Politeknik Negeri Madiun — UAS Perancangan UI/UX.</p>
             <div class="author-chips">
-              <button type="button" class="author-chip-btn" data-copy-nim="254311055">📋 NIM: 254311055</button>
-              <span class="author-chip">🎨 39 Layar Figma</span>
-              <span class="author-chip">📍 Madiun</span>
+              <button type="button" class="author-chip-btn" data-copy-nim="254311055"><svg class="kl-svg-chip"><use href="#ico-copy"></use></svg><span>NIM: 254311055</span></button>
+              <span class="author-chip"><svg class="kl-svg-chip"><use href="#ico-layers"></use></svg><span>39 Layar Figma</span></span>
+              <span class="author-chip"><svg class="kl-svg-chip"><use href="#ico-pin"></use></svg><span>Madiun</span></span>
             </div>
           </div>
         </div>
@@ -958,9 +1095,9 @@
         <div class="footer-col">
           <h4>Tautan Langsung</h4>
           <div class="footer-links-col">
-            <a target="_blank" rel="noopener" href="https://www.figma.com/proto/iJQ6IrrQIQPNCtYOYA952r/Untitled?node-id=321-2499&starting-point-node-id=321%3A2499&scaling=scale-down">▶ Mainkan Prototipe Figma ↗</a>
-            <a target="_blank" rel="noopener" href="https://www.figma.com/design/iJQ6IrrQIQPNCtYOYA952r/Untitled?node-id=68-260">🎨 File Desain &amp; UI Kit ↗</a>
-            <a target="_blank" rel="noopener" href="https://www.figma.com/design/iJQ6IrrQIQPNCtYOYA952r/Untitled?node-id=157-2537">📋 Papan Riset Design Thinking ↗</a>
+            <a target="_blank" rel="noopener" href="https://www.figma.com/proto/iJQ6IrrQIQPNCtYOYA952r/Untitled?node-id=321-2499&starting-point-node-id=321%3A2499&scaling=scale-down"><span class="footer-link-ico"><svg><use href="#ico-play"></use></svg></span><span>Mainkan Prototipe Figma ↗</span></a>
+            <a target="_blank" rel="noopener" href="https://www.figma.com/design/iJQ6IrrQIQPNCtYOYA952r/Untitled?node-id=68-260"><span class="footer-link-ico"><svg><use href="#ico-palette"></use></svg></span><span>File Desain &amp; UI Kit ↗</span></a>
+            <a target="_blank" rel="noopener" href="https://www.figma.com/design/iJQ6IrrQIQPNCtYOYA952r/Untitled?node-id=157-2537"><span class="footer-link-ico"><svg><use href="#ico-board"></use></svg></span><span>Papan Riset Design Thinking ↗</span></a>
           </div>
           <div class="footer-author">
             <div class="footer-avatar" data-zoom data-caption="Gevarrel Zeva Aziel D · NIM 254311055 · TRPL 3B">
@@ -1005,15 +1142,15 @@
   <!-- FLOATING LEFT-SIDE THEME DOCK (Always visible: Light / Dark / Maroon + Circular Wipe) -->
   <aside class="theme-rail" id="themeRail" aria-label="Pilih mode warna">
     <button class="rail-btn active" type="button" data-set-theme="light" data-tip="Light · Latte" aria-label="Mode Light">
-      <span class="rail-icon">☀</span>
+      <span class="rail-icon"><svg><use href="#ico-sun"></use></svg></span>
       <span class="rail-label">Light</span>
     </button>
     <button class="rail-btn" type="button" data-set-theme="dark" data-tip="Dark · Espresso" aria-label="Mode Dark">
-      <span class="rail-icon">☾</span>
+      <span class="rail-icon"><svg><use href="#ico-moon"></use></svg></span>
       <span class="rail-label">Dark</span>
     </button>
     <button class="rail-btn" type="button" data-set-theme="maroon" data-tip="Velvet Maroon" aria-label="Mode Maroon">
-      <span class="rail-icon">◆</span>
+      <span class="rail-icon"><svg><use href="#ico-gem"></use></svg></span>
       <span class="rail-label">Maroon</span>
     </button>
   </aside>
