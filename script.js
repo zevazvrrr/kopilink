@@ -1,5 +1,8 @@
 (() => {
   // ===== 0. Theme-Matched Unhurried Cinematic Preloader Curtain + Choreographed Reveal =====
+  const isCoarsePointer = Boolean(window.matchMedia?.('(pointer: coarse)').matches);
+  let lastScrollTs = 0;
+
   const heroStats = [...document.querySelectorAll('.ln-hero [data-count]')];
   heroStats.forEach(el => {
     el.textContent = `0${el.dataset.suffix || ''}`;
@@ -198,6 +201,15 @@
       }
     });
   });
+  document.addEventListener('pointerdown', (e) => {
+    if (mobileDrawer?.classList.contains('open') && !e.target.closest?.('.nav-wrap')) {
+      mobileDrawer.classList.remove('open');
+      if (mobileMenuBtn) {
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuBtn.classList.remove('is-open');
+      }
+    }
+  }, { passive: true });
 
   // ===== 2. Zero-Reflow Cached Scroll Progress, Interactive Navbar, Scroll-Spy & Back-to-Top =====
   const progressBar = document.getElementById('scrollProgress');
@@ -378,8 +390,8 @@
       document.body.classList.add('hero-settled');
     }
 
-    // Lightweight GPU-only parallax while Hero is in view (after choreographed entrance settles)
-    if (scrollTop < 900 && document.body.classList.contains('hero-settled')) {
+    // Lightweight GPU-only parallax while Hero is in view (desktop only; keep mobile native compositor)
+    if (!isCoarsePointer && scrollTop < 900 && document.body.classList.contains('hero-settled')) {
       if (heroStageWrap) heroStageWrap.style.transform = `translate3d(0, ${-scrollTop * 0.05}px, 0)`;
       if (badgeTop) badgeTop.style.transform = `translate3d(0, ${-scrollTop * 0.10}px, 0)`;
       if (badgeBot) badgeBot.style.transform = `translate3d(0, ${scrollTop * 0.05}px, 0)`;
@@ -404,6 +416,7 @@
   }
 
   function onScroll() {
+    lastScrollTs = performance.now();
     if (!scrollTicking) {
       scrollTicking = true;
       requestAnimationFrame(updateScrollUI);
@@ -576,7 +589,7 @@
   });
 
   function bindSmoothTilt(el, maxRotX, maxRotY, scaleFactor, onMoveExtra, onLeaveExtra) {
-    if (!el) return;
+    if (!el || isCoarsePointer) return;
     let rafId = 0;
     let lastE = null;
     el.addEventListener('mousemove', (e) => {
@@ -900,6 +913,24 @@
   lightbox?.addEventListener('click', (e) => {
     if (e.target === lightbox || e.target === lbStage) closeLightbox();
   });
+
+  // Android / touch swipe left-right inside Lightbox when not zoomed
+  let lbTouchX = 0;
+  let lbTouchY = 0;
+  lbStage?.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    lbTouchX = e.touches[0].clientX;
+    lbTouchY = e.touches[0].clientY;
+  }, { passive: true });
+  lbStage?.addEventListener('touchend', (e) => {
+    if (lbScale > 1.02 || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - lbTouchX;
+    const dy = e.changedTouches[0].clientY - lbTouchY;
+    if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) lbNext?.click();
+      else lbPrev?.click();
+    }
+  }, { passive: true });
   document.addEventListener('keydown', (e) => {
     if (!lightbox?.classList.contains('open')) return;
     if (e.key === 'Escape') closeLightbox();
@@ -939,7 +970,7 @@
     const topoSvg = document.querySelector('.kl-topo-svg');
     let w = window.innerWidth;
     let h = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    let dpr = isCoarsePointer ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
 
     let nodes = [];
     const ripples = [];
@@ -949,10 +980,12 @@
     let mx = targetX;
     let my = targetY;
     let prevScrollY = window.scrollY || 0;
+    let lastBgDrawTs = 0;
     let bgRaf = 0;
 
     function buildNodes() {
-      const targetCount = w < 768 ? 16 : 28;
+      const targetCount = w < 768 ? 11 : 28;
+      const beaconCount = w < 768 ? 3 : 5;
       nodes = [];
       for (let i = 0; i < targetCount; i++) {
         nodes.push({
@@ -960,8 +993,8 @@
           y: Math.random() * h,
           vx: (Math.random() - 0.5) * 0.28,
           vy: (Math.random() - 0.5) * 0.28,
-          r: i < 5 ? 3.2 : 1.7 + Math.random() * 1.4,
-          isBeacon: i < 5,
+          r: i < beaconCount ? 3.2 : 1.7 + Math.random() * 1.4,
+          isBeacon: i < beaconCount,
           phase: Math.random() * Math.PI * 2
         });
       }
@@ -970,7 +1003,7 @@
     function resizeCanvas() {
       w = window.innerWidth;
       h = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      dpr = isCoarsePointer ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       canvas.style.width = `${w}px`;
@@ -981,18 +1014,20 @@
 
     resizeCanvas();
 
-    window.addEventListener('pointermove', (e) => {
-      hasPointer = true;
-      targetX = e.clientX;
-      targetY = e.clientY;
-    }, { passive: true });
+    if (!isCoarsePointer) {
+      window.addEventListener('pointermove', (e) => {
+        hasPointer = true;
+        targetX = e.clientX;
+        targetY = e.clientY;
+      }, { passive: true });
+    }
 
     document.addEventListener('mouseleave', () => {
       hasPointer = false;
     });
 
     window.addEventListener('pointerdown', (e) => {
-      if (e.target.closest?.('a, button, input, .screen-card, .figure-img-wrap, .scenario-step, .hero-phone-card, .author-photo-card, .footer-avatar, .compare-viewport, .lightbox')) {
+      if (e.target.closest?.('a, button, input, .screen-card, .figure-img-wrap, .scenario-step, .hero-phone-card, .author-photo-card, .compare-viewport, .lightbox')) {
         return;
       }
       ripples.push({
@@ -1005,17 +1040,24 @@
       });
     }, { passive: true });
 
-    function drawFrame() {
+    function drawFrame(now) {
       bgRaf = 0;
       if (document.hidden) return;
+      if (isCoarsePointer && ripples.length === 0) {
+        if (now - lastScrollTs < 130 || now - lastBgDrawTs < 42) {
+          bgRaf = requestAnimationFrame(drawFrame);
+          return;
+        }
+      }
+      lastBgDrawTs = now || performance.now();
 
       const pal = activePal;
       const curScrollY = window.scrollY || 0;
       const scrollDelta = curScrollY - prevScrollY;
       prevScrollY = curScrollY;
 
-      // Subtle breathing drift on fixed map contour lines
-      if (topoSvg && scrollDelta !== 0) {
+      // Subtle breathing drift on fixed map contour lines (desktop)
+      if (topoSvg && !isCoarsePointer && scrollDelta !== 0) {
         const shift = -Math.sin(curScrollY * 0.0012) * 14;
         topoSvg.style.transform = `translate3d(0, ${shift}px, 0)`;
       }
@@ -1025,7 +1067,7 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // 1. Soft 380px diameter (190px radius) / ambient cursor aura glow
+      // 1. Soft ambient cursor aura glow
       const auraR = hasPointer ? 260 : 320;
       const gx = hasPointer ? mx : w * 0.5;
       const gy = hasPointer ? my : h * 0.42;
@@ -1046,8 +1088,9 @@
         if (hasPointer) {
           const dx = mx - n.x;
           const dy = my - n.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 14 && dist < 185) {
+          const d2 = dx * dx + dy * dy;
+          if (d2 > 196 && d2 < 34225) {
+            const dist = Math.sqrt(d2);
             const pull = ((185 - dist) / 185) * 0.018;
             n.x += (dx / dist) * pull * 10;
             n.y += (dy / dist) * pull * 10;
@@ -1060,14 +1103,17 @@
         else if (n.y > h + 20) n.y = -20;
       }
 
-      // 3. Node-to-node proximity constellation (< 145px)
+      // 3. Node-to-node proximity constellation (< 145px -> d2 < 21025)
       ctx.lineWidth = 1;
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
-          const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < 145) {
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 21025) {
+            const dist = Math.sqrt(d2);
             const alpha = (1 - dist / 145) * 0.20;
             ctx.strokeStyle = `rgba(${pal.line}, ${alpha.toFixed(3)})`;
             ctx.beginPath();
@@ -1091,8 +1137,11 @@
 
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
-          const dist = Math.hypot(mx - n.x, my - n.y);
-          if (dist < 185) {
+          const dx = mx - n.x;
+          const dy = my - n.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 34225) {
+            const dist = Math.sqrt(d2);
             const alpha = (1 - dist / 185) * 0.34;
             ctx.strokeStyle = n.isBeacon
               ? `rgba(${pal.beacon}, ${(alpha * 1.15).toFixed(3)})`
@@ -1248,27 +1297,39 @@
       const nim = btn.dataset.copyNim;
       try { await navigator.clipboard.writeText(nim); } catch {}
       showToast(`NIM ${nim} berhasil disalin!`);
+      const lbl = btn.querySelector('.nim-btn-label');
+      if (lbl) {
+        if (btn.__copyTimer) clearTimeout(btn.__copyTimer);
+        btn.classList.add('copied');
+        lbl.textContent = '✓ NIM Tersalin!';
+        btn.__copyTimer = setTimeout(() => {
+          btn.classList.remove('copied');
+          lbl.textContent = `NIM: ${nim} · Salin`;
+        }, 1800);
+      }
     });
   });
 
-  // ===== 12. Delegated Cursor-Following Card Spotlight Sheen =====
-  let spotlightRaf = 0;
-  let lastSpotEvent = null;
-  document.addEventListener('pointermove', (e) => {
-    const card = e.target.closest?.('.card, .hmw-card, .test-row, .navbar');
-    if (!card) return;
-    lastSpotEvent = { card, x: e.clientX, y: e.clientY };
-    if (!spotlightRaf) {
-      spotlightRaf = requestAnimationFrame(() => {
-        spotlightRaf = 0;
-        if (!lastSpotEvent) return;
-        const { card: c, x, y } = lastSpotEvent;
-        const r = c.getBoundingClientRect();
-        c.style.setProperty('--mx', `${x - r.left}px`);
-        c.style.setProperty('--my', `${y - r.top}px`);
-      });
-    }
-  }, { passive: true });
+  // ===== 12. Delegated Cursor-Following Card Spotlight Sheen (Desktop Pointer Only) =====
+  if (!isCoarsePointer) {
+    let spotlightRaf = 0;
+    let lastSpotEvent = null;
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest?.('.card, .hmw-card, .test-row, .navbar, .author-spotlight');
+      if (!card) return;
+      lastSpotEvent = { card, x: e.clientX, y: e.clientY };
+      if (!spotlightRaf) {
+        spotlightRaf = requestAnimationFrame(() => {
+          spotlightRaf = 0;
+          if (!lastSpotEvent) return;
+          const { card: c, x, y } = lastSpotEvent;
+          const r = c.getBoundingClientRect();
+          c.style.setProperty('--mx', `${x - r.left}px`);
+          c.style.setProperty('--my', `${y - r.top}px`);
+        });
+      }
+    }, { passive: true });
+  }
 
   // ===== 13. Debounced Resize Sync (Compare Width, Pills, Cached Scroll Layout) =====
   let resizeTimer = null;
