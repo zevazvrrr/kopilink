@@ -72,35 +72,39 @@
 html { scroll-behavior: smooth; font-size: 16px; }
 body {
   font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-  background-color: var(--bg);
+  background-color: #F8F2E9;
   background-image:
-    radial-gradient(680px circle at 88% 6%, rgba(200, 137, 75, 0.22), transparent 62%),
-    radial-gradient(560px circle at 8% 28%, rgba(168, 118, 82, 0.16), transparent 62%),
-    radial-gradient(640px circle at 85% 68%, rgba(200, 137, 75, 0.15), transparent 65%),
-    radial-gradient(var(--dot-color) 1.15px, transparent 1.15px),
-    linear-gradient(175deg, #F6EFE5 0%, #EFE2D0 50%, #F5ECE0 100%);
-  background-size: auto, auto, auto, 26px 26px, auto;
+    radial-gradient(820px circle at 12% 8%, rgba(214, 148, 86, 0.16), transparent 62%),
+    radial-gradient(760px circle at 88% 22%, rgba(162, 96, 61, 0.13), transparent 64%),
+    radial-gradient(840px circle at 50% 82%, rgba(200, 137, 75, 0.11), transparent 68%),
+    linear-gradient(to right, rgba(138, 86, 54, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 86, 54, 0.038) 1px, transparent 1px),
+    linear-gradient(180deg, #FBF7F1 0%, #F4EAE0 50%, #F9F3EB 100%);
+  background-size: auto, auto, auto, 88px 88px, 88px 88px, auto;
   color: var(--ink);
   line-height: 1.65;
   overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 [data-theme="dark"] body {
+  background-color: #130E0B;
   background-image:
-    radial-gradient(680px circle at 88% 6%, rgba(200, 137, 75, 0.14), transparent 62%),
-    radial-gradient(560px circle at 8% 32%, rgba(122, 84, 70, 0.16), transparent 62%),
-    radial-gradient(var(--dot-color) 1.15px, transparent 1.15px),
-    linear-gradient(175deg, #16100C 0%, #1C1410 50%, #140E0B 100%);
-  background-size: auto, auto, 26px 26px, auto;
+    radial-gradient(820px circle at 14% 10%, rgba(224, 164, 88, 0.12), transparent 62%),
+    radial-gradient(760px circle at 86% 28%, rgba(162, 96, 61, 0.12), transparent 64%),
+    linear-gradient(to right, rgba(224, 164, 88, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(224, 164, 88, 0.032) 1px, transparent 1px),
+    linear-gradient(180deg, #130E0B 0%, #19120E 52%, #120D0A 100%);
+  background-size: auto, auto, 88px 88px, 88px 88px, auto;
 }
 [data-theme="maroon"] body {
+  background-color: #23070E;
   background-image:
-    radial-gradient(720px circle at 88% 8%, rgba(182, 42, 68, 0.34), transparent 62%),
-    radial-gradient(580px circle at 10% 36%, rgba(138, 22, 44, 0.32), transparent 62%),
-    radial-gradient(620px circle at 82% 74%, rgba(232, 168, 124, 0.12), transparent 64%),
-    radial-gradient(var(--dot-color) 1.15px, transparent 1.15px),
-    linear-gradient(170deg, #330D16 0%, #24070D 52%, #3A0F19 100%);
-  background-size: auto, auto, auto, 26px 26px, auto;
+    radial-gradient(820px circle at 14% 10%, rgba(212, 68, 98, 0.24), transparent 62%),
+    radial-gradient(760px circle at 86% 30%, rgba(232, 168, 124, 0.11), transparent 64%),
+    linear-gradient(to right, rgba(245, 195, 150, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 195, 150, 0.036) 1px, transparent 1px),
+    linear-gradient(180deg, #280911 0%, #1E050B 52%, #2B0A13 100%);
+  background-size: auto, auto, 88px 88px, 88px 88px, auto;
 }
 
 /* Disabled heavy SVG turbulence filter for pure 60/120 FPS compositing */
@@ -361,7 +365,7 @@ body {
 [data-theme="maroon"] .switch-pill.active,
 [data-theme="maroon"] .filter-btn.active { color: #24070D; }
 [data-theme="maroon"] .section-alt {
-  background: linear-gradient(180deg, rgba(64, 16, 28, 0.72) 0%, rgba(44, 10, 18, 0.65) 100%);
+  background: linear-gradient(180deg, rgba(56, 13, 24, 0.38) 0%, rgba(36, 7, 13, 0.28) 100%);
 }
 .btn-outline {
   background: var(--surface);
@@ -542,12 +546,12 @@ body {
 /* Sections */
 .section { padding: 72px 0; }
 .section-alt {
-  background: linear-gradient(180deg, rgba(234, 218, 198, 0.58) 0%, rgba(243, 232, 218, 0.46) 100%);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(236, 221, 203, 0.34) 0%, rgba(244, 234, 220, 0.26) 100%);
+  border-top: none;
+  border-bottom: none;
 }
 [data-theme="dark"] .section-alt {
-  background: linear-gradient(180deg, rgba(32, 23, 18, 0.72) 0%, rgba(25, 18, 14, 0.62) 100%);
+  background: linear-gradient(180deg, rgba(28, 20, 16, 0.42) 0%, rgba(22, 16, 12, 0.32) 100%);
 }
 .sec-num {
   display: inline-block;
@@ -2734,4 +2738,42 @@ body.hero-settled #lnWordTop,
 body.hero-settled #lnWordBot,
 body.hero-settled .ln-phone-wrap {
   transition: none !important;
+}
+
+
+/* =====================================================================
+   SITE-WIDE INTERACTIVE KOPILINK GPS MAP & SIGNAL CANVAS STAGE
+   ===================================================================== */
+.kl-bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.kl-topo-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: rgba(162, 96, 61, 0.085);
+}
+[data-theme="dark"] .kl-topo-svg {
+  color: rgba(224, 164, 88, 0.075);
+}
+[data-theme="maroon"] .kl-topo-svg {
+  color: rgba(245, 195, 150, 0.08);
+}
+#kopilinkBgCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ln-hero,
+.section,
+.ln-footer {
+  position: relative;
+  z-index: 1;
 }

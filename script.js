@@ -118,7 +118,7 @@
     syncThemeRailPill();
     try { localStorage.setItem('kopilink-theme', valid); } catch {}
     if (typeof window.__syncVantaTheme === 'function') {
-      requestAnimationFrame(() => window.__syncVantaTheme(valid));
+      window.__syncVantaTheme(valid);
     }
     if (notify) {
       const t = document.getElementById('toast');
@@ -787,75 +787,284 @@
     if (e.key === '0') setLbScale(1);
   });
 
-  // ===== 9. Vanta.js NET Interactive Hero Background (Zero-Destroy Update + Offscreen Pause) =====
-  const vantaPalettes = {
-    light:  { color: 0xA2603D, backgroundColor: 0xF3E9DC },
-    dark:   { color: 0xE0A458, backgroundColor: 0x15100D },
-    maroon: { color: 0xE8A87C, backgroundColor: 0x2B0B12 }
+  // ===== 9. Interactive KOPILINK GPS-Signal & Cursor-Aura Canvas (60/120 FPS) =====
+  const bgPalettes = {
+    light:  { aura: '216, 138, 68', auraAlpha: 0.14, node: '148, 84, 48', line: '162, 96, 61', beacon: '46, 139, 87', ring: '184, 108, 58' },
+    dark:   { aura: '224, 164, 88', auraAlpha: 0.13, node: '240, 188, 116', line: '224, 164, 88', beacon: '76, 201, 134', ring: '240, 188, 116' },
+    maroon: { aura: '232, 128, 140', auraAlpha: 0.15, node: '245, 195, 150', line: '232, 168, 124', beacon: '108, 224, 162', ring: '245, 195, 150' }
   };
-  let vantaInstance = null;
-  function initVanta(themeKey) {
-    const el = document.getElementById('vantaBg');
-    if (!el || !window.VANTA || !window.VANTA.NET) return;
-    const pal = vantaPalettes[themeKey] || vantaPalettes.light;
-    if (vantaInstance && typeof vantaInstance.setOptions === 'function') {
-      try {
-        vantaInstance.setOptions({
-          color: pal.color,
-          backgroundColor: pal.backgroundColor
-        });
-        return;
-      } catch {}
-    }
-    try {
-      vantaInstance = window.VANTA.NET({
-        el,
-        mouseControls: true,
-        touchControls: true,
-        gyroControls: false,
-        minHeight: 200.0,
-        minWidth: 200.0,
-        scale: 1.0,
-        scaleMobile: 1.0,
-        color: pal.color,
-        backgroundColor: pal.backgroundColor,
-        points: 7.0,
-        maxDistance: 20.0,
-        spacing: 20.0,
-        showDots: true
-      });
-      if (vantaInstance?.renderer && typeof vantaInstance.renderer.setPixelRatio === 'function') {
-        vantaInstance.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
-      }
-      const heroEl = document.getElementById('hero');
-      if (heroEl && 'IntersectionObserver' in window) {
-        const vantaObs = new IntersectionObserver((entries) => {
-          const entry = entries[0];
-          if (!entry) return;
-          isHeroInView = entry.isIntersecting;
-          if (!vantaInstance) return;
-          try {
-            if (entry.isIntersecting) {
-              el.style.visibility = 'visible';
-              if (!vantaInstance.req && typeof vantaInstance.animationLoop === 'function') {
-                vantaInstance.animationLoop();
-              }
-            } else {
-              if (vantaInstance.req) {
-                cancelAnimationFrame(vantaInstance.req);
-                vantaInstance.req = null;
-              }
-              el.style.visibility = 'hidden';
-            }
-          } catch {}
-        }, { threshold: 0.01 });
-        vantaObs.observe(heroEl);
-      }
-    } catch {}
+  let activePal = bgPalettes[root.getAttribute('data-theme') || 'light'] || bgPalettes.light;
+  window.__syncVantaTheme = (themeKey) => {
+    activePal = bgPalettes[themeKey] || bgPalettes.light;
+  };
+
+  // Standalone Hero visibility tracking for Hero Phone Auto-Showcase
+  const heroEl = document.getElementById('hero');
+  if (heroEl && 'IntersectionObserver' in window) {
+    const heroViewObs = new IntersectionObserver((entries) => {
+      if (entries[0]) isHeroInView = entries[0].isIntersecting;
+    }, { threshold: 0.01 });
+    heroViewObs.observe(heroEl);
   }
-  window.__syncVantaTheme = (themeKey) => initVanta(themeKey);
-  const currentThemeKey = root.getAttribute('data-theme') || 'light';
-  initVanta(currentThemeKey);
+
+  function initKopilinkInteractiveBg() {
+    const canvas = document.getElementById('kopilinkBgCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const topoSvg = document.querySelector('.kl-topo-svg');
+    let w = window.innerWidth;
+    let h = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+
+    let nodes = [];
+    const ripples = [];
+    let hasPointer = false;
+    let targetX = w * 0.5;
+    let targetY = h * 0.42;
+    let mx = targetX;
+    let my = targetY;
+    let prevScrollY = window.scrollY || 0;
+    let bgRaf = 0;
+
+    function buildNodes() {
+      const targetCount = w < 768 ? 16 : 28;
+      nodes = [];
+      for (let i = 0; i < targetCount; i++) {
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          r: i < 5 ? 3.2 : 1.7 + Math.random() * 1.4,
+          isBeacon: i < 5,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function resizeCanvas() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!nodes.length) buildNodes();
+    }
+
+    resizeCanvas();
+
+    window.addEventListener('pointermove', (e) => {
+      hasPointer = true;
+      targetX = e.clientX;
+      targetY = e.clientY;
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      hasPointer = false;
+    });
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.closest?.('a, button, input, .screen-card, .figure-img-wrap, .scenario-step, .hero-phone-card, .author-photo-card, .footer-avatar, .compare-viewport, .lightbox')) {
+        return;
+      }
+      ripples.push({
+        x: e.clientX,
+        y: e.clientY,
+        r: 6,
+        maxR: 115,
+        frame: 0,
+        maxFrames: 55
+      });
+    }, { passive: true });
+
+    function drawFrame() {
+      bgRaf = 0;
+      if (document.hidden) return;
+
+      const pal = activePal;
+      const curScrollY = window.scrollY || 0;
+      const scrollDelta = curScrollY - prevScrollY;
+      prevScrollY = curScrollY;
+
+      // Subtle breathing drift on fixed map contour lines
+      if (topoSvg && scrollDelta !== 0) {
+        const shift = -Math.sin(curScrollY * 0.0012) * 14;
+        topoSvg.style.transform = `translate3d(0, ${shift}px, 0)`;
+      }
+
+      mx += (targetX - mx) * 0.10;
+      my += (targetY - my) * 0.10;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Soft 380px diameter (190px radius) / ambient cursor aura glow
+      const auraR = hasPointer ? 260 : 320;
+      const gx = hasPointer ? mx : w * 0.5;
+      const gy = hasPointer ? my : h * 0.42;
+      const aura = ctx.createRadialGradient(gx, gy, 0, gx, gy, auraR);
+      aura.addColorStop(0, `rgba(${pal.aura}, ${pal.auraAlpha})`);
+      aura.addColorStop(0.55, `rgba(${pal.aura}, ${pal.auraAlpha * 0.35})`);
+      aura.addColorStop(1, `rgba(${pal.aura}, 0)`);
+      ctx.fillStyle = aura;
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. Update node positions (organic drift + scroll drift + gentle magnetic pull)
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.phase += 0.025;
+        n.x += n.vx;
+        n.y += n.vy - scrollDelta * 0.16;
+
+        if (hasPointer) {
+          const dx = mx - n.x;
+          const dy = my - n.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 14 && dist < 185) {
+            const pull = ((185 - dist) / 185) * 0.018;
+            n.x += (dx / dist) * pull * 10;
+            n.y += (dy / dist) * pull * 10;
+          }
+        }
+
+        if (n.x < -20) n.x = w + 20;
+        else if (n.x > w + 20) n.x = -20;
+        if (n.y < -20) n.y = h + 20;
+        else if (n.y > h + 20) n.y = -20;
+      }
+
+      // 3. Node-to-node proximity constellation (< 145px)
+      ctx.lineWidth = 1;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 145) {
+            const alpha = (1 - dist / 145) * 0.20;
+            ctx.strokeStyle = `rgba(${pal.line}, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // 4. Cursor "Pembeli Radius GPS 50 m" scanner ring + proximity signal links
+      if (hasPointer) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(${pal.ring}, 0.28)`;
+        ctx.lineWidth = 1.1;
+        ctx.setLineDash([4, 5]);
+        ctx.beginPath();
+        ctx.arc(mx, my, 52, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          const dist = Math.hypot(mx - n.x, my - n.y);
+          if (dist < 185) {
+            const alpha = (1 - dist / 185) * 0.34;
+            ctx.strokeStyle = n.isBeacon
+              ? `rgba(${pal.beacon}, ${(alpha * 1.15).toFixed(3)})`
+              : `rgba(${pal.ring}, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = n.isBeacon ? 1.2 : 0.9;
+            ctx.beginPath();
+            ctx.moveTo(mx, my);
+            ctx.lineTo(n.x, n.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // 5. Render nodes + pulsing Active Coffee Cart GPS Beacons
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (n.isBeacon) {
+          const pulse = (Math.sin(n.phase) + 1) * 0.5;
+          const haloR = 8 + pulse * 13;
+          const haloAlpha = 0.32 - pulse * 0.22;
+
+          ctx.strokeStyle = `rgba(${pal.beacon}, ${haloAlpha.toFixed(3)})`;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, haloR, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(${pal.beacon}, 0.16)`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `rgba(${pal.beacon}, 0.85)`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(${pal.node}, 0.36)`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 6. Click-to-Ping GPS Check-In Radar Ripples
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.frame++;
+        const p = rp.frame / rp.maxFrames;
+        const eased = 1 - Math.pow(1 - p, 3);
+        const curR = 6 + (rp.maxR - 6) * eased;
+        const alpha = (1 - p) * 0.55;
+
+        ctx.strokeStyle = `rgba(${pal.beacon}, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.8 * (1 - p * 0.5);
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, curR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(${pal.ring}, ${(alpha * 0.55).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, curR * 0.55, 0, Math.PI * 2);
+        ctx.stroke();
+
+        if (rp.frame >= rp.maxFrames) ripples.splice(i, 1);
+      }
+
+      bgRaf = requestAnimationFrame(drawFrame);
+    }
+
+    function startBgLoop() {
+      if (!bgRaf && !document.hidden) bgRaf = requestAnimationFrame(drawFrame);
+    }
+    startBgLoop();
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (bgRaf) { cancelAnimationFrame(bgRaf); bgRaf = 0; }
+      } else {
+        startBgLoop();
+      }
+    });
+
+    let bgResizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(bgResizeTimer);
+      bgResizeTimer = setTimeout(() => {
+        const prevW = w;
+        resizeCanvas();
+        if (Math.abs(prevW - w) > 140) buildNodes();
+      }, 120);
+    });
+  }
+  initKopilinkInteractiveBg();
 
   // ===== 10. Rough Notation Hand-Drawn Editorial Highlights on Scroll =====
   function initRoughNotation() {
