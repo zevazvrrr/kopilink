@@ -1,30 +1,73 @@
 (() => {
-  // ===== 0. Cinematic Preloader Curtain (Lando Norris style) + Synced Hero Stats =====
+  // ===== 0. Theme-Matched Unhurried Cinematic Preloader Curtain + Choreographed Reveal =====
   const heroStats = [...document.querySelectorAll('.ln-hero [data-count]')];
   heroStats.forEach(el => {
     el.textContent = `0${el.dataset.suffix || ''}`;
   });
   let heroIntroDone = false;
+  let isHeroInView = true;
 
   const preloader = document.getElementById('lnPreloader');
   const preCount = document.getElementById('lnPreCount');
   const preFill = document.getElementById('lnPreFill');
+  const preStatus = document.getElementById('lnPreStatus');
+  const preSkip = document.getElementById('lnPreSkip');
+  let preFinished = false;
+  let preRafId = 0;
+  let preHoldTimer = null;
+
+  function finishPreloader() {
+    if (preFinished) return;
+    preFinished = true;
+    if (preRafId) { cancelAnimationFrame(preRafId); preRafId = 0; }
+    if (preHoldTimer) { clearTimeout(preHoldTimer); preHoldTimer = null; }
+    if (preloader) {
+      preloader.classList.add('done');
+      preloader.setAttribute('aria-hidden', 'true');
+    }
+    setTimeout(() => {
+      document.body.classList.add('hero-entered');
+    }, 220);
+    setTimeout(() => {
+      runHeroStatsCountUp();
+    }, 620);
+    setTimeout(() => {
+      document.body.classList.add('hero-settled');
+      updateScrollUI();
+      startHeroAutoShowcase();
+    }, 1650);
+  }
+
   if (preloader) {
-    let val = 0;
-    const preStep = setInterval(() => {
-      val = Math.min(100, val + Math.floor(Math.random() * 18) + 14);
-      if (preCount) preCount.textContent = String(val).padStart(2, '0');
-      if (preFill) preFill.style.width = `${val}%`;
-      if (val >= 100) {
-        clearInterval(preStep);
-        setTimeout(() => {
-          preloader.classList.add('done');
-          setTimeout(runHeroStatsCountUp, 450);
-        }, 160);
+    const preDur = 2350;
+    const preStart = performance.now();
+    function tickPreloader(now) {
+      if (preFinished) return;
+      const t = Math.min(1, (now - preStart) / preDur);
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const pct = Math.round(eased * 100);
+      if (preCount) preCount.textContent = String(pct).padStart(2, '0');
+      if (preFill) preFill.style.width = `${pct}%`;
+      if (preStatus) {
+        if (pct <= 38) preStatus.textContent = 'MENYIAPKAN PETA KOTA MADIUN...';
+        else if (pct <= 78) preStatus.textContent = 'MEMUAT 39 LAYAR HIGH-FIDELITY...';
+        else preStatus.textContent = 'SIAP DIJELAJAHI ✦';
       }
-    }, 65);
+      if (t < 1) {
+        preRafId = requestAnimationFrame(tickPreloader);
+      } else {
+        preRafId = 0;
+        preHoldTimer = setTimeout(finishPreloader, 420);
+      }
+    }
+    preRafId = requestAnimationFrame(tickPreloader);
+    preSkip?.addEventListener('click', finishPreloader);
   } else {
-    setTimeout(runHeroStatsCountUp, 150);
+    document.body.classList.add('hero-entered', 'hero-settled');
+    setTimeout(() => {
+      runHeroStatsCountUp();
+      startHeroAutoShowcase();
+    }, 150);
   }
 
   // ===== Dashboard V14 Sliding Pill Indicator Engine =====
@@ -212,8 +255,12 @@
       backTop?.classList.toggle('visible', showBackTop);
     }
 
-    // Lightweight GPU-only parallax while Hero is in view
-    if (scrollTop < 900) {
+    if (scrollTop > 30 && document.body.classList.contains('hero-entered') && !document.body.classList.contains('hero-settled')) {
+      document.body.classList.add('hero-settled');
+    }
+
+    // Lightweight GPU-only parallax while Hero is in view (after choreographed entrance settles)
+    if (scrollTop < 900 && document.body.classList.contains('hero-settled')) {
       if (heroStageWrap) heroStageWrap.style.transform = `translate3d(0, ${-scrollTop * 0.05}px, 0)`;
       if (badgeTop) badgeTop.style.transform = `translate3d(0, ${-scrollTop * 0.10}px, 0)`;
       if (badgeBot) badgeBot.style.transform = `translate3d(0, ${scrollTop * 0.05}px, 0)`;
@@ -293,7 +340,7 @@
   function runHeroStatsCountUp() {
     heroIntroDone = true;
     heroStats.forEach((el, idx) => {
-      animateCounter(el, 1450, idx * 100);
+      animateCounter(el, 2100, idx * 140);
     });
   }
 
@@ -303,7 +350,7 @@
       const entry = entries[0];
       if (!entry || !heroIntroDone) return;
       if (entry.isIntersecting) {
-        heroStats.forEach((el, idx) => animateCounter(el, 1450, idx * 100));
+        heroStats.forEach((el, idx) => animateCounter(el, 2100, idx * 140));
       } else {
         heroStats.forEach(el => {
           if (el.__countDelay) { clearTimeout(el.__countDelay); el.__countDelay = null; }
@@ -339,12 +386,16 @@
 
   document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
-  // ===== 4. Preloaded Hero Phone Switcher + rAF-Throttled 3D Tilt =====
+  // ===== 4. Preloaded Hero Phone Switcher, Auto-Showcase & rAF-Throttled 3D Tilt =====
   const heroCard = document.getElementById('heroPhoneCard');
   const heroImg = document.getElementById('heroPhoneImg');
+  const heroCenterStage = document.querySelector('.ln-center-stage');
   const heroSwitcher = document.querySelector('.ln-switcher');
+  const liveCaptionText = document.getElementById('lnLiveCaptionText');
   const switchBtns = document.querySelectorAll('.hero-switcher .switch-pill[data-src]');
   const syncHeroPill = setupSlidingPill(heroSwitcher, '.switch-pill');
+  let isHoveringHeroStage = false;
+  let heroTourTimer = null;
 
   window.addEventListener('load', () => {
     switchBtns.forEach(btn => {
@@ -355,18 +406,49 @@
     });
   });
 
+  function activateHeroScreen(btn) {
+    if (!btn) return;
+    switchBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    syncHeroPill();
+    if (liveCaptionText) {
+      const raw = btn.dataset.cap || '';
+      const shortLabel = raw.split('—')[1]?.trim() || raw;
+      liveCaptionText.textContent = shortLabel;
+    }
+    if (!heroImg || !heroCard) return;
+    heroImg.classList.add('switching');
+    setTimeout(() => {
+      heroImg.src = btn.dataset.src;
+      heroCard.dataset.caption = btn.dataset.cap || '';
+      heroImg.classList.remove('switching');
+    }, 130);
+  }
+
+  function startHeroAutoShowcase() {
+    clearInterval(heroTourTimer);
+    if (!switchBtns.length) return;
+    heroTourTimer = setInterval(() => {
+      if (
+        !document.body.classList.contains('hero-settled') ||
+        !isHeroInView ||
+        isHoveringHeroStage ||
+        lightbox?.classList.contains('open')
+      ) return;
+      const list = [...switchBtns];
+      const curIdx = list.findIndex(b => b.classList.contains('active'));
+      const nextBtn = list[(curIdx + 1) % list.length];
+      if (nextBtn) activateHeroScreen(nextBtn);
+    }, 4400);
+  }
+
+  heroCenterStage?.addEventListener('mouseenter', () => { isHoveringHeroStage = true; });
+  heroCenterStage?.addEventListener('mouseleave', () => { isHoveringHeroStage = false; });
+
   switchBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      switchBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      syncHeroPill();
-      if (!heroImg || !heroCard) return;
-      heroImg.classList.add('switching');
-      setTimeout(() => {
-        heroImg.src = btn.dataset.src;
-        heroCard.dataset.caption = btn.dataset.cap || '';
-        heroImg.classList.remove('switching');
-      }, 130);
+      activateHeroScreen(btn);
+      startHeroAutoShowcase();
     });
   });
 
@@ -749,7 +831,9 @@
       if (heroEl && 'IntersectionObserver' in window) {
         const vantaObs = new IntersectionObserver((entries) => {
           const entry = entries[0];
-          if (!entry || !vantaInstance) return;
+          if (!entry) return;
+          isHeroInView = entry.isIntersecting;
+          if (!vantaInstance) return;
           try {
             if (entry.isIntersecting) {
               el.style.visibility = 'visible';

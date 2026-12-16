@@ -9,20 +9,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script>
+    try {
+      var t = localStorage.getItem('kopilink-theme');
+      if (t === 'dark' || t === 'maroon') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- CINEMATIC CURTAIN PRELOADER (Lando Norris inspired) -->
-  <div class="ln-preloader" id="lnPreloader" aria-hidden="true">
+  <!-- CINEMATIC CURTAIN PRELOADER (Theme-Matched Editorial Intro) -->
+  <div class="ln-preloader" id="lnPreloader">
+    <div class="ln-pre-watermark" aria-hidden="true">KOPILINK</div>
     <div class="ln-pre-inner">
       <div class="ln-pre-brand">
-        <img src="assets/brand/kopilink_icon.svg" alt="" />
-        <span>KOPILINK</span>
+        <span class="ln-pre-emblem"><img src="assets/brand/kopilink_icon.svg" alt="" /></span>
+        <span>KOPILINK · STUDIO</span>
       </div>
-      <div class="ln-pre-count" id="lnPreCount">00</div>
+      <div class="ln-pre-tagline">Kopi Keliling &amp; Kedai Lokal · Real-Time</div>
+      <div class="ln-pre-count-wrap"><span class="ln-pre-count" id="lnPreCount">00</span><span class="ln-pre-pct">%</span></div>
       <div class="ln-pre-bar"><div class="ln-pre-fill" id="lnPreFill"></div></div>
-      <div class="ln-pre-meta">STUDI KASUS UI/UX · KOTA MADIUN · 39 LAYAR</div>
+      <div class="ln-pre-meta" id="lnPreStatus">MENYIAPKAN PETA KOTA MADIUN...</div>
     </div>
+    <button type="button" class="ln-pre-skip" id="lnPreSkip">Lewati Intro →</button>
   </div>
 
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -95,6 +104,7 @@
 
         <div class="ln-phone-wrap phone-stage-wrap">
           <div class="ln-phone-aura" aria-hidden="true"></div>
+          <div class="ln-orbit-ring" aria-hidden="true"></div>
           <div class="floating-badge top-left">📍 <span>Radius GPS ≤ 50 m</span></div>
           <div class="hero-phone-card ln-phone-card" id="heroPhoneCard" data-zoom data-caption="Landing · KOPILINK — Splash screen pembuka dengan logo resmi KOPILINK & transisi otomatis">
             <img id="heroPhoneImg" src="assets/screens/00-landing.png" alt="Preview layar KOPILINK" />
@@ -108,6 +118,11 @@
           <button class="switch-pill" type="button" data-src="assets/screens/11-peta-kedai.png" data-cap="Peta Kedai — 3 pin kedai aktif Kota Madiun & titik GPS pengguna real-time">Peta</button>
           <button class="switch-pill" type="button" data-src="assets/screens/16-verifikasi-checkin.png" data-cap="Verifikasi Check-In — Cek radius GPS maksimal 50 m, anti Fake GPS & kuota harian">Check-In</button>
           <button class="switch-pill" type="button" data-src="assets/screens/20-beranda-penjual.png" data-cap="Beranda Penjual — Status Buka/Tutup interaktif, KPI Ringkasan hari ini & Catatan pelanggan aktif">Penjual</button>
+        </div>
+
+        <div class="ln-live-caption" id="lnLiveCaption">
+          <span class="ln-live-dot"></span>
+          <span id="lnLiveCaptionText">Landing · Splash screen pembuka dengan logo KOPILINK</span>
         </div>
       </div>
 
