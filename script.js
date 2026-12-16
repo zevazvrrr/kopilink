@@ -1,0 +1,472 @@
+(() => {
+  // ===== 1. 3-Theme Dropdown Switcher (Latte / Espresso / Velvet Maroon) =====
+  const root = document.documentElement;
+  const themeDropdown = document.getElementById('themeDropdown');
+  const themeTrigger = document.getElementById('themeTrigger');
+  const themeActiveDot = document.getElementById('themeActiveDot');
+  const themeActiveLabel = document.getElementById('themeActiveLabel');
+  const themeBtns = [...document.querySelectorAll('.theme-opt[data-set-theme]')];
+  const themeMeta = {
+    light:  { label: 'Latte',    toast: 'Latte Cream',   dot: '#F3E5D3' },
+    dark:   { label: 'Espresso', toast: 'Dark Espresso', dot: '#1E1612' },
+    maroon: { label: 'Maroon',   toast: 'Velvet Maroon', dot: '#6B1426' }
+  };
+
+  function closeThemeMenu() {
+    themeDropdown?.classList.remove('open');
+    themeTrigger?.setAttribute('aria-expanded', 'false');
+  }
+
+  function applyTheme(mode, notify = false) {
+    const valid = themeMeta[mode] ? mode : 'light';
+    if (valid === 'light') {
+      root.removeAttribute('data-theme');
+    } else {
+      root.setAttribute('data-theme', valid);
+    }
+    themeBtns.forEach(b => b.classList.toggle('active', b.dataset.setTheme === valid));
+    if (themeActiveDot) themeActiveDot.style.background = themeMeta[valid].dot;
+    if (themeActiveLabel) themeActiveLabel.textContent = themeMeta[valid].label;
+    try { localStorage.setItem('kopilink-theme', valid); } catch {}
+    if (notify) {
+      const t = document.getElementById('toast');
+      if (t) {
+        t.textContent = `Tema ${themeMeta[valid].toast} aktif`;
+        t.classList.add('show');
+        clearTimeout(window.__themeToast);
+        window.__themeToast = setTimeout(() => t.classList.remove('show'), 1800);
+      }
+    }
+  }
+
+  const saved = (() => { try { return localStorage.getItem('kopilink-theme'); } catch { return null; } })();
+  applyTheme(saved || 'light', false);
+
+  themeTrigger?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = themeDropdown?.classList.toggle('open');
+    themeTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  themeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyTheme(btn.dataset.setTheme, true);
+      closeThemeMenu();
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (themeDropdown && !themeDropdown.contains(e.target)) closeThemeMenu();
+  });
+
+  // Mobile menu drawer toggle
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  mobileMenuBtn?.addEventListener('click', () => {
+    const open = mobileDrawer?.classList.toggle('open');
+    mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobileMenuBtn.textContent = open ? '✕' : '☰';
+  });
+  mobileDrawer?.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileDrawer.classList.remove('open');
+      if (mobileMenuBtn) { mobileMenuBtn.setAttribute('aria-expanded', 'false'); mobileMenuBtn.textContent = '☰'; }
+    });
+  });
+
+  // ===== 2. Scroll Progress, Navbar Elevation, Scroll-Spy & Back-to-Top =====
+  const progressBar = document.getElementById('scrollProgress');
+  const navbar = document.getElementById('navbar');
+  const backTop = document.getElementById('backTop');
+  const navLinks = [...document.querySelectorAll('.nav-links a')];
+  const secDots = [...document.querySelectorAll('.sec-dot')];
+  const allSectionIds = ['hero', 'profil', 'empathize', 'define', 'ideate', 'brand', 'prototype', 'prototipe', 'test', 'refleksi'];
+  const allSections = allSectionIds.map(id => document.getElementById(id)).filter(Boolean);
+  const heroStageWrap = document.querySelector('.phone-stage-wrap');
+  const badgeTop = document.querySelector('.floating-badge.top-left');
+  const badgeBot = document.querySelector('.floating-badge.bottom-right');
+
+  secDots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      document.getElementById(dot.dataset.target)?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  let scrollTicking = false;
+  function updateScrollUI() {
+    scrollTicking = false;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0;
+    if (progressBar) progressBar.style.width = `${pct}%`;
+    navbar?.classList.toggle('scrolled', scrollTop > 20);
+    backTop?.classList.toggle('visible', scrollTop > 420);
+
+    // Lightweight GPU-only parallax while Hero is in view
+    if (scrollTop < 780) {
+      if (heroStageWrap) heroStageWrap.style.transform = `translate3d(0, ${-scrollTop * 0.06}px, 0)`;
+      if (badgeTop) badgeTop.style.transform = `translate3d(0, ${-scrollTop * 0.11}px, 0)`;
+      if (badgeBot) badgeBot.style.transform = `translate3d(0, ${scrollTop * 0.05}px, 0)`;
+    }
+
+    let activeId = 'hero';
+    for (const sec of allSections) {
+      if (sec.getBoundingClientRect().top <= 200) activeId = sec.id;
+    }
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`);
+    });
+    secDots.forEach(d => {
+      d.classList.toggle('active', d.dataset.target === activeId);
+    });
+  }
+  function onScroll() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateScrollUI);
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  updateScrollUI();
+
+  backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ===== 3. Repeatable Bidirectional Scroll Reveal + Staggered Cards & Count-Up =====
+  document.querySelectorAll('.reveal').forEach(group => {
+    const kids = group.querySelectorAll('.card, .hmw-card, .figure-card, .screen-card');
+    kids.forEach((el, idx) => {
+      el.style.setProperty('--stagger', `${Math.min(idx * 55, 330)}ms`);
+    });
+  });
+
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        entry.target.querySelectorAll('[data-count]').forEach(el => {
+          if (el.dataset.counted) return;
+          el.dataset.counted = '1';
+          const target = parseInt(el.dataset.count, 10);
+          const suffix = el.dataset.suffix || '';
+          const dur = 700;
+          const start = performance.now();
+          function tick(now) {
+            const t = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = `${Math.round(target * eased)}${suffix}`;
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      } else {
+        // Reset smoothly when scrolled completely out so re-scrolling replays the animation!
+        entry.target.classList.remove('in-view');
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  // ===== 4. Interactive Hero Phone Switcher + Subtle 3D Tilt =====
+  const heroCard = document.getElementById('heroPhoneCard');
+  const heroImg = document.getElementById('heroPhoneImg');
+  const switchBtns = document.querySelectorAll('.hero-switcher .switch-pill[data-src]');
+
+  switchBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      switchBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (!heroImg || !heroCard) return;
+      heroImg.classList.add('switching');
+      setTimeout(() => {
+        heroImg.src = btn.dataset.src;
+        heroCard.dataset.caption = btn.dataset.cap || '';
+        heroImg.classList.remove('switching');
+      }, 150);
+    });
+  });
+
+  if (heroCard) {
+    heroCard.addEventListener('mousemove', (e) => {
+      const r = heroCard.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      heroCard.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
+    });
+    heroCard.addEventListener('mouseleave', () => {
+      heroCard.style.transform = '';
+    });
+  }
+
+  // ===== 5. Interactive Brand Stage Toggle & Copy Hex Swatches =====
+  const logoStage = document.getElementById('logoStage');
+  const logoModeBtn = document.getElementById('logoModeBtn');
+  logoModeBtn?.addEventListener('click', () => {
+    const isDark = logoStage.classList.toggle('stage-dark');
+    logoModeBtn.textContent = isDark ? 'Coba Latar Terang' : 'Coba Latar Gelap';
+  });
+
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2100);
+  }
+
+  document.querySelectorAll('.swatch-btn[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const hex = btn.dataset.copy;
+      try { await navigator.clipboard.writeText(hex); } catch {}
+      showToast(`Warna ${hex} disalin!`);
+    });
+  });
+
+  // ===== 6. Interactive Before vs After Draggable Comparison Slider =====
+  const compareData = {
+    pembeli: {
+      title: 'Beranda Pembeli — Wireflow vs High-Fidelity',
+      before: 'assets/wireflow/beranda-pembeli-wireflow.png',
+      after: 'assets/screens/06-beranda-pembeli.png',
+      points: [
+        ['1. Pencarian Ramping & Peta Aktif', 'Kotak pencarian abu-abu diubah menjadi search pill ramping ala Gojek yang langsung mengarah ke halaman pencarian ber-header ringkas.'],
+        ['2. Logo Asli & Status Kedai Konsisten', 'Kartu placeholder diganti logo kedai asli (More Coffee, Aruna Coffee, Kopi Senja) lengkap dengan status Buka, rating, jarak, dan tombol Lihat semua.'],
+        ['3. Anti Manipulasi Check-In Radius 50 m', 'Ditambahkan layar Verifikasi lokasi berbasis radius GPS 50 m beserta kondisi gagal (di luar radius) agar data kunjungan tetap terpercaya.']
+      ]
+    },
+    penjual: {
+      title: 'Beranda Penjual — Wireflow vs High-Fidelity',
+      before: 'assets/wireflow/beranda-penjual-wireflow.png',
+      after: 'assets/screens/20-beranda-penjual.png',
+      points: [
+        ['1. Status Operasional Cepat 1-Klik', 'Bar status dibuat kontras (hijau Buka vs Tutup) sehingga penjual bisa mengubah status lapak dengan cepat di lapangan.'],
+        ['2. Kartu Lokasi Mangkal + Tombol Pindah', 'Ditambahkan kartu Alun-alun Kota Madiun dengan tombol Pindah yang langsung menuju Edit profil lapak untuk mengubah titik & catatan pelanggan.'],
+        ['3. Akses Cepat Kelola Lapak & Komunitas', 'Menu Profil lapak, Kelola menu (foto + badge Menu Baru), dan Komunitas penjual tertata rapi dengan hierarki kartu yang konsisten.']
+      ]
+    }
+  };
+
+  const compareViewport = document.getElementById('compareViewport');
+  const compareBeforeWrap = document.getElementById('compareBeforeWrap');
+  const compareHandle = document.getElementById('compareHandle');
+  const compareRange = document.getElementById('compareRange');
+  const compareBefore = document.getElementById('compareBefore');
+  const compareAfter = document.getElementById('compareAfter');
+  const compareTitle = document.getElementById('compareTitle');
+  const comparePoints = document.getElementById('comparePoints');
+
+  function setComparePos(pct) {
+    const clamped = Math.max(0, Math.min(100, pct));
+    if (compareBeforeWrap) compareBeforeWrap.style.width = `${clamped}%`;
+    if (compareHandle) compareHandle.style.left = `${clamped}%`;
+    if (compareRange) compareRange.value = clamped;
+  }
+
+  function syncCompareImgWidth() {
+    if (compareViewport && compareBefore) {
+      compareBefore.style.width = `${compareViewport.clientWidth}px`;
+    }
+  }
+  window.addEventListener('resize', syncCompareImgWidth);
+  syncCompareImgWidth();
+
+  compareRange?.addEventListener('input', (e) => setComparePos(Number(e.target.value)));
+
+  let dragging = false;
+  function moveFromEvent(clientX) {
+    if (!compareViewport) return;
+    const r = compareViewport.getBoundingClientRect();
+    setComparePos(((clientX - r.left) / r.width) * 100);
+  }
+  compareViewport?.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    compareViewport.setPointerCapture(e.pointerId);
+    moveFromEvent(e.clientX);
+  });
+  compareViewport?.addEventListener('pointermove', (e) => {
+    if (dragging) moveFromEvent(e.clientX);
+  });
+  compareViewport?.addEventListener('pointerup', () => { dragging = false; });
+
+  document.querySelectorAll('[data-compare]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-compare]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = compareData[btn.dataset.compare];
+      if (!d) return;
+      if (compareTitle) compareTitle.textContent = d.title;
+      if (compareBefore) compareBefore.src = d.before;
+      if (compareAfter) compareAfter.src = d.after;
+      if (comparePoints) {
+        comparePoints.innerHTML = d.points.map(([h, p]) =>
+          `<div class="compare-point"><strong>${h}</strong><p>${p}</p></div>`
+        ).join('');
+      }
+      setComparePos(50);
+    });
+  });
+
+  // ===== 7. Gallery Category Filter =====
+  const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+  const screenCards = [...document.querySelectorAll('.screen-card')];
+  const galleryCount = document.getElementById('galleryCount');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      let visible = 0;
+      screenCards.forEach(card => {
+        const cats = (card.dataset.cat || '').split(/\s+/);
+        const match = f === 'all' || cats.includes(f);
+        card.classList.toggle('hidden', !match);
+        if (match) visible++;
+      });
+      if (galleryCount) galleryCount.textContent = `Menampilkan ${visible} layar`;
+    });
+  });
+
+  // ===== 7b. Click-to-Load Figma Prototype (prevents lag on initial page scroll) =====
+  const loadProtoBtn = document.getElementById('loadProtoBtn');
+  const protoFacade = document.getElementById('protoFacade');
+  const protoMount = document.getElementById('protoEmbedMount');
+  loadProtoBtn?.addEventListener('click', () => {
+    if (!protoMount) return;
+    const iframe = document.createElement('iframe');
+    iframe.className = 'proto-iframe';
+    iframe.title = 'Prototipe Interaktif Figma KOPILINK';
+    iframe.allowFullscreen = true;
+    iframe.src = 'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FiJQ6IrrQIQPNCtYOYA952r%2FUntitled%3Fnode-id%3D70-339%26starting-point-node-id%3D70%253A339%26scaling%3Dscale-down%26hide-ui%3D1';
+    protoMount.innerHTML = '';
+    protoMount.appendChild(iframe);
+    if (protoFacade) protoFacade.style.display = 'none';
+  });
+
+  // ===== 8. Interactive Lightbox with Zoom, Drag-to-Pan, Prev/Next & Keyboard =====
+  const lightbox = document.getElementById('lightbox');
+  const lbStage = document.getElementById('lbStage');
+  const lbImg = document.getElementById('lbImg');
+  const lbCaption = document.getElementById('lbCaption');
+  const lbClose = document.getElementById('lbClose');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+  const lbZoomIn = document.getElementById('lbZoomIn');
+  const lbZoomOut = document.getElementById('lbZoomOut');
+  const lbZoomReset = document.getElementById('lbZoomReset');
+  const lbZoomVal = document.getElementById('lbZoomVal');
+
+  let zoomItems = [];
+  let currentIdx = 0;
+  let lbScale = 1;
+  let lbX = 0;
+  let lbY = 0;
+  let lbDrag = false;
+  let lbMoved = false;
+  let lbStartX = 0;
+  let lbStartY = 0;
+
+  function applyLbTransform() {
+    if (!lbImg) return;
+    if (lbScale <= 1) { lbScale = 1; lbX = 0; lbY = 0; }
+    lbImg.style.transform = `translate3d(${lbX}px, ${lbY}px, 0) scale(${lbScale})`;
+    lbImg.classList.toggle('zoomed', lbScale > 1);
+    if (lbZoomVal) lbZoomVal.textContent = `${Math.round(lbScale * 100)}%`;
+  }
+  function setLbScale(next) {
+    lbScale = Math.max(1, Math.min(3.5, next));
+    if (lbScale === 1) { lbX = 0; lbY = 0; }
+    applyLbTransform();
+  }
+
+  function openLightbox(trigger) {
+    zoomItems = [...document.querySelectorAll('[data-zoom]')].filter(el => !el.classList.contains('hidden'));
+    currentIdx = Math.max(0, zoomItems.indexOf(trigger));
+    renderLightbox();
+    lightbox?.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function renderLightbox() {
+    const item = zoomItems[currentIdx];
+    if (!item || !lbImg) return;
+    const img = item.querySelector('img');
+    if (img) {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || '';
+    }
+    if (lbCaption) lbCaption.textContent = item.dataset.caption || img?.alt || '';
+    lbScale = 1; lbX = 0; lbY = 0;
+    applyLbTransform();
+  }
+  function closeLightbox() {
+    lightbox?.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-zoom]');
+    if (trigger) openLightbox(trigger);
+  });
+  lbClose?.addEventListener('click', closeLightbox);
+  lbPrev?.addEventListener('click', () => {
+    if (!zoomItems.length) return;
+    currentIdx = (currentIdx - 1 + zoomItems.length) % zoomItems.length;
+    renderLightbox();
+  });
+  lbNext?.addEventListener('click', () => {
+    if (!zoomItems.length) return;
+    currentIdx = (currentIdx + 1) % zoomItems.length;
+    renderLightbox();
+  });
+
+  lbZoomIn?.addEventListener('click', () => setLbScale(lbScale + 0.5));
+  lbZoomOut?.addEventListener('click', () => setLbScale(lbScale - 0.5));
+  lbZoomReset?.addEventListener('click', () => setLbScale(1));
+
+  lbStage?.addEventListener('wheel', (e) => {
+    if (!lightbox?.classList.contains('open')) return;
+    e.preventDefault();
+    setLbScale(lbScale + (e.deltaY < 0 ? 0.25 : -0.25));
+  }, { passive: false });
+
+  lbImg?.addEventListener('pointerdown', (e) => {
+    lbMoved = false;
+    if (lbScale <= 1) return;
+    lbDrag = true;
+    lbImg.classList.add('dragging');
+    lbImg.setPointerCapture(e.pointerId);
+    lbStartX = e.clientX - lbX;
+    lbStartY = e.clientY - lbY;
+  });
+  lbImg?.addEventListener('pointermove', (e) => {
+    if (!lbDrag) return;
+    lbMoved = true;
+    lbX = e.clientX - lbStartX;
+    lbY = e.clientY - lbStartY;
+    applyLbTransform();
+  });
+  lbImg?.addEventListener('pointerup', () => {
+    lbDrag = false;
+    lbImg.classList.remove('dragging');
+  });
+  lbImg?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (lbMoved) return;
+    setLbScale(lbScale > 1 ? 1 : 2.2);
+  });
+
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target === lbStage) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox?.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') lbPrev?.click();
+    if (e.key === 'ArrowRight') lbNext?.click();
+    if (e.key === '+' || e.key === '=') setLbScale(lbScale + 0.5);
+    if (e.key === '-') setLbScale(lbScale - 0.5);
+    if (e.key === '0') setLbScale(1);
+  });
+})();

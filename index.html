@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOPILINK — Portofolio Studi Kasus UI/UX | Gevarrel Zeva Aziel D</title>
+  <meta name="description" content="Portofolio studi kasus perancangan UI/UX KOPILINK oleh Gevarrel Zeva Aziel D (254311055, TRPL 3B) — aplikasi penghubung pecinta kopi dengan kedai & lapak kopi keliling di Kota Madiun." />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/kopilink_icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <div class="nav-wrap">
+    <nav class="navbar" id="navbar" aria-label="Navigasi utama">
+      <a href="#hero" class="brand">
+        <img src="assets/brand/kopilink_icon.svg" alt="Logo KOPILINK" />
+        <span class="brand-word">KOPI<span>LINK</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#profil">Profil</a>
+        <a href="#empathize">Empathize</a>
+        <a href="#define">Define</a>
+        <a href="#ideate">Ideate</a>
+        <a href="#brand">Logo &amp; UI</a>
+        <a href="#prototype">36 Layar</a>
+        <a href="#test">Before/After</a>
+      </div>
+      <div class="nav-actions">
+        <div class="theme-dropdown" id="themeDropdown">
+          <button class="theme-trigger" id="themeTrigger" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-swatch" id="themeActiveDot" style="background:#F3E5D3"></span>
+            <span id="themeActiveLabel">Tema</span>
+            <span class="theme-caret">▾</span>
+          </button>
+          <div class="theme-menu" role="menu" aria-label="Pilih tema warna">
+            <button class="theme-opt active" type="button" role="menuitem" data-set-theme="light">
+              <span class="theme-opt-left"><span class="theme-swatch" style="background:#F3E5D3"></span>Latte</span>
+              <span class="theme-check">✓</span>
+            </button>
+            <button class="theme-opt" type="button" role="menuitem" data-set-theme="dark">
+              <span class="theme-opt-left"><span class="theme-swatch" style="background:#1E1612"></span>Espresso</span>
+              <span class="theme-check">✓</span>
+            </button>
+            <button class="theme-opt" type="button" role="menuitem" data-set-theme="maroon">
+              <span class="theme-opt-left"><span class="theme-swatch" style="background:#6B1426"></span>Maroon</span>
+              <span class="theme-check">✓</span>
+            </button>
+          </div>
+        </div>
+        <a href="#prototipe" class="btn btn-primary btn-sm">Coba Prototipe</a>
+        <button class="nav-mobile-btn" id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="Menu navigasi mobile">
+      <a href="#profil">01 Profil</a>
+      <a href="#empathize">02 Empathize</a>
+      <a href="#define">03 Define</a>
+      <a href="#ideate">04 Ideate</a>
+      <a href="#brand">05 Logo &amp; UI</a>
+      <a href="#prototype">06 36 Layar</a>
+      <a href="#prototipe">07 Prototipe</a>
+      <a href="#test">08 Before/After</a>
+      <a href="#refleksi">09 Refleksi</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="eyebrow"><span class="pulse-dot"></span> UAS Perancangan UI/UX · TRPL 3B</span>
+        <h1>Menemukan <span class="serif-em">Kopi Keliling</span> &amp; Kedai Lokal Lebih Mudah.</h1>
+        <p class="lead">
+          <strong>KOPILINK</strong> adalah aplikasi mobile dua peran (Pembeli &amp; Penjual) untuk menemukan lokasi lapak kopi keliling secara real-time, memantau pindah lokasi &amp; catatan penjual, melihat katalog menu, serta Check-In terverifikasi radius GPS 50 m.
+        </p>
+        <div class="hero-cta">
+          <a href="#prototipe" class="btn btn-primary">Mainkan Prototipe Interaktif →</a>
+          <a href="#test" class="btn btn-outline">Geser Before vs After</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card"><strong data-count="5">5</strong><span>Fase Design Thinking</span></div>
+          <div class="stat-card"><strong data-count="36">36</strong><span>Layar di Figma</span></div>
+          <div class="stat-card"><strong data-count="154" data-suffix="+">154+</strong><span>Kabel Interaksi</span></div>
+          <div class="stat-card"><strong data-count="2">2</strong><span>Peran Terpisah</span></div>
+        </div>
+      </div>
+
+      <div class="hero-stage reveal">
+        <div class="phone-stage-wrap">
+          <div class="floating-badge top-left">📍 <span>Radius GPS ≤ 50 m</span></div>
+          <div class="hero-phone-card" id="heroPhoneCard" data-zoom data-caption="Beranda Pembeli — Sapaan Halo Aziel, pencarian ala Gojek, peta 3 kedai buka & daftar kedai sekitar">
+            <img id="heroPhoneImg" src="assets/screens/06-beranda-pembeli.png" alt="Preview layar KOPILINK" />
+          </div>
+          <div class="floating-badge bottom-right">☕ <span>3 Kedai Buka · Live</span></div>
+        </div>
+        <div class="hero-switcher" role="tablist" aria-label="Pilih tampilan layar">
+          <button class="switch-pill active" type="button" data-src="assets/screens/06-beranda-pembeli.png" data-cap="Beranda Pembeli — Sapaan Halo Aziel, pencarian ramping, peta 3 kedai buka & daftar kedai sekitar">Beranda</button>
+          <button class="switch-pill" type="button" data-src="assets/screens/07-pencarian.png" data-cap="Pencarian Kedai — Header ringkas dengan kotak ketik aktif, pencarian terakhir & hasil menu">Pencarian</button>
+          <button class="switch-pill" type="button" data-src="assets/screens/16-verifikasi-checkin.png" data-cap="Verifikasi Check-In — Cek radius GPS maksimal 50 m, anti Fake GPS & kuota harian">Check-In</button>
+          <button class="switch-pill" type="button" data-src="assets/screens/20-beranda-penjual.png" data-cap="Beranda Penjual — Status cepat Buka/Tutup, lokasi mangkal aktif + tombol Pindah & kelola lapak">Penjual</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 PROFIL -->
+  <section id="profil" class="section section-alt">
+    <div class="container">
+      <div class="reveal">
+        <span class="sec-num">01 / Profil Proyek</span>
+        <h2 class="sec-title">Identitas &amp; <span class="serif-em">Gambaran</span> KOPILINK.</h2>
+        <p class="sec-lead">
+          Penjual kopi keliling sering berpindah titik jualan mengikuti keramaian dan cuaca, namun belum punya wadah digital terpusat untuk mengabarkan lokasi terkini, status buka/tutup, catatan pembayaran, serta daftar menu ke pelanggan.
+        </p>
+      </div>
+
+      <div class="grid-4 reveal" style="margin-bottom: 24px;">
+        <div class="card"><div class="meta-label">Mahasiswa</div><div class="meta-val">Gevarrel Zeva Aziel D</div></div>
+        <div class="card"><div class="meta-label">NIM</div><div class="meta-val">254311055</div></div>
+        <div class="card"><div class="meta-label">Program Studi</div><div class="meta-val">TRPL 3B</div></div>
+        <div class="card"><div class="meta-label">Metode &amp; Tools</div><div class="meta-val">Design Thinking · Figma</div></div>
+      </div>
+
+      <div class="grid-2 reveal">
+        <div class="card">
+          <h3>☕ Peran Pembeli (18 Layar)</h3>
+          <p>Pilih peran sebelum daftar akun, cari kedai atau menu kopi dengan pencarian ringkas, filter <strong>Rating 4,7+</strong> atau <strong>Buka</strong>, pantau info pindah lokasi &amp; catatan pembayaran, Check-In terverifikasi radius GPS 50 m (termasuk kondisi di luar radius), hingga tulis ulasan.</p>
+          <div class="pill-list">
+            <span class="pill">Pencarian Ringkas</span>
+            <span class="pill">Filter Buka &amp; Rating</span>
+            <span class="pill">Check-In GPS 50 m</span>
+            <span class="pill">Notifikasi Pindah Lokasi</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>🏪 Peran Penjual (11 Layar)</h3>
+          <p>Masuk lewat tab khusus Penjual, ubah status <strong>Buka / Tutup</strong> satu klik, perbarui lokasi mangkal &amp; <strong>Catatan untuk pelanggan</strong> lewat tombol <em>Pindah</em>, kelola foto menu dengan badge <strong>Menu Baru</strong>, atur jadwal mingguan, dan berbagi info di Komunitas Penjual.</p>
+          <div class="pill-list">
+            <span class="pill">Status Buka / Tutup</span>
+            <span class="pill">Pindah Lokasi &amp; Catatan</span>
+            <span class="pill">Kelola Foto Menu</span>
+            <span class="pill">Komunitas Penjual</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 EMPATHIZE -->
+  <section id="empathize" class="section">
+    <div class="container">
+      <div class="reveal">
+        <span class="sec-num">02 / Empathize</span>
+        <h2 class="sec-title">Riset Lapangan &amp; <span class="serif-em">Wawancara</span> 4 Penjual Kopi.</h2>
+        <p class="sec-lead">
+          Observasi dan wawancara langsung dengan 4 penjual kopi keliling di Kota Madiun untuk memahami pola operasional, lokasi mangkal yang dinamis, dan tantangan promosi mereka.
+        </p>
+      </div>
+
+      <div class="grid-4 reveal" style="margin-bottom: 22px;">
+        <div class="card"><h3>More Coffee</h3><p>Narasumber: <strong>Dinda</strong>. Jam shift 12.00–21.00, aktif QRIS, butuh cara praktis menjangkau pelanggan tanpa repot bikin konten rutin.</p></div>
+        <div class="card"><h3>Aruna Coffee</h3><p>Narasumber: <strong>Muhammad Fahreza</strong>. Mengandalkan keramaian area publik, butuh katalog menu &amp; harga digital yang jelas.</p></div>
+        <div class="card"><h3>Teman Coffee</h3><p>Titik jualan berpindah ikut event/cuaca, sehingga pelanggan sering kesulitan memastikan apakah lapak sedang buka.</p></div>
+        <div class="card"><h3>Kopi Saujana</h3><p>Membutuhkan cara cepat mengabarkan jam buka, lokasi terbaru, dan menu baru agar pembeli langsung tahu.</p></div>
+      </div>
+
+      <div class="grid-3 reveal" style="margin-bottom: 26px;">
+        <div class="card card-soft"><h3>📍 Lokasi &amp; Jam Berubah</h3><p>Pelanggan sering sudah datang ke titik biasa, tapi lapak ternyata tutup atau pindah lokasi.</p></div>
+        <div class="card card-soft"><h3>📋 Menu Belum Digital</h3><p>Pembeli baru belum tahu variasi rasa, harga, maupun info pembayaran (QRIS / uang pas) sebelum berangkat.</p></div>
+        <div class="card card-soft"><h3>📣 Promosi Terbatas</h3><p>Penjual kesulitan bikin konten promosi sendiri dan belum punya wadah komunitas untuk berbagi info lokasi/event.</p></div>
+      </div>
+
+      <div class="figure-card reveal">
+        <div class="figure-img-wrap tall" data-zoom data-caption="Observation Board — Rekap observasi dan kutipan wawancara 4 penjual kopi keliling">
+          <img src="assets/research/observation.png" alt="Observation Board 4 Narasumber" loading="lazy" />
+          <span class="zoom-hint">Klik untuk perbesar ⤢</span>
+        </div>
+        <div class="figure-body">
+          <strong>Gambar 2.1 · Observation Board (4 Narasumber)</strong>
+          <p>Catatan langsung di lapangan terkait lokasi mangkal, kebiasaan pelanggan, metode pembayaran, dan hambatan promosi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 DEFINE -->
+  <section id="define" class="section section-alt">
+    <div class="container">
+      <div class="reveal">
+        <span class="sec-num">03 / Define</span>
+        <h2 class="sec-title">Sintesis Masalah &amp; <span class="serif-em">How Might We</span>.</h2>
+        <p class="sec-lead">
+          Seluruh temuan lapangan dipetakan ke Affinity Diagram, Competitive Analysis, User Persona, dan Problem Statement untuk merumuskan 5 pertanyaan How Might We (HMW).
+        </p>
+      </div>
+
+      <div class="grid-2 reveal" style="margin-bottom: 24px;">
+        <div class="figure-card">
+          <div class="figure-img-wrap" data-zoom data-caption="Affinity Diagram — Pengelompokan 5 kategori masalah utama dari 4 narasumber">
+            <img src="assets/research/affinity.png" alt="Affinity Diagram" loading="lazy" />
+            <span class="zoom-hint">Perbesar ⤢</span>
+          </div>
+          <div class="figure-body">
+            <strong>Gambar 3.1 · Affinity Diagram</strong>
+            <p>Pengelompokan masalah ke dalam Lokasi &amp; Jam, Pembayaran, Promosi, Menu, dan Kendala Lapangan.</p>
+          </div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-img-wrap" data-zoom data-caption="Competitive Analysis — Membandingkan layanan pesan-antar besar dengan kebutuhan kopi keliling lokal">
+            <img src="assets/research/competitive.png" alt="Competitive Analysis" loading="lazy" />
+            <span class="zoom-hint">Perbesar ⤢</span>
+          </div>
+          <div class="figure-body">
+            <strong>Gambar 3.2 · Competitive Analysis</strong>
+            <p>Melihat celah solusi khusus bagi penjual kopi keliling yang lokasinya berpindah-pindah.</p>
+          </div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-img-wrap" data-zoom data-caption="User Persona — Profil dan kebutuhan penjual kopi keliling di Madiun">
+            <img src="assets/research/persona.png" alt="User Persona" loading="lazy" />
+            <span class="zoom-hint">Perbesar ⤢</span>
+          </div>
+          <div class="figure-body">
+            <strong>Gambar 3.3 · User Persona</strong>
+            <p>Gambaran profil pengguna, tujuan utama, serta kendala harian saat berjualan.</p>
+          </div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-img-wrap" data-zoom data-caption="Problem Statement — Rumusan inti masalah dari 4 narasumber">
+            <img src="assets/research/problem.png" alt="Problem Statement" loading="lazy" />
+            <span class="zoom-hint">Perbesar ⤢</span>
+          </div>
+          <div class="figure-body">
+            <strong>Gambar 3.4 · Problem Statement</strong>
+            <p>Perumusan inti kebutuhan keterjangkauan informasi lokasi, menu, dan wadah promosi.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout reveal">
+        <div class="callout-quote-mark" aria-hidden="true">“</div>
+        <div class="callout-top">
+          <span class="callout-badge">🎯 Problem Statement Utama</span>
+        </div>
+        <p class="callout-statement">
+          “Penjual kopi keliling membutuhkan wadah digital yang ringkas untuk mengabarkan <em>lokasi terbaru</em>, <em>status buka/tutup</em>, catatan pelanggan, dan <em>katalog menu bergambar</em> secara real-time, agar pembeli bisa menemukan kedai aktif tanpa khawatir kecele.”
+        </p>
+        <div class="callout-pillars">
+          <div class="callout-pillar">
+            <span>👤 Pengguna</span>
+            <p>Penjual kopi keliling yang berpindah titik mangkal &amp; pecinta kopi lokal di Kota Madiun.</p>
+          </div>
+          <div class="callout-pillar">
+            <span>📌 Kebutuhan Inti</span>
+            <p>Info lokasi real-time, status buka/tutup 1-klik, katalog foto menu, dan wadah promosi bersama.</p>
+          </div>
+          <div class="callout-pillar">
+            <span>✨ Dampak yang Dituju</span>
+            <p>Pembeli datang dengan yakin tanpa kecele, dan lapak penjual lebih mudah ditemukan pelanggan baru.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3 reveal">
+        <div class="hmw-card"><span class="hmw-tag">HMW 1 · Lokasi &amp; Jam</span><p>Bagaimana membantu pembeli menemukan lokasi dan status buka penjual kopi keliling secara real-time?</p></div>
+        <div class="hmw-card"><span class="hmw-tag">HMW 2 · Pembayaran</span><p>Bagaimana memberi info QRIS &amp; catatan uang pas agar transaksi di lapak lebih lancar?</p></div>
+        <div class="hmw-card"><span class="hmw-tag">HMW 3 · Wadah Promosi</span><p>Bagaimana menyediakan wadah bagi penjual untuk mempromosikan lapak dan berbagi info event/lokasi?</p></div>
+        <div class="hmw-card"><span class="hmw-tag">HMW 4 · Katalog Menu</span><p>Bagaimana menyajikan foto menu, harga, dan rasa kopi secara jelas sebelum pembeli datang?</p></div>
+        <div class="hmw-card"><span class="hmw-tag">HMW 5 · Pindah Lokasi</span><p>Bagaimana mengabarkan perpindahan titik mangkal dengan cepat agar pembeli tidak kecewa?</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 IDEATE -->
+  <section id="ideate" class="section">
+    <div class="container">
+      <div class="reveal">
+        <span class="sec-num">04 / Ideate</span>
+        <h2 class="sec-title">Matriks Prioritas &amp; <span class="serif-em">Solusi MVP</span>.</h2>
+        <p class="sec-lead">
+          12 ide fitur utama dipetakan ke dalam <strong>Prioritization Matrix (Impact vs Effort)</strong> dan seluruhnya diterjemahkan ke dalam 36 layar KOPILINK.
+        </p>
+      </div>
+
+      <div class="figure-card reveal" style="margin-bottom: 24px;">
+        <div class="figure-img-wrap tall" data-zoom data-caption="Prioritization Idea Matrix — Pemetaan 12 fitur utama berdasarkan Impact vs Effort">
+          <img src="assets/research/prioritization.png" alt="Prioritization Matrix" loading="lazy" />
+          <span class="zoom-hint">Klik untuk perbesar ⤢</span>
+        </div>
+        <div class="figure-body">
+          <strong>Gambar 4.1 · Prioritization Matrix (12/12 Fitur Terwujud)</strong>
+          <p>Seluruh fitur prioritas tinggi hingga pendukung sudah diimplementasikan pada alur Pembeli dan Penjual.</p>
+        </div>
+      </div>
+
+      <div class="grid-4 reveal">
+        <div class="card"><span class="hmw-tag">Prioritas 1</span><h3>Peta, Status &amp; Pindah Lokasi</h3><p>Status cepat <strong>Buka / Tutup</strong> plus kartu lokasi mangkal + tombol <strong>Pindah</strong> yang langsung memperbarui info ke pembeli.</p></div>
+        <div class="card"><span class="hmw-tag">Prioritas 2</span><h3>Katalog Foto &amp; Menu Baru</h3><p>Foto menu asli, harga, karakter rasa, kolom <strong>Menu aktif</strong>, dan badge <strong>Menu Baru</strong> otomatis.</p></div>
+        <div class="card"><span class="hmw-tag">Prioritas 3</span><h3>Check-In Radius GPS 50 m</h3><p>Verifikasi lokasi asli dalam radius 50 m, anti Fake GPS, lengkap dengan layar kondisi <strong>Di luar radius</strong>.</p></div>
+        <div class="card"><span class="hmw-tag">Prioritas 4</span><h3>Catatan, Ulasan &amp; Komunitas</h3><p>Catatan penjual (pindah lokasi &amp; QRIS/uang pas), ulasan terverifikasi, peringkat, dan Komunitas Penjual.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 BRAND LOGO & UI KIT -->
+  <section id="brand" class="section section-alt">
+    <div class="container">
+      <div class="reveal">
+        <span class="sec-num">05 / Identitas Brand &amp; Sistem Desain</span>
+        <h2 class="sec-title">Logo <span class="serif-em">KOPILINK</span> &amp; UI Kit Modern.</h2>
+        <p class="sec-lead">
+          Logo menggabungkan <strong>Pin Lokasi + Biji Kopi + Sinyal Live</strong> dalam palet Mocha, Cream, dan Gold Caramel. Klik warna di bawah untuk menyalin kode hex-nya langsung!
+        </p>
+      </div>
+
+      <div class="brand-showcase reveal">
+        <div class="logo-stage" id="logoStage">
+          <div class="logo-stage-top">
+            <span class="hmw-tag" style="margin:0;">Preview Interaktif Logo</span>
+            <button type="button" class="btn btn-outline btn-sm" id="logoModeBtn">Coba Latar Gelap</button>
+          </div>
+          <div class="logo-lockup">
+            <img src="assets/brand/kopilink_icon.svg" alt="Ikon Aplikasi KOPILINK" />
+            <div class="logo-lockup-word">KOPI<span>LINK</span></div>
+          </div>
+          <p style="font-size:0.84rem; opacity:0.82;">
+            Bentuk sederhana agar tetap tajam di ukuran kecil (24–48 px) hingga layar splash, mewakili pencarian kopi keliling yang aktif secara real-time.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Palet Warna &amp; Tipografi (Klik untuk Salin)</h3>
+          <p>Palet hangat terinspirasi dari seduhan kopi susu aren dan crema espresso, dipadukan font <strong>Poppins</strong> yang bersih dan mudah dibaca di layar mobile.</p>
+          <div class="swatch-grid">
+            <button class="swatch-btn" type="button" data-copy="#7A5446"><span class="swatch-dot" style="background:#7A5446"></span><div><strong>Mocha</strong><span>#7A5446</span></div></button>
+            <button class="swatch-btn" type="button" data-copy="#F6F2EE"><span class="swatch-dot" style="background:#F6F2EE"></span><div><strong>Warm Cream</strong><span>#F6F2EE</span></div></button>
+            <button class="swatch-btn" type="button" data-copy="#3E2A21"><span class="swatch-dot" style="background:#3E2A21"></span><div><strong>Espresso</strong><span>#3E2A21</span></div></button>
+            <button class="swatch-btn" type="button" data-copy="#C8894B"><span class="swatch-dot" style="background:#C8894B"></span><div><strong>Caramel</strong><span>#C8894B</span></div></button>
+            <button class="swatch-btn" type="button" data-copy="#E0A458"><span class="swatch-dot" style="background:#E0A458"></span><div><strong>Gold Live</strong><span>#E0A458</span></div></button>
+            <button class="swatch-btn" type="button" data-copy="#2E8B57"><span class="swatch-dot" style="background:#2E8B57"></span><div><strong>Status Buka</strong><span>#2E8B57</span></div></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-card reveal">
+        <div class="figure-img-wrap tall" data-zoom data-caption="UI Kit & Master Komponen KOPILINK Modern — Palet warna, tipografi Poppins, 22 ikon, Kartu daftar, Tombol 3 varian & Navigasi">
+          <img src="assets/research/uikit.png" alt="UI Kit KOPILINK Modern" loading="lazy" />
+          <span class="zoom-hint">Klik untuk perbesar ⤢</span>
+        </div>
+        <div class="figure-body">
+          <strong>Gambar 5.1 · UI Kit &amp; Master Komponen KOPILINK</strong>
+          <p>Seluruh 36 layar dibangun dari komponen induk terpusat (Header, Status bar, Tombol Primer/Sekunder/Outline, Tab, Kolom input, Kartu daftar, dan Navigasi) agar konsisten 100%.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 INTERACTIVE 36 SCREENS GALLERY -->
+  <section id="prototype" class="section">
+    <div class="container">
+      <div class="reveal">
+        <span class="sec-num">06 / Eksplorasi 36 Layar</span>
+        <h2 class="sec-title">Galeri Antarmuka <span class="serif-em">High-Fidelity</span>.</h2>
+        <p class="sec-lead">
+          Filter layar berdasarkan peran atau fitur, lalu klik layar mana saja untuk membuka tampilan besar dan menjelajahinya dengan tombol panah.
+        </p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <div class="filter-pills" role="tablist" aria-label="Filter kategori layar">
+          <button class="filter-btn active" type="button" data-filter="all">Semua</button>
+          <button class="filter-btn" type="button" data-filter="akun">Awal &amp; Akun</button>
+          <button class="filter-btn" type="button" data-filter="pembeli">Pembeli</button>
+          <button class="filter-btn" type="button" data-filter="penjual">Penjual</button>
+        </div>
+        <span class="gallery-count" id="galleryCount">Menampilkan 36 layar</span>
+      </div>
+
+      <div class="screen-grid reveal" id="screenGrid">
+        <!-- 01 · Awal & Akun (7 layar) -->
+        <div class="screen-card" data-cat="akun" data-zoom data-caption="Mulai — Layar pembuka dengan logo baru KOPILINK, tombol Masuk & Daftar akun">
+          <div class="screen-thumb"><img src="assets/screens/01-mulai.png" alt="Mulai" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Mulai</strong><span class="screen-badge">Akun</span></div>
+        </div>
+        <div class="screen-card" data-cat="akun" data-zoom data-caption="Masuk (Pembeli) — Tab peran Pembeli/Penjual untuk login cepat">
+          <div class="screen-thumb"><img src="assets/screens/02-masuk.png" alt="Masuk Pembeli" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Masuk · Pembeli</strong><span class="screen-badge">Akun</span></div>
+        </div>
+        <div class="screen-card" data-cat="akun" data-zoom data-caption="Masuk (Penjual) — Tab khusus login lapak penjual kopi keliling">
+          <div class="screen-thumb"><img src="assets/screens/02b-masuk-penjual.png" alt="Masuk Penjual" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Masuk · Penjual</strong><span class="screen-badge">Akun</span></div>
+        </div>
+        <div class="screen-card" data-cat="akun" data-zoom data-caption="Lupa Kata Sandi — Pengiriman tautan reset sandi ke email terdaftar">
+          <div class="screen-thumb"><img src="assets/screens/03-lupa-sandi.png" alt="Lupa Kata Sandi" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Lupa Kata Sandi</strong><span class="screen-badge">Akun</span></div>
+        </div>
+        <div class="screen-card" data-cat="akun" data-zoom data-caption="Pilih Peran — Memilih daftar sebagai Pembeli atau Penjual sebelum mengisi form registrasi">
+          <div class="screen-thumb"><img src="assets/screens/05-pilih-peran.png" alt="Pilih Peran" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Pilih Peran</strong><span class="screen-badge">Akun</span></div>
+        </div>
+        <div class="screen-card" data-cat="akun" data-zoom data-caption="Daftar Pembeli — Form registrasi ringkas untuk pembeli (Aziel)">
+          <div class="screen-thumb"><img src="assets/screens/04-registrasi.png" alt="Daftar Pembeli" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Daftar Pembeli</strong><span class="screen-badge">Akun</span></div>
+        </div>
+        <div class="screen-card" data-cat="akun" data-zoom data-caption="Daftar Penjual — Form khusus mitra berisi Nama lapak, Area mangkal, Email & Sandi">
+          <div class="screen-thumb"><img src="assets/screens/04b-registrasi-penjual.png" alt="Daftar Penjual" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Daftar Penjual</strong><span class="screen-badge">Akun</span></div>
+        </div>
+
+        <!-- 02 & 03 · Pembeli (18 layar) -->
+        <div class="screen-card" data-cat="pembeli" data-zoom data-caption="Beranda Pembeli — Sapaan Halo Aziel, search pill ramping ala Gojek, peta 3 kedai buka & logo kedai asli">
+          <div class="screen-thumb"><img src="assets/screens/06-beranda-pembeli.png" alt="Beranda Pembeli" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Beranda Pembeli</strong><span class="screen-badge">Pembeli</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli" data-zoom data-caption="Pencarian Kedai — Header ringkas sejajar tombol kembali, chip pencarian terakhir & hasil menu">
+          <div class="screen-thumb"><img src="assets/screens/07-pencarian.png" alt="Pencarian Kedai" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Pencarian Kedai</strong><span class="screen-badge">Pembeli</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli" data-zoom data-caption="Semua Kedai — Dilengkapi kolom Ringkasan status (3 Buka, 2 Tutup) & chip filter">
+          <div class="screen-thumb"><img src="assets/screens/08-semua-kedai.png" alt="Semua Kedai" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Semua Kedai</strong><span class="screen-badge">Pembeli</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli" data-zoom data-caption="Filter Rating 4,7+ — Menampilkan kedai kopi pilihan dengan rating tertinggi">
+          <div class="screen-thumb"><img src="assets/screens/09-semua-rating.png" alt="Filter Rating 4,7+" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Filter Rating 4,7+</strong><span class="screen-badge">Pembeli</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli" data-zoom data-caption="Filter Buka — Menampilkan 3 kedai kopi yang sedang buka sekarang">
+          <div class="screen-thumb"><img src="assets/screens/10-semua-buka.png" alt="Semua Kedai Buka" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Filter Buka</strong><span class="screen-badge">Pembeli</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli" data-zoom data-caption="Peta Kedai — Peta interaktif lokasi lapak kopi keliling di sekitar Kota Madiun">
+          <div class="screen-thumb"><img src="assets/screens/11-peta-kedai.png" alt="Peta Kedai" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Peta Kedai</strong><span class="screen-badge">Pembeli</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli" data-zoom data-caption="Favorit — Daftar kedai tersimpan dengan kolom ringkasan status buka">
+          <div class="screen-thumb"><img src="assets/screens/12-favorit.png" alt="Favorit" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Favorit</strong><span class="screen-badge">Pembeli</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli" data-zoom data-caption="Peringkat Kedai — Leaderboard kedai kopi terpopuler di Kota Madiun">
+          <div class="screen-thumb"><img src="assets/screens/13-peringkat.png" alt="Peringkat Kedai" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Peringkat Kedai</strong><span class="screen-badge">Pembeli</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli unggulan" data-zoom data-caption="Detail Kedai — Info pindah lokasi 15 menit lalu, catatan penjual QRIS/uang pas & katalog foto menu">
+          <div class="screen-thumb"><img src="assets/screens/14-detail-kedai.png" alt="Detail Kedai" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Detail Kedai</strong><span class="screen-badge">Unggulan</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli" data-zoom data-caption="Jadwal Kedai — Jam operasional harian kedai kopi selama seminggu">
+          <div class="screen-thumb"><img src="assets/screens/15-jadwal-kedai.png" alt="Jadwal Kedai" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Jadwal Kedai</strong><span class="screen-badge">Pembeli</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli unggulan" data-zoom data-caption="Verifikasi Check-In — Cek posisi dalam radius 50 m (12 m), anti Fake GPS & kuota harian">
+          <div class="screen-thumb"><img src="assets/screens/16-verifikasi-checkin.png" alt="Verifikasi Check-In" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Verifikasi Radius</strong><span class="screen-badge">Check-In</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli unggulan" data-zoom data-caption="Verifikasi Gagal — Edge case saat pengguna berada di luar radius 50 m (180 m) dengan tombol Cek ulang lokasi">
+          <div class="screen-thumb"><img src="assets/screens/16b-verifikasi-gagal.png" alt="Verifikasi Gagal" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Di Luar Radius</strong><span class="screen-badge">Check-In</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli unggulan" data-zoom data-caption="Check-In Berhasil — Bukti kunjungan terverifikasi GPS asli (1/1 kunjungan hari ini)">
+          <div class="screen-thumb"><img src="assets/screens/17-checkin-berhasil.png" alt="Check-In Berhasil" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Check-In Berhasil</strong><span class="screen-badge">Check-In</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli" data-zoom data-caption="Tulis Ulasan — Memberi rating bintang & ulasan setelah berkunjung ke kedai">
+          <div class="screen-thumb"><img src="assets/screens/17c-tulis-ulasan.png" alt="Tulis Ulasan" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Tulis Ulasan</strong><span class="screen-badge">Pembeli</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli" data-zoom data-caption="Ulasan Terkirim — Konfirmasi ulasan pelanggan berhasil dipublikasikan">
+          <div class="screen-thumb"><img src="assets/screens/17d-ulasan-terkirim.png" alt="Ulasan Terkirim" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Ulasan Terkirim</strong><span class="screen-badge">Pembeli</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli unggulan" data-zoom data-caption="Notifikasi — Kabar More Coffee pindah lokasi, Menu Baru Aruna Coffee & bukti Check-In">
+          <div class="screen-thumb"><img src="assets/screens/17b-notifikasi.png" alt="Notifikasi" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Notifikasi</strong><span class="screen-badge">Pembeli</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli" data-zoom data-caption="Profil Pembeli — Fokus pada akun Aziel, Favorit, Notifikasi & Keluar akun tanpa tombol ganti peran">
+          <div class="screen-thumb"><img src="assets/screens/18-profil-pembeli.png" alt="Profil Pembeli" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Profil Pembeli</strong><span class="screen-badge">Pembeli</span></div>
+        </div>
+        <div class="screen-card" data-cat="pembeli" data-zoom data-caption="Edit Profil — Memperbarui nama, email & area kota akun pembeli">
+          <div class="screen-thumb"><img src="assets/screens/19-edit-profil.png" alt="Edit Profil" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Edit Profil</strong><span class="screen-badge">Pembeli</span></div>
+        </div>
+
+        <!-- 04 · Penjual (11 layar) -->
+        <div class="screen-card" data-cat="penjual unggulan" data-zoom data-caption="Beranda Penjual — Status 1-klik Buka/Tutup, kartu Lokasi mangkal aktif + tombol Pindah & menu kelola lapak">
+          <div class="screen-thumb"><img src="assets/screens/20-beranda-penjual.png" alt="Beranda Penjual" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Beranda Penjual</strong><span class="screen-badge">Penjual</span></div>
+        </div>
+        <div class="screen-card" data-cat="penjual" data-zoom data-caption="Ulasan Lapak — Memantau rating & ulasan terverifikasi dari pembeli">
+          <div class="screen-thumb"><img src="assets/screens/21-ulasan-lapak.png" alt="Ulasan Lapak" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Ulasan Lapak</strong><span class="screen-badge">Penjual</span></div>
+        </div>
+        <div class="screen-card" data-cat="penjual" data-zoom data-caption="Profil Lapak — Kelola menu, Jadwal mingguan, Komunitas penjual & Keluar akun">
+          <div class="screen-thumb"><img src="assets/screens/22-profil-lapak.png" alt="Profil Lapak" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Profil Lapak</strong><span class="screen-badge">Penjual</span></div>
+        </div>
+        <div class="screen-card" data-cat="penjual unggulan" data-zoom data-caption="Edit Profil Lapak — Ubah titik lokasi mangkal & tulis Catatan untuk pelanggan yang otomatis tampil di pembeli">
+          <div class="screen-thumb"><img src="assets/screens/23-edit-lapak.png" alt="Edit Profil Lapak" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Edit Lokasi &amp; Catatan</strong><span class="screen-badge">Penjual</span></div>
+        </div>
+        <div class="screen-card" data-cat="penjual" data-zoom data-caption="Kelola Menu — Kolom Ringkasan status 3 Menu aktif dengan foto produk asli">
+          <div class="screen-thumb"><img src="assets/screens/24b-kelola-menu.png" alt="Kelola Menu" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Kelola Menu</strong><span class="screen-badge">Penjual</span></div>
+        </div>
+        <div class="screen-card" data-cat="penjual" data-zoom data-caption="Tambah Menu — Form unggah foto kopi, nama menu, harga & karakter rasa">
+          <div class="screen-thumb"><img src="assets/screens/24-tambah-menu.png" alt="Tambah Menu" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Tambah Menu</strong><span class="screen-badge">Penjual</span></div>
+        </div>
+        <div class="screen-card" data-cat="penjual" data-zoom data-caption="Menu Tersimpan — Konfirmasi menu baru (Es Kopi Aren) berhasil ditambahkan">
+          <div class="screen-thumb"><img src="assets/screens/24c-menu-tersimpan.png" alt="Menu Tersimpan" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Menu Tersimpan</strong><span class="screen-badge">Penjual</span></div>
+        </div>
+        <div class="screen-card" data-cat="penjual" data-zoom data-caption="Daftar Menu Terbaru — Kolom 4 Menu aktif + 1 Baru dan badge Menu Baru di Es Kopi Aren">
+          <div class="screen-thumb"><img src="assets/screens/25-daftar-menu.png" alt="Daftar Menu Terbaru" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Menu Terbaru</strong><span class="screen-badge">Penjual</span></div>
+        </div>
+        <div class="screen-card" data-cat="penjual" data-zoom data-caption="Jadwal Mingguan — Ringkasan 7 Hari aktif dan pengaturan jam buka lapak">
+          <div class="screen-thumb"><img src="assets/screens/26b-jadwal-mingguan.png" alt="Jadwal Mingguan" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Jadwal Mingguan</strong><span class="screen-badge">Penjual</span></div>
+        </div>
+        <div class="screen-card" data-cat="penjual" data-zoom data-caption="Edit Jadwal — Mengatur jam operasional Senin–Jumat dan Sabtu–Minggu">
+          <div class="screen-thumb"><img src="assets/screens/26-edit-jadwal.png" alt="Edit Jadwal" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Edit Jadwal</strong><span class="screen-badge">Penjual</span></div>
+        </div>
+        <div class="screen-card" data-cat="penjual" data-zoom data-caption="Komunitas Penjual — Wadah berbagi info lokasi mangkal, event & promosi antarpenjual kopi keliling">
+          <div class="screen-thumb"><img src="assets/screens/27-komunitas.png" alt="Komunitas Penjual" loading="lazy" decoding="async" /></div>
+          <div class="screen-meta"><strong>Komunitas Penjual</strong><span class="screen-badge">Penjual</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 PROTOTIPE INTERAKTIF -->
+  <section id="prototipe" class="section section-alt">
+    <div class="container">
+      <div class="reveal">
+        <span class="sec-num">07 / Prototipe Interaktif</span>
+        <h2 class="sec-title">Coba Langsung <span class="serif-em">Alur Aplikasi</span> di Sini.</h2>
+        <p class="sec-lead">
+          Seluruh 36 layar sudah terhubung dengan 154+ interaksi aktif (mulai dari Pilih Peran → Daftar Pembeli/Penjual, Cari kedai, Filter Buka, Check-In Radius GPS, hingga Pindah Lokasi &amp; Kelola Menu Penjual).
+        </p>
+      </div>
+
+      <div class="proto-stage reveal">
+        <div class="proto-facade" id="protoFacade">
+          <div class="proto-facade-phones">
+            <img src="assets/screens/01-mulai.png" alt="Layar Mulai" loading="lazy" decoding="async" />
+            <img class="center-phone" src="assets/screens/06-beranda-pembeli.png" alt="Layar Beranda Pembeli" loading="lazy" decoding="async" />
+            <img src="assets/screens/20-beranda-penjual.png" alt="Layar Beranda Penjual" loading="lazy" decoding="async" />
+          </div>
+          <p>Prototipe interaktif dimuat saat kamu klik tombol di bawah agar halaman portofolio tetap super ringan dan lancar saat di-scroll.</p>
+          <button type="button" class="btn btn-primary" id="loadProtoBtn">▶ Muat &amp; Mainkan Prototipe Figma</button>
+        </div>
+        <div id="protoEmbedMount"></div>
+        <div class="proto-actions">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.figma.com/proto/iJQ6IrrQIQPNCtYOYA952r/Untitled?node-id=70-339&starting-point-node-id=70%3A339&scaling=scale-down">Buka Prototipe Layar Penuh ↗</a>
+          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.figma.com/design/iJQ6IrrQIQPNCtYOYA952r/Untitled?node-id=68-260">Buka File Desain &amp; UI Kit ↗</a>
+          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.figma.com/design/iJQ6IrrQIQPNCtYOYA952r/Untitled?node-id=157-2537">Lihat Riset Design Thinking ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 BEFORE VS AFTER & ITERASI -->
+  <section id="test" class="section">
+    <div class="container">
+      <div class="reveal">
+        <span class="sec-num">08 / Iterasi &amp; Refleksi Desain</span>
+        <h2 class="sec-title">Perbandingan <span class="serif-em">Wireflow vs High-Fi</span>.</h2>
+        <p class="sec-lead">
+          Geser tuas di bawah untuk membandingkan langsung wireflow kelompok awal dengan prototipe high-fidelity individu KOPILINK.
+        </p>
+      </div>
+
+      <div class="compare-shell reveal">
+        <div class="compare-head">
+          <div>
+            <h3 id="compareTitle">Beranda Pembeli — Wireflow vs High-Fidelity</h3>
+            <p style="font-size:0.84rem; color:var(--ink-muted);">Geser kanan atau kiri pada mockup HP di bawah</p>
+          </div>
+          <div class="hero-switcher">
+            <button class="switch-pill active" type="button" data-compare="pembeli">Beranda Pembeli</button>
+            <button class="switch-pill" type="button" data-compare="penjual">Beranda Penjual</button>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div>
+            <div class="compare-viewport" id="compareViewport">
+              <img class="compare-img" id="compareAfter" src="assets/screens/06-beranda-pembeli.png" alt="Sesudah High-Fidelity" />
+              <div class="compare-before-wrap" id="compareBeforeWrap">
+                <img id="compareBefore" src="assets/wireflow/beranda-pembeli-wireflow.png" alt="Sebelum Wireflow Kelompok" />
+              </div>
+              <div class="compare-handle" id="compareHandle">⇄</div>
+              <span class="compare-tag left">Wireflow</span>
+              <span class="compare-tag right">High-Fi</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="compare-range" id="compareRange" aria-label="Geser perbandingan sebelum dan sesudah" />
+          </div>
+
+          <div class="compare-points" id="comparePoints">
+            <div class="compare-point">
+              <strong>1. Pencarian Ramping &amp; Peta Aktif</strong>
+              <p>Kotak pencarian abu-abu diubah menjadi search pill ramping ala Gojek yang langsung mengarah ke halaman pencarian ber-header ringkas.</p>
+            </div>
+            <div class="compare-point">
+              <strong>2. Logo Asli &amp; Status Kedai Konsisten</strong>
+              <p>Kartu placeholder diganti logo kedai asli (More Coffee, Aruna Coffee, Kopi Senja) lengkap dengan status Buka, rating, jarak, dan tombol Lihat semua.</p>
+            </div>
+            <div class="compare-point">
+              <strong>3. Anti Manipulasi Check-In Radius 50 m</strong>
+              <p>Ditambahkan layar Verifikasi lokasi berbasis radius GPS 50 m beserta kondisi gagal (di luar radius) agar data kunjungan tetap terpercaya.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3 reveal">
+        <div class="card card-soft">
+          <h3>🔒 Alur Akun Lebih Fokus</h3>
+          <p>Pengguna memilih peran (<strong>Pembeli</strong> atau <strong>Penjual</strong>) sebelum registrasi, sehingga form daftar sesuai kebutuhan dan fitur ganti peran yang membingungkan di Profil dihapus.</p>
+        </div>
+        <div class="card card-soft">
+          <h3>📍 Konsep Kopi Keliling Nyambung</h3>
+          <p>Penjual cukup tekan <strong>Pindah</strong> di Beranda untuk mengubah lokasi &amp; menulis catatan pelanggan, lalu pembeli langsung melihat info pindah di Notifikasi dan Detail kedai.</p>
+        </div>
+        <div class="card card-soft">
+          <h3>📊 Kolom Status Dinamis Rapi</h3>
+          <p>Semua angka yang bisa berubah (jumlah kedai buka/tutup, menu aktif, jadwal, obrolan komunitas) dipisahkan ke kolom status berwarna agar cepat dipindai.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 REFLEKSI & LANGKAH SELANJUTNYA -->
+  <section id="refleksi" class="section section-alt">
+    <div class="container">
+      <div class="reveal">
+        <span class="sec-num">09 / Refleksi &amp; Langkah Selanjutnya</span>
+        <h2 class="sec-title">Pembelajaran &amp; <span class="serif-em">Rencana Uji</span>.</h2>
+        <p class="sec-lead">
+          Merancang KOPILINK dari wawancara lapangan sampai 36 layar interaktif memberikan banyak insight penting tentang kebiasaan penjual kopi keliling dan kebutuhan pelanggan.
+        </p>
+      </div>
+
+      <div class="grid-3 reveal">
+        <div class="card">
+          <h3>🧠 Pelajaran Terbesar</h3>
+          <p>Riset langsung ke 4 penjual kopi keliling membuka masalah nyata yang sebelumnya tidak terpikirkan — mulai dari kebutuhan update titik <strong>Pindah lokasi</strong>, <strong>Catatan pembayaran (QRIS/uang pas)</strong>, hingga validasi <strong>Check-In radius 50 m</strong> tanpa repot QR.</p>
+        </div>
+        <div class="card">
+          <h3>🧪 Rencana Usability Testing</h3>
+          <p>Tahap uji langsung ke 5 pengguna luar difokuskan pada skenario: <em>"Cari kedai yang sedang buka, cek catatan penjual, lalu selesaikan Check-In radius GPS"</em> dengan indikator berhasil di bawah 30 detik tanpa bingung.</p>
+        </div>
+        <div class="card">
+          <h3>🚀 Pengembangan Berikutnya</h3>
+          <p>Integrasi peta GPS real-time (Google Maps/Mapbox), notifikasi push otomatis saat lapak favorit berpindah titik mangkal, serta ringkasan jam ramai untuk membantu penjual menentukan lokasi jualan.</p>
+        </div>
+      </div>
+
+      <div class="closing-cta reveal">
+        <div>
+          <h3>Terima kasih sudah melihat studi kasus KOPILINK!</h3>
+          <p>Disusun oleh <strong>Gevarrel Zeva Aziel D</strong> (NIM 254311055 · TRPL 3B) — UAS Perancangan UI/UX.</p>
+        </div>
+        <div class="closing-cta-actions">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.figma.com/proto/iJQ6IrrQIQPNCtYOYA952r/Untitled?node-id=70-339&starting-point-node-id=70%3A339&scaling=scale-down">Buka Prototipe Figma ↗</a>
+          <a class="btn btn-outline" href="#hero">Kembali ke Atas ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#hero" class="brand">
+        <img src="assets/brand/kopilink_icon.svg" alt="Logo KOPILINK" />
+        <span class="brand-word">KOPI<span>LINK</span></span>
+      </a>
+      <div class="footer-note">
+        Gevarrel Zeva Aziel D (254311055) · TRPL 3B · Studi Kasus Perancangan UI/UX KOPILINK
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL WITH ZOOM & PAN -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
+    <div class="lb-toolbar">
+      <button class="lb-tool-btn" id="lbZoomOut" type="button" aria-label="Perkecil">−</button>
+      <span class="lb-zoom-val" id="lbZoomVal">100%</span>
+      <button class="lb-tool-btn" id="lbZoomIn" type="button" aria-label="Perbesar">+</button>
+      <button class="lb-tool-btn" id="lbZoomReset" type="button">Reset</button>
+    </div>
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Tutup">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Sebelumnya">‹</button>
+    <div class="lightbox-inner" id="lbStage">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <div class="lightbox-caption" id="lbCaption"></div>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Berikutnya">›</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <nav class="section-dots" id="sectionDots" aria-label="Navigasi cepat bagian">
+    <button class="sec-dot active" type="button" data-target="hero" data-label="Beranda"></button>
+    <button class="sec-dot" type="button" data-target="profil" data-label="01 Profil"></button>
+    <button class="sec-dot" type="button" data-target="empathize" data-label="02 Empathize"></button>
+    <button class="sec-dot" type="button" data-target="define" data-label="03 Define"></button>
+    <button class="sec-dot" type="button" data-target="ideate" data-label="04 Ideate"></button>
+    <button class="sec-dot" type="button" data-target="brand" data-label="05 Logo &amp; UI"></button>
+    <button class="sec-dot" type="button" data-target="prototype" data-label="06 36 Layar"></button>
+    <button class="sec-dot" type="button" data-target="prototipe" data-label="07 Prototipe"></button>
+    <button class="sec-dot" type="button" data-target="test" data-label="08 Before/After"></button>
+    <button class="sec-dot" type="button" data-target="refleksi" data-label="09 Refleksi"></button>
+  </nav>
+  <button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
