@@ -49,7 +49,7 @@
       if (preCount) preCount.textContent = String(pct).padStart(2, '0');
       if (preFill) preFill.style.width = `${pct}%`;
       if (preStatus) {
-        if (pct <= 38) preStatus.textContent = 'MENYIAPKAN PETA KOTA MADIUN...';
+        if (pct <= 38) preStatus.textContent = 'MENYIAPKAN PETA KOPI KELILING...';
         else if (pct <= 78) preStatus.textContent = 'MEMUAT 39 LAYAR HIGH-FIDELITY...';
         else preStatus.textContent = 'SIAP DIJELAJAHI ✦';
       }
