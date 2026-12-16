@@ -563,4 +563,34 @@
     targets.forEach(el => obs.observe(el));
   }
   initRoughNotation();
+
+  // ===== 11. Interactive 3D Tilt + Holographic Glare on Designer Profile Photo =====
+  const authorCard = document.getElementById('authorPhotoCard');
+  if (authorCard) {
+    const glare = authorCard.querySelector('.author-glare');
+    authorCard.addEventListener('mousemove', (e) => {
+      const r = authorCard.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      const rx = (0.5 - py) * 18;
+      const ry = (px - 0.5) * 18;
+      authorCard.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.05)`;
+      if (glare) {
+        glare.style.opacity = '1';
+        glare.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255, 240, 214, 0.42), transparent 62%)`;
+      }
+    });
+    authorCard.addEventListener('mouseleave', () => {
+      authorCard.style.transform = '';
+      if (glare) glare.style.opacity = '0';
+    });
+  }
+
+  document.querySelectorAll('[data-copy-nim]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const nim = btn.dataset.copyNim;
+      try { await navigator.clipboard.writeText(nim); } catch {}
+      showToast(`NIM ${nim} berhasil disalin!`);
+    });
+  });
 })();

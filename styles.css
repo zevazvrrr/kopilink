@@ -2083,3 +2083,131 @@ body {
 @media (max-width: 900px) {
   .footer-grid { grid-template-columns: 1fr; gap: 26px; }
 }
+
+
+/* =====================================================================
+   INTERACTIVE DESIGNER PROFILE SPOTLIGHT & FOOTER AVATAR
+   ===================================================================== */
+.author-spotlight {
+  align-items: center;
+}
+.author-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.author-photo-card {
+  position: relative;
+  width: 108px;
+  height: 130px;
+  border-radius: 22px;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: zoom-in;
+  border: 2.5px solid var(--caramel);
+  box-shadow: 0 14px 32px rgba(63, 34, 23, 0.24), 0 0 0 4px rgba(200, 137, 75, 0.14);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  will-change: transform;
+}
+.author-photo-card:hover {
+  box-shadow: 0 22px 44px rgba(63, 34, 23, 0.32), 0 0 0 5px rgba(224, 164, 88, 0.28);
+}
+.author-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.author-photo-card:hover img {
+  transform: scale(1.06);
+}
+.author-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.author-status-dot {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2E8B57;
+  border: 2px solid #FFFDFB;
+  box-shadow: 0 0 0 0 rgba(46, 139, 87, 0.6);
+  animation: pulse 2s infinite;
+}
+.author-info h3 {
+  font-size: 1.24rem;
+  margin-bottom: 4px;
+}
+.author-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+.author-chip,
+.author-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-soft);
+}
+.author-chip-btn {
+  cursor: pointer;
+  color: var(--mocha);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.author-chip-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--caramel);
+  background: var(--bg-alt);
+}
+
+/* Footer interactive avatar */
+.footer-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.footer-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: zoom-in;
+  border: 2px solid var(--caramel);
+  box-shadow: 0 6px 16px rgba(45, 24, 14, 0.22);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+.footer-avatar:hover {
+  transform: scale(1.12) rotate(-4deg);
+  box-shadow: 0 10px 22px rgba(200, 137, 75, 0.35);
+}
+.footer-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .author-left { flex-direction: column; align-items: flex-start; }
+  .author-photo-card { width: 96px; height: 116px; }
+}
