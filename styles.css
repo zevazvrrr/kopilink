@@ -3483,19 +3483,7 @@ a, button, .switch-pill, .filter-btn, .screen-card, .rail-btn, .author-photo-car
 }
 
 .author-watermark {
-  position: absolute;
-  right: 22px;
-  top: 10px;
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 2.6rem;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--border);
-  opacity: 0.42;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
+  display: none;
 }
 
 .author-portrait-wrap {
@@ -3572,13 +3560,13 @@ a, button, .switch-pill, .filter-btn, .screen-card, .rail-btn, .author-photo-car
   border-radius: 999px;
 }
 .author-name {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: clamp(1.32rem, 2.1vw, 1.65rem);
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.26rem, 1.95vw, 1.52rem);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   color: var(--ink);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .author-bio {
   font-size: 0.88rem;

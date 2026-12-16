@@ -1296,16 +1296,15 @@
     btn.addEventListener('click', async () => {
       const nim = btn.dataset.copyNim;
       try { await navigator.clipboard.writeText(nim); } catch {}
-      showToast(`NIM ${nim} berhasil disalin!`);
       const lbl = btn.querySelector('.nim-btn-label');
       if (lbl) {
         if (btn.__copyTimer) clearTimeout(btn.__copyTimer);
         btn.classList.add('copied');
-        lbl.textContent = '✓ NIM Tersalin!';
+        lbl.textContent = `✓ NIM: ${nim}`;
         btn.__copyTimer = setTimeout(() => {
           btn.classList.remove('copied');
-          lbl.textContent = `NIM: ${nim} · Salin`;
-        }, 1800);
+          lbl.textContent = `NIM: ${nim}`;
+        }, 1600);
       }
     });
   });
