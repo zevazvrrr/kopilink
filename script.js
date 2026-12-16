@@ -1,5 +1,17 @@
 (() => {
-  // ===== 0. Theme-Matched Unhurried Cinematic Preloader Curtain + Choreographed Reveal =====
+  // ===== 0. Always Start From Top on Refresh + Theme-Matched Preloader Curtain =====
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+  if (navEntry?.type === 'reload' && location.hash) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+  }
+  function forceScrollTop() {
+    if (location.hash) return;
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+    catch { window.scrollTo(0, 0); }
+  }
+  forceScrollTop();
+
   const isCoarsePointer = Boolean(window.matchMedia?.('(pointer: coarse)').matches);
   let lastScrollTs = 0;
 
@@ -428,8 +440,16 @@
   measureLayout();
   updateScrollUI();
   window.addEventListener('load', () => {
+    forceScrollTop();
     measureLayout();
+    updateScrollUI();
     pillSyncCallbacks.forEach(fn => fn());
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      forceScrollTop();
+      updateScrollUI();
+    }
   });
   document.querySelectorAll('img').forEach(img => {
     if (!img.complete) img.addEventListener('load', scheduleMeasure, { once: true });

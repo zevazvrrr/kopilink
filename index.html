@@ -23,6 +23,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <script>
     try {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (navEntry && navEntry.type === 'reload' && location.hash) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      if (!location.hash) window.scrollTo(0, 0);
       var t = localStorage.getItem('kopilink-theme');
       if (t === 'dark' || t === 'maroon') {
         document.documentElement.setAttribute('data-theme', t);
