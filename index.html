@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KOPILINK — Portofolio Studi Kasus UI/UX | Gevarrel Zeva Aziel D</title>
   <meta name="description" content="Portofolio studi kasus perancangan UI/UX KOPILINK oleh Gevarrel Zeva Aziel D (254311055, TRPL 3B) — aplikasi pencari kopi keliling & kedai kopi secara real-time di Kota Madiun." />
+  <meta name="theme-color" id="themeColorMeta" content="#FBF7F1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:url" content="https://kopilink-zevazvrrr.vercel.app/" />
+  <meta property="og:title" content="KOPILINK — Portofolio Studi Kasus UI/UX | Gevarrel Zeva Aziel D" />
+  <meta property="og:description" content="Studi kasus perancangan UI/UX KOPILINK (39 layar high-fidelity &amp; 191+ interaksi) — aplikasi pencari kopi keliling &amp; kedai kopi real-time di Kota Madiun." />
+  <meta property="og:image" content="https://kopilink-zevazvrrr.vercel.app/assets/research/uikit.png" />
+  <meta property="og:image:alt" content="UI Kit &amp; Sistem Desain KOPILINK Modern" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KOPILINK — Portofolio Studi Kasus UI/UX | Gevarrel Zeva Aziel D" />
+  <meta name="twitter:description" content="Studi kasus perancangan UI/UX KOPILINK (39 layar high-fidelity &amp; 191+ interaksi) — aplikasi pencari kopi keliling &amp; kedai kopi real-time di Kota Madiun." />
+  <meta name="twitter:image" content="https://kopilink-zevazvrrr.vercel.app/assets/research/uikit.png" />
   <link rel="icon" type="image/svg+xml" href="assets/brand/kopilink_icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +24,11 @@
   <script>
     try {
       var t = localStorage.getItem('kopilink-theme');
-      if (t === 'dark' || t === 'maroon') document.documentElement.setAttribute('data-theme', t);
+      if (t === 'dark' || t === 'maroon') {
+        document.documentElement.setAttribute('data-theme', t);
+        var tc = document.getElementById('themeColorMeta');
+        if (tc) tc.setAttribute('content', t === 'dark' ? '#130E0B' : '#280911');
+      }
     } catch (e) {}
   </script>
   <link rel="stylesheet" href="styles.css" />
@@ -152,7 +168,7 @@
     <div class="ln-pre-watermark" aria-hidden="true">KOPILINK</div>
     <div class="ln-pre-inner">
       <div class="ln-pre-brand">
-        <span class="ln-pre-emblem"><img src="assets/brand/kopilink_icon.svg" alt="" /></span>
+        <span class="ln-pre-emblem"><img src="assets/brand/kopilink_icon.svg" alt="" decoding="async" /></span>
         <span>KOPILINK</span>
       </div>
       <div class="ln-pre-tagline">Kopi Keliling &amp; Kedai Kopi · Real-Time</div>
@@ -181,7 +197,7 @@
     <nav class="navbar" id="navbar" aria-label="Navigasi utama">
       <a href="#hero" class="brand" id="navBrand">
         <span class="brand-emblem">
-          <img src="assets/brand/kopilink_icon.svg" alt="Logo KOPILINK" />
+          <img src="assets/brand/kopilink_icon.svg" alt="Logo KOPILINK" decoding="async" />
           <i class="brand-live-dot" aria-hidden="true"></i>
         </span>
         <span class="brand-word">KOPI<span>LINK</span></span>
@@ -267,7 +283,7 @@
             <span>Radius GPS ≤ 50 m</span>
           </div>
           <div class="hero-phone-card ln-phone-card" id="heroPhoneCard" data-zoom data-caption="Landing · KOPILINK — Splash screen pembuka dengan logo resmi KOPILINK & transisi otomatis">
-            <img id="heroPhoneImg" src="assets/screens/00-landing.png" alt="Preview layar KOPILINK" />
+            <img id="heroPhoneImg" src="assets/screens/00-landing.png" alt="Preview layar KOPILINK" decoding="async" />
           </div>
           <div class="floating-badge bottom-right">
             <span class="kl-ico kl-ico-sm tone-caramel" data-anim="tilt"><svg><use href="#ico-coffee"></use></svg></span>
@@ -422,7 +438,7 @@
 
       <div class="figure-card reveal">
         <div class="figure-img-wrap tall" data-zoom data-caption="Observation Board — Rekap observasi dan kutipan wawancara 4 penjual kopi keliling">
-          <img src="assets/research/observation.png" alt="Observation Board 4 Narasumber" loading="lazy" />
+          <img src="assets/research/observation.png" alt="Observation Board 4 Narasumber" loading="lazy" decoding="async" />
           <span class="zoom-hint">Klik untuk perbesar ⤢</span>
         </div>
         <div class="figure-body">
@@ -447,7 +463,7 @@
       <div class="grid-2 reveal" style="margin-bottom: 24px;">
         <div class="figure-card">
           <div class="figure-img-wrap" data-zoom data-caption="Affinity Diagram — Pengelompokan 5 kategori masalah utama dari 4 narasumber">
-            <img src="assets/research/affinity.png" alt="Affinity Diagram" loading="lazy" />
+            <img src="assets/research/affinity.png" alt="Affinity Diagram" loading="lazy" decoding="async" />
             <span class="zoom-hint">Perbesar ⤢</span>
           </div>
           <div class="figure-body">
@@ -457,7 +473,7 @@
         </div>
         <div class="figure-card">
           <div class="figure-img-wrap" data-zoom data-caption="Competitive Analysis — Membandingkan layanan pesan-antar besar dengan kebutuhan kopi keliling lokal">
-            <img src="assets/research/competitive.png" alt="Competitive Analysis" loading="lazy" />
+            <img src="assets/research/competitive.png" alt="Competitive Analysis" loading="lazy" decoding="async" />
             <span class="zoom-hint">Perbesar ⤢</span>
           </div>
           <div class="figure-body">
@@ -467,7 +483,7 @@
         </div>
         <div class="figure-card">
           <div class="figure-img-wrap" data-zoom data-caption="User Persona — Profil dan kebutuhan penjual kopi keliling di Madiun">
-            <img src="assets/research/persona.png" alt="User Persona" loading="lazy" />
+            <img src="assets/research/persona.png" alt="User Persona" loading="lazy" decoding="async" />
             <span class="zoom-hint">Perbesar ⤢</span>
           </div>
           <div class="figure-body">
@@ -477,7 +493,7 @@
         </div>
         <div class="figure-card">
           <div class="figure-img-wrap" data-zoom data-caption="Problem Statement — Rumusan inti masalah dari 4 narasumber">
-            <img src="assets/research/problem.png" alt="Problem Statement" loading="lazy" />
+            <img src="assets/research/problem.png" alt="Problem Statement" loading="lazy" decoding="async" />
             <span class="zoom-hint">Perbesar ⤢</span>
           </div>
           <div class="figure-body">
@@ -539,7 +555,7 @@
 
       <div class="figure-card reveal" style="margin-bottom: 24px;">
         <div class="figure-img-wrap tall" data-zoom data-caption="Prioritization Idea Matrix — Pemetaan 12 fitur utama berdasarkan Impact vs Effort">
-          <img src="assets/research/prioritization.png" alt="Prioritization Matrix" loading="lazy" />
+          <img src="assets/research/prioritization.png" alt="Prioritization Matrix" loading="lazy" decoding="async" />
           <span class="zoom-hint">Klik untuk perbesar ⤢</span>
         </div>
         <div class="figure-body">
@@ -580,7 +596,7 @@
             <button type="button" class="btn btn-outline btn-sm" id="logoModeBtn">Coba Latar Gelap</button>
           </div>
           <div class="logo-lockup">
-            <img src="assets/brand/kopilink_icon.svg" alt="Ikon Aplikasi KOPILINK" />
+            <img src="assets/brand/kopilink_icon.svg" alt="Ikon Aplikasi KOPILINK" decoding="async" />
             <div class="logo-lockup-word">KOPI<span>LINK</span></div>
           </div>
           <p style="font-size:0.84rem; opacity:0.82;">
@@ -604,7 +620,7 @@
 
       <div class="figure-card reveal">
         <div class="figure-img-wrap tall" data-zoom data-caption="UI Kit & Master Komponen KOPILINK Modern — Palet warna, tipografi Poppins, 22 ikon, Kartu daftar, Tombol 3 varian & Navigasi">
-          <img src="assets/research/uikit.png" alt="UI Kit KOPILINK Modern" loading="lazy" />
+          <img src="assets/research/uikit.png" alt="UI Kit KOPILINK Modern" loading="lazy" decoding="async" />
           <span class="zoom-hint">Klik untuk perbesar ⤢</span>
         </div>
         <div class="figure-body">
@@ -822,31 +838,31 @@
         <div class="scenario-steps">
           <div class="scenario-step" data-zoom data-caption="Langkah 1 · Beranda Pembeli — Memantau 3 kedai aktif di peta Kota Madiun & memilih More Coffee">
             <span class="step-num">01</span>
-            <img src="assets/screens/06-beranda-pembeli.png" alt="Langkah 1 Beranda Pembeli" loading="lazy" />
+            <img src="assets/screens/06-beranda-pembeli.png" alt="Langkah 1 Beranda Pembeli" loading="lazy" decoding="async" />
             <strong>Beranda Pembeli</strong>
             <p>Cek peta 3 kedai buka lalu pilih kedai terdekat.</p>
           </div>
           <div class="scenario-step" data-zoom data-caption="Langkah 2 · Detail Kedai — Membaca info Pindah 15 mnt lalu, catatan QRIS/uang pas & katalog foto menu">
             <span class="step-num">02</span>
-            <img src="assets/screens/14-detail-kedai.png" alt="Langkah 2 Detail Kedai" loading="lazy" />
+            <img src="assets/screens/14-detail-kedai.png" alt="Langkah 2 Detail Kedai" loading="lazy" decoding="async" />
             <strong>Detail Kedai</strong>
             <p>Baca catatan pindah lokasi, QRIS/uang pas &amp; menu.</p>
           </div>
           <div class="scenario-step" data-zoom data-caption="Langkah 3 · Verifikasi Radius 50 m — Validasi GPS asli dalam radius 50 meter tanpa perlu scan QR">
             <span class="step-num">03</span>
-            <img src="assets/screens/16-verifikasi-checkin.png" alt="Langkah 3 Verifikasi Radius" loading="lazy" />
+            <img src="assets/screens/16-verifikasi-checkin.png" alt="Langkah 3 Verifikasi Radius" loading="lazy" decoding="async" />
             <strong>Verifikasi GPS</strong>
             <p>Cek radius ≤ 50 m &amp; anti Fake GPS secara otomatis.</p>
           </div>
           <div class="scenario-step" data-zoom data-caption="Langkah 4 · Check-In Berhasil — Kunjungan tercatat terverifikasi (maks. 1x per hari)">
             <span class="step-num">04</span>
-            <img src="assets/screens/17-checkin-berhasil.png" alt="Langkah 4 Check-In Berhasil" loading="lazy" />
+            <img src="assets/screens/17-checkin-berhasil.png" alt="Langkah 4 Check-In Berhasil" loading="lazy" decoding="async" />
             <strong>Check-In Sukses</strong>
             <p>Kunjungan terverifikasi &amp; masuk ke notifikasi penjual.</p>
           </div>
           <div class="scenario-step" data-zoom data-caption="Langkah 5 · Tulis Ulasan — Memberi rating bintang & komentar terverifikasi">
             <span class="step-num">05</span>
-            <img src="assets/screens/17c-tulis-ulasan.png" alt="Langkah 5 Tulis Ulasan" loading="lazy" />
+            <img src="assets/screens/17c-tulis-ulasan.png" alt="Langkah 5 Tulis Ulasan" loading="lazy" decoding="async" />
             <strong>Tulis Ulasan</strong>
             <p>Beri rating &amp; komentar asli yang tampil di lapak.</p>
           </div>
@@ -949,9 +965,9 @@
         <div class="compare-grid">
           <div>
             <div class="compare-viewport" id="compareViewport">
-              <img class="compare-img" id="compareAfter" src="assets/screens/06-beranda-pembeli.png" alt="Sesudah High-Fidelity" />
+              <img class="compare-img" id="compareAfter" src="assets/screens/06-beranda-pembeli.png" alt="Sesudah High-Fidelity" decoding="async" />
               <div class="compare-before-wrap" id="compareBeforeWrap">
-                <img id="compareBefore" src="assets/wireflow/beranda-pembeli-wireflow.png" alt="Sebelum Wireflow Kelompok" />
+                <img id="compareBefore" src="assets/wireflow/beranda-pembeli-wireflow.png" alt="Sebelum Wireflow Kelompok" decoding="async" />
               </div>
               <div class="compare-handle" id="compareHandle"><svg class="kl-svg-sm"><use href="#ico-compare"></use></svg></div>
               <span class="compare-tag left">Wireflow</span>
@@ -1102,7 +1118,7 @@
       <div class="footer-grid">
         <div class="footer-col footer-brand-col">
           <a href="#hero" class="brand">
-            <img src="assets/brand/kopilink_icon.svg" alt="Logo KOPILINK" />
+            <img src="assets/brand/kopilink_icon.svg" alt="Logo KOPILINK" decoding="async" />
             <span class="brand-word">KOPI<span>LINK</span></span>
           </a>
           <p class="footer-desc">
@@ -1163,7 +1179,7 @@
     <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Tutup">✕</button>
     <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Sebelumnya">‹</button>
     <div class="lightbox-inner" id="lbStage">
-      <img id="lbImg" src="" alt="" />
+      <img id="lbImg" src="" alt="" decoding="async" />
     </div>
     <div class="lightbox-caption" id="lbCaption"></div>
     <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Berikutnya">›</button>

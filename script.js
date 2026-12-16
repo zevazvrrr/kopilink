@@ -105,9 +105,9 @@
   const themeRail = document.getElementById('themeRail');
   const themeBtns = [...document.querySelectorAll('[data-set-theme]')];
   const themeMeta = {
-    light:  { label: 'Light',  toast: 'Mode Light (Latte)' },
-    dark:   { label: 'Dark',   toast: 'Mode Dark (Espresso)' },
-    maroon: { label: 'Maroon', toast: 'Mode Velvet Maroon' }
+    light:  { label: 'Light',  toast: 'Mode Light (Latte)',   bar: '#FBF7F1' },
+    dark:   { label: 'Dark',   toast: 'Mode Dark (Espresso)', bar: '#130E0B' },
+    maroon: { label: 'Maroon', toast: 'Mode Velvet Maroon',   bar: '#280911' }
   };
   let syncThemeRailPill = () => {};
 
@@ -117,6 +117,8 @@
     } else {
       root.setAttribute('data-theme', valid);
     }
+    const tc = document.getElementById('themeColorMeta');
+    if (tc && themeMeta[valid]?.bar) tc.setAttribute('content', themeMeta[valid].bar);
     themeBtns.forEach(b => b.classList.toggle('active', b.dataset.setTheme === valid));
     syncThemeRailPill();
     try { localStorage.setItem('kopilink-theme', valid); } catch {}
