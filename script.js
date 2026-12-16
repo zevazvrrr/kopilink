@@ -241,9 +241,9 @@
       before: 'assets/wireflow/beranda-penjual-wireflow.png',
       after: 'assets/screens/20-beranda-penjual.png',
       points: [
-        ['1. Status Operasional Cepat 1-Klik', 'Bar status dibuat kontras (hijau Buka vs Tutup) sehingga penjual bisa mengubah status lapak dengan cepat di lapangan.'],
-        ['2. Kartu Lokasi Mangkal + Tombol Pindah', 'Ditambahkan kartu Alun-alun Kota Madiun dengan tombol Pindah yang langsung menuju Edit profil lapak untuk mengubah titik & catatan pelanggan.'],
-        ['3. Akses Cepat Kelola Lapak & Komunitas', 'Menu Profil lapak, Kelola menu (foto + badge Menu Baru), dan Komunitas penjual tertata rapi dengan hierarki kartu yang konsisten.']
+        ['1. Status Operasional Buka/Tutup Interaktif', 'Bar status dibuat kontras (hijau Buka vs merah Tutup) yang langsung menonaktifkan GPS dan catatan pelanggan saat lapak ditutup.'],
+        ['2. Dashboard KPI & Catatan Pelanggan Aktif', 'Menu duplikat dihapus dan diganti 3 kartu Ringkasan hari ini (Check-In, Rating, Menu aktif) plus pratinjau Catatan pelanggan yang bisa diubah 1 klik.'],
+        ['3. Navigasi 4 Tab Standar & Notifikasi Penjual', 'Urutan tab disusun rapi (Beranda · Menu · Jadwal · Lapak) dilengkapi halaman khusus Notifikasi penjual untuk kabar Check-In & ulasan baru.']
       ]
     }
   };
@@ -339,7 +339,7 @@
     iframe.className = 'proto-iframe';
     iframe.title = 'Prototipe Interaktif Figma KOPILINK';
     iframe.allowFullscreen = true;
-    iframe.src = 'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FiJQ6IrrQIQPNCtYOYA952r%2FUntitled%3Fnode-id%3D70-339%26starting-point-node-id%3D70%253A339%26scaling%3Dscale-down%26hide-ui%3D1';
+    iframe.src = 'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FiJQ6IrrQIQPNCtYOYA952r%2FUntitled%3Fnode-id%3D321-2499%26starting-point-node-id%3D321%253A2499%26scaling%3Dscale-down%26hide-ui%3D1';
     protoMount.innerHTML = '';
     protoMount.appendChild(iframe);
     if (protoFacade) protoFacade.style.display = 'none';
