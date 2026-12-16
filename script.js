@@ -45,6 +45,7 @@
     if (themeActiveDot) themeActiveDot.style.background = themeMeta[valid].dot;
     if (themeActiveLabel) themeActiveLabel.textContent = themeMeta[valid].label;
     try { localStorage.setItem('kopilink-theme', valid); } catch {}
+    if (typeof window.__syncVantaTheme === 'function') window.__syncVantaTheme(valid);
     if (notify) {
       const t = document.getElementById('toast');
       if (t) {
@@ -490,4 +491,76 @@
     if (e.key === '-') setLbScale(lbScale - 0.5);
     if (e.key === '0') setLbScale(1);
   });
+
+  // ===== 9. Vanta.js NET Interactive Hero Background (Theme-Synced) =====
+  const vantaPalettes = {
+    light:  { color: 0xA2603D, backgroundColor: 0xF3E9DC },
+    dark:   { color: 0xE0A458, backgroundColor: 0x15100D },
+    maroon: { color: 0xE8A87C, backgroundColor: 0x2B0B12 }
+  };
+  let vantaInstance = null;
+  function initVanta(themeKey) {
+    const el = document.getElementById('vantaBg');
+    if (!el || !window.VANTA || !window.VANTA.NET) return;
+    const pal = vantaPalettes[themeKey] || vantaPalettes.light;
+    if (vantaInstance) {
+      try { vantaInstance.destroy(); } catch {}
+      vantaInstance = null;
+    }
+    try {
+      vantaInstance = window.VANTA.NET({
+        el,
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.0,
+        minWidth: 200.0,
+        scale: 1.0,
+        scaleMobile: 1.0,
+        color: pal.color,
+        backgroundColor: pal.backgroundColor,
+        points: 8.0,
+        maxDistance: 21.0,
+        spacing: 19.0,
+        showDots: true
+      });
+    } catch {}
+  }
+  window.__syncVantaTheme = (themeKey) => initVanta(themeKey);
+  const currentThemeKey = root.getAttribute('data-theme') || 'light';
+  initVanta(currentThemeKey);
+
+  // ===== 10. Rough Notation Hand-Drawn Editorial Highlights on Scroll =====
+  function initRoughNotation() {
+    if (!window.RoughNotation) return;
+    const { annotate } = window.RoughNotation;
+    const targets = [...document.querySelectorAll('.sec-title .serif-em')];
+    const styles = ['underline', 'highlight', 'box', 'circle'];
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        if (el.dataset.rnDone) return;
+        el.dataset.rnDone = '1';
+        const idx = targets.indexOf(el);
+        const type = idx % 3 === 0 ? 'underline' : (idx % 3 === 1 ? 'box' : 'highlight');
+        const isDarkLike = root.getAttribute('data-theme') === 'dark' || root.getAttribute('data-theme') === 'maroon';
+        const color = type === 'highlight'
+          ? (isDarkLike ? 'rgba(224, 164, 88, 0.22)' : 'rgba(224, 164, 88, 0.32)')
+          : (isDarkLike ? '#E8A87C' : '#C8894B');
+        const ann = annotate(el, {
+          type,
+          color,
+          strokeWidth: 2,
+          padding: type === 'box' ? [2, 6] : 2,
+          animationDuration: 750,
+          iterations: 2
+        });
+        setTimeout(() => ann.show(), 180);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    targets.forEach(el => obs.observe(el));
+  }
+  initRoughNotation();
 })();

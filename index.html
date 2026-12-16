@@ -86,9 +86,11 @@
     </div>
   </div>
 
-  <!-- HERO — LANDO NORRIS INSPIRED EDITORIAL LANDING PAGE -->
+  <!-- HERO — LANDO NORRIS INSPIRED EDITORIAL LANDING PAGE + VANTA NET -->
   <section id="hero" class="ln-hero">
-    <!-- Flowing topographic contour lines background -->
+    <!-- Interactive Vanta.js NET 3D constellation background (color-synced to active theme) -->
+    <div id="vantaBg" class="ln-vanta-bg" aria-hidden="true"></div>
+    <!-- Subtle topographic contour overlay -->
     <svg class="ln-topo-bg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path d="M-80 210 C 180 90, 420 340, 740 210 C 1020 95, 1240 260, 1520 140" stroke="currentColor" stroke-width="1.2" />
       <path d="M-100 320 C 210 190, 450 460, 790 310 C 1080 185, 1260 390, 1540 250" stroke="currentColor" stroke-width="1.2" />
@@ -890,15 +892,55 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <a href="#hero" class="brand">
-        <img src="assets/brand/kopilink_icon.svg" alt="Logo KOPILINK" />
-        <span class="brand-word">KOPI<span>LINK</span></span>
-      </a>
-      <div class="footer-note">
-        Gevarrel Zeva Aziel D (254311055) · TRPL 3B · Studi Kasus Perancangan UI/UX KOPILINK
+  <!-- EDITORIAL FOOTER -->
+  <footer class="footer ln-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <a href="#hero" class="brand">
+            <img src="assets/brand/kopilink_icon.svg" alt="Logo KOPILINK" />
+            <span class="brand-word">KOPI<span>LINK</span></span>
+          </a>
+          <p class="footer-desc">
+            Studi kasus perancangan UI/UX aplikasi penghubung pecinta kopi dengan kedai &amp; lapak kopi keliling secara real-time di Kota Madiun.
+          </p>
+          <span class="footer-pill"><span class="pulse-dot"></span> Politeknik Negeri Madiun · TRPL 3B</span>
+        </div>
+
+        <div class="footer-col">
+          <h4>Alur Studi Kasus</h4>
+          <div class="footer-links-2col">
+            <a href="#profil">01 · Profil Proyek</a>
+            <a href="#empathize">02 · Empathize</a>
+            <a href="#define">03 · Define</a>
+            <a href="#ideate">04 · Ideate</a>
+            <a href="#brand">05 · Logo &amp; UI Kit</a>
+            <a href="#prototype">06 · Galeri 39 Layar</a>
+            <a href="#prototipe">07 · Prototipe</a>
+            <a href="#test">08 · Usability Test</a>
+            <a href="#refleksi">09 · Refleksi</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tautan Langsung</h4>
+          <div class="footer-links-col">
+            <a target="_blank" rel="noopener" href="https://www.figma.com/proto/iJQ6IrrQIQPNCtYOYA952r/Untitled?node-id=321-2499&starting-point-node-id=321%3A2499&scaling=scale-down">▶ Mainkan Prototipe Figma ↗</a>
+            <a target="_blank" rel="noopener" href="https://www.figma.com/design/iJQ6IrrQIQPNCtYOYA952r/Untitled?node-id=68-260">🎨 File Desain &amp; UI Kit ↗</a>
+            <a target="_blank" rel="noopener" href="https://www.figma.com/design/iJQ6IrrQIQPNCtYOYA952r/Untitled?node-id=157-2537">📋 Papan Riset Design Thinking ↗</a>
+          </div>
+          <div class="footer-author">
+            <strong>Gevarrel Zeva Aziel D</strong>
+            <span>NIM 254311055 · UAS Perancangan UI/UX</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-watermark" aria-hidden="true">KOPILINK</div>
+
+      <div class="footer-bottom">
+        <span>© 2026 KOPILINK · Gevarrel Zeva Aziel D (254311055)</span>
+        <span>Dosen Pengampu: Rahmania Kumalasari, S.Kom., M.Kom.</span>
       </div>
     </div>
   </footer>
@@ -935,6 +977,10 @@
   </nav>
   <button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas">↑</button>
 
-  <script src="script.js"></script>
+  <!-- Vanta.js NET (Hero background) & Rough Notation (Editorial heading highlights) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js" defer></script>
+  <script src="https://unpkg.com/rough-notation/lib/rough-notation.iife.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
