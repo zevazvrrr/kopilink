@@ -1649,7 +1649,10 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 48px;
+  min-width: 56px;
+}
+.ln-stat:nth-child(2) {
+  min-width: 64px;
 }
 .ln-stat strong {
   font-family: 'Syne', sans-serif;
@@ -1657,6 +1660,11 @@ body {
   font-size: 1.1rem;
   line-height: 1.1;
   color: var(--mocha);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease;
+}
+.ln-stat strong.is-counting {
+  transform: translateY(-1px);
+  color: var(--caramel);
 }
 .ln-stat span {
   font-size: 0.68rem;

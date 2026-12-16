@@ -1,5 +1,11 @@
 (() => {
-  // ===== 0. Cinematic Preloader Curtain (Lando Norris style) =====
+  // ===== 0. Cinematic Preloader Curtain (Lando Norris style) + Synced Hero Stats =====
+  const heroStats = [...document.querySelectorAll('.ln-hero [data-count]')];
+  heroStats.forEach(el => {
+    el.textContent = `0${el.dataset.suffix || ''}`;
+  });
+  let heroIntroDone = false;
+
   const preloader = document.getElementById('lnPreloader');
   const preCount = document.getElementById('lnPreCount');
   const preFill = document.getElementById('lnPreFill');
@@ -11,9 +17,14 @@
       if (preFill) preFill.style.width = `${val}%`;
       if (val >= 100) {
         clearInterval(preStep);
-        setTimeout(() => preloader.classList.add('done'), 160);
+        setTimeout(() => {
+          preloader.classList.add('done');
+          setTimeout(runHeroStatsCountUp, 450);
+        }, 160);
       }
     }, 65);
+  } else {
+    setTimeout(runHeroStatsCountUp, 150);
   }
 
   // ===== Dashboard V14 Sliding Pill Indicator Engine =====
@@ -242,23 +253,68 @@
   backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   // ===== 3. Dashboard V14 Style Rolling Number Counter + Staggered Reveal =====
-  function animateCounter(el) {
+  function animateCounter(el, customDur = 1400, delayMs = 0) {
     const target = parseInt(el.dataset.count, 10);
     if (Number.isNaN(target)) return;
     const suffix = el.dataset.suffix || '';
-    const dur = 820;
-    const start = performance.now();
-    function tick(now) {
-      const t = Math.min(1, (now - start) / dur);
-      const eased = 1 - Math.pow(1 - t, 4);
-      el.textContent = `${Math.round(target * eased)}${suffix}`;
-      if (t < 1) requestAnimationFrame(tick);
+    if (el.__countDelay) { clearTimeout(el.__countDelay); el.__countDelay = null; }
+    if (el.__countRaf) { cancelAnimationFrame(el.__countRaf); el.__countRaf = null; }
+    el.textContent = `0${suffix}`;
+    el.classList.remove('is-counting');
+
+    const startAnim = () => {
+      el.classList.add('is-counting');
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min(1, (now - start) / customDur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (t < 1) {
+          el.__countRaf = requestAnimationFrame(tick);
+        } else {
+          el.__countRaf = null;
+          el.textContent = `${target}${suffix}`;
+          el.classList.remove('is-counting');
+        }
+      }
+      el.__countRaf = requestAnimationFrame(tick);
+    };
+
+    if (delayMs > 0) {
+      el.__countDelay = setTimeout(() => {
+        el.__countDelay = null;
+        startAnim();
+      }, delayMs);
+    } else {
+      startAnim();
     }
-    requestAnimationFrame(tick);
   }
-  setTimeout(() => {
-    document.querySelectorAll('.ln-hero [data-count]').forEach(animateCounter);
-  }, 620);
+
+  function runHeroStatsCountUp() {
+    heroIntroDone = true;
+    heroStats.forEach((el, idx) => {
+      animateCounter(el, 1450, idx * 100);
+    });
+  }
+
+  const heroMiniStats = document.querySelector('.ln-mini-stats');
+  if (heroMiniStats && 'IntersectionObserver' in window) {
+    const statsObs = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (!entry || !heroIntroDone) return;
+      if (entry.isIntersecting) {
+        heroStats.forEach((el, idx) => animateCounter(el, 1450, idx * 100));
+      } else {
+        heroStats.forEach(el => {
+          if (el.__countDelay) { clearTimeout(el.__countDelay); el.__countDelay = null; }
+          if (el.__countRaf) { cancelAnimationFrame(el.__countRaf); el.__countRaf = null; }
+          el.classList.remove('is-counting');
+          el.textContent = `0${el.dataset.suffix || ''}`;
+        });
+      }
+    }, { threshold: 0.25 });
+    statsObs.observe(heroMiniStats);
+  }
 
   document.querySelectorAll('.reveal').forEach(group => {
     const kids = group.querySelectorAll('.card, .hmw-card, .figure-card');
@@ -271,7 +327,7 @@
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('in-view');
-        entry.target.querySelectorAll('[data-count]').forEach(animateCounter);
+        entry.target.querySelectorAll('[data-count]').forEach(el => animateCounter(el));
         if (entry.target.id === 'screenGrid') {
           revealObs.unobserve(entry.target);
         }
