@@ -2211,3 +2211,144 @@ body {
   .author-left { flex-direction: column; align-items: flex-start; }
   .author-photo-card { width: 96px; height: 116px; }
 }
+
+
+/* =====================================================================
+   DASHBOARD V14 STYLE: LEFT THEME RAIL, CIRCULAR VIEW-TRANSITION WIPE & SPRING MOTION
+   ===================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
+
+/* Tabular-nums crisp rolling numbers */
+[data-count],
+.ln-pre-count,
+.ln-stat strong,
+.stat-card strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dashboard V14 Spring-Blur Entrance on Cards */
+.reveal .card,
+.reveal .hmw-card,
+.reveal .figure-card,
+.reveal .screen-card {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+              opacity 0.55s ease var(--stagger, 0ms),
+              filter 0.55s ease var(--stagger, 0ms),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+/* Always-Visible Left-Edge Floating Theme Dock */
+.theme-rail {
+  position: fixed;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+.rail-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.rail-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+.rail-label {
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.rail-btn:hover {
+  color: var(--ink);
+  background: var(--bg-alt);
+  transform: scale(1.08);
+}
+.rail-btn.active {
+  background: linear-gradient(135deg, #A2603D 0%, #693A26 100%);
+  color: #FFFDFB;
+  box-shadow: 0 6px 16px rgba(105, 58, 38, 0.35);
+}
+[data-theme="dark"] .rail-btn.active {
+  background: linear-gradient(135deg, #E0A458 0%, #B87436 100%);
+  color: #170E0A;
+  box-shadow: 0 6px 16px rgba(224, 164, 88, 0.34);
+}
+[data-theme="maroon"] .rail-btn.active {
+  background: linear-gradient(135deg, #E8A87C 0%, #C97B63 100%);
+  color: #24070D;
+  box-shadow: 0 6px 16px rgba(232, 168, 124, 0.34);
+}
+
+/* Tooltip on hover (desktop) */
+.rail-btn::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 56px;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transform: translateX(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.rail-btn:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* On mobile, turn left rail into a compact floating bottom-left horizontal pill */
+@media (max-width: 900px) {
+  .theme-rail {
+    top: auto;
+    bottom: 18px;
+    left: 16px;
+    transform: none;
+    flex-direction: row;
+    padding: 5px;
+    gap: 4px;
+  }
+  .rail-btn {
+    width: 42px;
+    height: 42px;
+  }
+  .rail-btn::after { display: none; }
+}

@@ -44,31 +44,10 @@
         <a href="#define">Define</a>
         <a href="#ideate">Ideate</a>
         <a href="#brand">Logo &amp; UI</a>
-        <a href="#prototype">39 Layar</a>
+        <a href="#prototype">Prototype</a>
         <a href="#test">Before/After</a>
       </div>
       <div class="nav-actions">
-        <div class="theme-dropdown" id="themeDropdown">
-          <button class="theme-trigger" id="themeTrigger" type="button" aria-haspopup="true" aria-expanded="false">
-            <span class="theme-swatch" id="themeActiveDot" style="background:#F3E5D3"></span>
-            <span id="themeActiveLabel">Tema</span>
-            <span class="theme-caret">▾</span>
-          </button>
-          <div class="theme-menu" role="menu" aria-label="Pilih tema warna">
-            <button class="theme-opt active" type="button" role="menuitem" data-set-theme="light">
-              <span class="theme-opt-left"><span class="theme-swatch" style="background:#F3E5D3"></span>Latte</span>
-              <span class="theme-check">✓</span>
-            </button>
-            <button class="theme-opt" type="button" role="menuitem" data-set-theme="dark">
-              <span class="theme-opt-left"><span class="theme-swatch" style="background:#1E1612"></span>Espresso</span>
-              <span class="theme-check">✓</span>
-            </button>
-            <button class="theme-opt" type="button" role="menuitem" data-set-theme="maroon">
-              <span class="theme-opt-left"><span class="theme-swatch" style="background:#6B1426"></span>Maroon</span>
-              <span class="theme-check">✓</span>
-            </button>
-          </div>
-        </div>
         <a href="#prototipe" class="btn btn-primary btn-sm">Coba Prototipe</a>
         <button class="nav-mobile-btn" id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
       </div>
@@ -79,7 +58,7 @@
       <a href="#define">03 Define</a>
       <a href="#ideate">04 Ideate</a>
       <a href="#brand">05 Logo &amp; UI</a>
-      <a href="#prototype">06 39 Layar</a>
+      <a href="#prototype">06 Prototype</a>
       <a href="#prototipe">07 Prototipe</a>
       <a href="#test">08 Before/After</a>
       <a href="#refleksi">09 Refleksi</a>
@@ -981,6 +960,23 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- FLOATING LEFT-SIDE THEME DOCK (Always visible: Light / Dark / Maroon + Circular Wipe) -->
+  <aside class="theme-rail" id="themeRail" aria-label="Pilih mode warna">
+    <button class="rail-btn active" type="button" data-set-theme="light" data-tip="Light · Latte" aria-label="Mode Light">
+      <span class="rail-icon">☀</span>
+      <span class="rail-label">Light</span>
+    </button>
+    <button class="rail-btn" type="button" data-set-theme="dark" data-tip="Dark · Espresso" aria-label="Mode Dark">
+      <span class="rail-icon">☾</span>
+      <span class="rail-label">Dark</span>
+    </button>
+    <button class="rail-btn" type="button" data-set-theme="maroon" data-tip="Velvet Maroon" aria-label="Mode Maroon">
+      <span class="rail-icon">◆</span>
+      <span class="rail-label">Maroon</span>
+    </button>
+  </aside>
+
   <nav class="section-dots" id="sectionDots" aria-label="Navigasi cepat bagian">
     <button class="sec-dot active" type="button" data-target="hero" data-label="Beranda"></button>
     <button class="sec-dot" type="button" data-target="profil" data-label="01 Profil"></button>
@@ -988,7 +984,7 @@
     <button class="sec-dot" type="button" data-target="define" data-label="03 Define"></button>
     <button class="sec-dot" type="button" data-target="ideate" data-label="04 Ideate"></button>
     <button class="sec-dot" type="button" data-target="brand" data-label="05 Logo &amp; UI"></button>
-    <button class="sec-dot" type="button" data-target="prototype" data-label="06 39 Layar"></button>
+    <button class="sec-dot" type="button" data-target="prototype" data-label="06 Prototype"></button>
     <button class="sec-dot" type="button" data-target="prototipe" data-label="07 Prototipe"></button>
     <button class="sec-dot" type="button" data-target="test" data-label="08 Before/After"></button>
     <button class="sec-dot" type="button" data-target="refleksi" data-label="09 Refleksi"></button>

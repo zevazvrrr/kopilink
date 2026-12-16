@@ -16,40 +16,28 @@
     }, 65);
   }
 
-  // ===== 1. 3-Theme Dropdown Switcher (Latte / Espresso / Velvet Maroon) =====
+  // ===== 1. Left-Side Always-Visible 3-Mode Theme Rail + Circular Wipe Transition =====
   const root = document.documentElement;
-  const themeDropdown = document.getElementById('themeDropdown');
-  const themeTrigger = document.getElementById('themeTrigger');
-  const themeActiveDot = document.getElementById('themeActiveDot');
-  const themeActiveLabel = document.getElementById('themeActiveLabel');
-  const themeBtns = [...document.querySelectorAll('.theme-opt[data-set-theme]')];
+  const themeBtns = [...document.querySelectorAll('[data-set-theme]')];
   const themeMeta = {
-    light:  { label: 'Latte',    toast: 'Latte Cream',   dot: '#F3E5D3' },
-    dark:   { label: 'Espresso', toast: 'Dark Espresso', dot: '#1E1612' },
-    maroon: { label: 'Maroon',   toast: 'Velvet Maroon', dot: '#6B1426' }
+    light:  { label: 'Light',  toast: 'Mode Light (Latte)' },
+    dark:   { label: 'Dark',   toast: 'Mode Dark (Espresso)' },
+    maroon: { label: 'Maroon', toast: 'Mode Velvet Maroon' }
   };
 
-  function closeThemeMenu() {
-    themeDropdown?.classList.remove('open');
-    themeTrigger?.setAttribute('aria-expanded', 'false');
-  }
-
-  function applyTheme(mode, notify = false) {
-    const valid = themeMeta[mode] ? mode : 'light';
+  function commitTheme(valid, notify) {
     if (valid === 'light') {
       root.removeAttribute('data-theme');
     } else {
       root.setAttribute('data-theme', valid);
     }
     themeBtns.forEach(b => b.classList.toggle('active', b.dataset.setTheme === valid));
-    if (themeActiveDot) themeActiveDot.style.background = themeMeta[valid].dot;
-    if (themeActiveLabel) themeActiveLabel.textContent = themeMeta[valid].label;
     try { localStorage.setItem('kopilink-theme', valid); } catch {}
     if (typeof window.__syncVantaTheme === 'function') window.__syncVantaTheme(valid);
     if (notify) {
       const t = document.getElementById('toast');
       if (t) {
-        t.textContent = `Tema ${themeMeta[valid].toast} aktif`;
+        t.textContent = `${themeMeta[valid].toast} aktif`;
         t.classList.add('show');
         clearTimeout(window.__themeToast);
         window.__themeToast = setTimeout(() => t.classList.remove('show'), 1800);
@@ -57,24 +45,48 @@
     }
   }
 
+  function applyTheme(mode, notify = false, clickEvent = null) {
+    const valid = themeMeta[mode] ? mode : 'light';
+    const current = root.getAttribute('data-theme') || 'light';
+    if (notify && valid === current) return;
+
+    // Circular expanding wipe from clicked rail button (Dashboard V14 style via View Transitions API)
+    if (notify && document.startViewTransition && clickEvent) {
+      const x = clickEvent.clientX || 32;
+      const y = clickEvent.clientY || window.innerHeight / 2;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+      const transition = document.startViewTransition(() => commitTheme(valid, true));
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`
+            ]
+          },
+          {
+            duration: 620,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      }).catch(() => {});
+      return;
+    }
+
+    commitTheme(valid, notify);
+  }
+
   const saved = (() => { try { return localStorage.getItem('kopilink-theme'); } catch { return null; } })();
   applyTheme(saved || 'light', false);
 
-  themeTrigger?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = themeDropdown?.classList.toggle('open');
-    themeTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  });
-
   themeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      applyTheme(btn.dataset.setTheme, true);
-      closeThemeMenu();
+    btn.addEventListener('click', (e) => {
+      applyTheme(btn.dataset.setTheme, true, e);
     });
-  });
-
-  document.addEventListener('click', (e) => {
-    if (themeDropdown && !themeDropdown.contains(e.target)) closeThemeMenu();
   });
 
   // Mobile menu drawer toggle
@@ -153,7 +165,26 @@
 
   backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-  // ===== 3. Repeatable Bidirectional Scroll Reveal + Staggered Cards & Count-Up =====
+  // ===== 3. Dashboard V14 Style Rolling Number Counter + Staggered Spring Reveal =====
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.count, 10);
+    if (Number.isNaN(target)) return;
+    const suffix = el.dataset.suffix || '';
+    const dur = 820;
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 4);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  // Immediately roll hero stats right after preloader lifts
+  setTimeout(() => {
+    document.querySelectorAll('.ln-hero [data-count]').forEach(animateCounter);
+  }, 620);
+
   document.querySelectorAll('.reveal').forEach(group => {
     const kids = group.querySelectorAll('.card, .hmw-card, .figure-card, .screen-card');
     kids.forEach((el, idx) => {
@@ -165,23 +196,8 @@
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('in-view');
-        entry.target.querySelectorAll('[data-count]').forEach(el => {
-          if (el.dataset.counted) return;
-          el.dataset.counted = '1';
-          const target = parseInt(el.dataset.count, 10);
-          const suffix = el.dataset.suffix || '';
-          const dur = 700;
-          const start = performance.now();
-          function tick(now) {
-            const t = Math.min(1, (now - start) / dur);
-            const eased = 1 - Math.pow(1 - t, 3);
-            el.textContent = `${Math.round(target * eased)}${suffix}`;
-            if (t < 1) requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-        });
+        entry.target.querySelectorAll('[data-count]').forEach(animateCounter);
       } else {
-        // Reset smoothly when scrolled completely out so re-scrolling replays the animation!
         entry.target.classList.remove('in-view');
       }
     });
